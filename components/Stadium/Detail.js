@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { SECS, WORKS, TIMELINE, ABOUT, projects } from "../../data/stadium";
 import { ring, Arrow, BACK, NEXT, pad, chip, outline, solid, postLabel } from "./ui";
@@ -190,7 +190,35 @@ function All() {
   );
 }
 
+// Phones: a dashed path through the stops' dots, down each stop's side and across the gap to the next, with an arrow
+// after the last. Measured from layout offsets, which GSAP's from-transforms don't touch, and redrawn on resize.
+function usePath(list) {
+  const [path, setPath] = useState(null);
+  useEffect(() => {
+    const el = list.current;
+    const draw = () => {
+      const pts = [...el.querySelectorAll(".stop")].map((s) => {
+        const o = s.querySelector("[data-dot]");
+        return { x: s.offsetLeft + o.offsetLeft + o.offsetWidth / 2, y: s.offsetTop + o.offsetTop + o.offsetHeight / 2, b: s.offsetTop + s.offsetHeight };
+      });
+      let d = `M${pts[0].x},${pts[0].y}`;
+      pts.slice(0, -1).forEach((a, i) => {
+        const z = pts[i + 1], k = (z.y - a.b) * 0.7;
+        d += `L${a.x},${a.b}C${a.x},${a.b + k} ${z.x},${z.y - k} ${z.x},${z.y}`;
+      });
+      const e = pts.at(-1), y = e.b + 24;
+      setPath({ d: `${d}L${e.x},${y}`, arrow: `M${e.x - 6},${y - 9}L${e.x},${y}L${e.x + 6},${y - 9}` });
+    };
+    const ro = new ResizeObserver(draw);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [list]);
+  return path;
+}
+
 function Journey() {
+  const list = useRef();
+  const path = usePath(list);
   return (
     <div className="flex min-h-0 flex-col gap-[18px]">
       <div className="fu flex flex-col gap-3.5">
@@ -201,14 +229,14 @@ function Journey() {
         </p>
       </div>
 
-      <div className="relative flex shrink-0 flex-col gap-8 st:block st:h-[470px]">
+      <div ref={list} className="relative flex shrink-0 flex-col gap-16 pb-8 st:block st:h-[470px] st:pb-0">
         <div className="absolute inset-0 hidden st:block">
           <svg viewBox="0 0 1000 470" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 h-full w-full overflow-visible">
             <path d="M0,300 C25,280 40,268 60,262 C120,248 190,240 250,232 C320,222 380,210 440,190 C510,166 570,150 630,130 C700,106 760,78 820,50 C880,26 940,18 985,14" fill="none" stroke="#3D4BFF" strokeWidth="1.6" strokeDasharray="6 7" vectorEffect="non-scaling-stroke" />
             <path d="M975,6 L987,14 L975,22" fill="none" stroke="#3D4BFF" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
           </svg>
           {/* slides away to draw the path in (transform only, keeps the dashes) */}
-          <div className="tl-cover absolute -inset-3 origin-right bg-st-paper" />
+          <div className="tl-cover absolute -inset-3 origin-right bg-st-paper motion-reduce:hidden" />
         </div>
 
         <div className="note absolute left-[8%] top-[70px] hidden w-[210px] text-center st:block">
@@ -218,33 +246,46 @@ function Journey() {
           </svg>
         </div>
 
-        {TIMELINE.map((s) => (
-          <div key={s.name} className="stop relative pl-7 st:absolute st:left-[var(--l)] st:top-[var(--t)] st:pl-0" style={{ "--l": s.l, "--t": `${s.t}px` }}>
-            {s.live ? (
-              <span className="absolute left-0 top-1 h-[18px] w-[18px] st:-left-[9px] st:-top-[9px]">
-                <span className="absolute inset-0 animate-ping rounded-full bg-st-orange opacity-60" />
-                <span className="absolute inset-0 rounded-full bg-st-orange" />
-              </span>
-            ) : (
-              <span className={`absolute left-0 top-1 h-3.5 w-3.5 rounded-full st:-left-[7px] st:-top-[7px] ${s.first ? "bg-st-ink" : "bg-st-blue"}`} />
-            )}
-            <div className="flex w-[200px] flex-col gap-[5px] st:absolute st:-left-[18px] st:top-[22px]">
+        {path && (
+          <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible st:hidden">
+            <path d={path.d} fill="none" stroke="#3D4BFF" strokeWidth="1.6" strokeDasharray="6 7" />
+            <path d={path.arrow} fill="none" stroke="#3D4BFF" strokeWidth="1.6" />
+          </svg>
+        )}
+        {/* shrinks downwards to draw the path in as the phone view rides down */}
+        <div className="tl-cover-m absolute inset-0 origin-bottom bg-st-paper motion-reduce:hidden st:hidden" />
+
+        {TIMELINE.map((s, i) => {
+          const r = i % 2; // phones: every other stop sits on the right, so the path swings side to side
+          return (
+            <div key={s.name} style={{ "--l": s.l, "--t": `${s.t}px` }}
+              className={`stop relative st:absolute st:left-[var(--l)] st:top-[var(--t)] st:block st:p-0 st:text-left ${r ? "flex justify-end pr-7 text-right" : "pl-7"}`}>
               {s.live ? (
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-st-ink">
-                  <svg width="32" height="24" viewBox="0 0 34 26" aria-hidden="true"><ellipse cx="17" cy="13" rx="15" ry="11" fill="none" stroke="#FF6A1A" strokeWidth="2" strokeDasharray="2 3" /><rect x="11" y="9" width="12" height="8" fill="none" stroke="#F3F1EC" strokeWidth="1.6" /></svg>
-                </div>
+                <span data-dot className={`absolute top-1 h-[18px] w-[18px] st:-left-[9px] st:-top-[9px] ${r ? "right-0 st:right-auto" : "left-0"}`}>
+                  <span className="absolute inset-0 animate-ping rounded-full bg-st-orange opacity-60" />
+                  <span className="absolute inset-0 rounded-full bg-st-orange" />
+                </span>
               ) : (
-                <div className={`flex h-14 w-14 items-center justify-center overflow-hidden rounded-full text-[10px] text-[#4A4A46] ${s.logo ? "bg-white p-2.5 shadow-[inset_0_0_0_1px_#E4E1D9]" : "bg-[#E4E1D9]"}`}>
-                  {s.logo ? <img src={s.logo} alt={`${s.name} logo`} className="h-full w-full object-contain" /> : "Logo"}
-                </div>
+                <span data-dot className={`absolute top-1 h-3.5 w-3.5 rounded-full st:-left-[7px] st:-top-[7px] ${r ? "right-0 st:right-auto" : "left-0"} ${s.first ? "bg-st-ink" : "bg-st-blue"}`} />
               )}
-              <div className="mt-1.5 font-hanson text-[17px] leading-tight">{s.name}</div>
-              <div className="font-archivo text-sm text-[#3A3A36]">{s.role}</div>
-              <div className="text-xs text-[#4A4A46]">{s.dates}</div>
-              {s.url && <a href={s.url} {...ext(s.url)} className={`${chip} mt-1 self-start transition-colors hover:bg-st-ink hover:text-st-paper ${ring}`}>{s.urlLabel} ↗</a>}
+              <div className={`flex w-[240px] flex-col gap-[5px] st:absolute st:-left-[18px] st:top-[22px] st:w-[200px] st:items-start ${r ? "items-end" : "items-start"}`}>
+                {s.live ? (
+                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-st-ink">
+                    <svg width="32" height="24" viewBox="0 0 34 26" aria-hidden="true"><ellipse cx="17" cy="13" rx="15" ry="11" fill="none" stroke="#FF6A1A" strokeWidth="2" strokeDasharray="2 3" /><rect x="11" y="9" width="12" height="8" fill="none" stroke="#F3F1EC" strokeWidth="1.6" /></svg>
+                  </div>
+                ) : (
+                  <div className={`flex h-14 w-14 items-center justify-center overflow-hidden rounded-full text-[10px] text-[#4A4A46] ${s.logo ? "bg-white p-2.5 shadow-[inset_0_0_0_1px_#E4E1D9]" : "bg-[#E4E1D9]"}`}>
+                    {s.logo ? <img src={s.logo} alt={`${s.name} logo`} className="h-full w-full object-contain" /> : "Logo"}
+                  </div>
+                )}
+                <div className="mt-1.5 font-hanson text-[17px] leading-tight">{s.name}</div>
+                <div className="font-archivo text-sm text-[#3A3A36]">{s.role}</div>
+                <div className="text-xs text-[#4A4A46]">{s.dates}</div>
+                {s.url && <a href={s.url} {...ext(s.url)} className={`${chip} mt-1 transition-colors hover:bg-st-ink hover:text-st-paper ${ring}`}>{s.urlLabel} ↗</a>}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

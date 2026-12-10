@@ -333,13 +333,14 @@ export default function Stadium({ posts }) {
     t.from(".fu", { autoAlpha: 0, y: 16, duration: 0.6, stagger: 0.06, ease: "power3.out" }, "<");
     if (shown.sec === JOURNEY) {
       t.fromTo(".tl-cover", { scaleX: 1 }, { scaleX: 0, duration: 1.3, ease: "power2.inOut" }, "<0.1")
-        .from(".stop", { autoAlpha: 0, y: 16, duration: 0.5, stagger: 0.2, ease: "power3.out" }, "<0.25");
+        .from(".stop", { autoAlpha: 0, y: 16, duration: 0.5, stagger: innerWidth < 760 ? 0.3 : 0.2, ease: "power3.out" }, "<0.25");
       const stops = t.recent().startTime();
       t.from(".note", { autoAlpha: 0, y: 8, duration: 0.6 }, "-=0.2");
       // Phones: the stops stack below the fold, so ride down the journey as they trickle in, then back up.
       // Its own timeline, so closing doesn't replay it.
       if (innerWidth < 760) {
         const o = overlay.current;
+        t.fromTo(".tl-cover-m", { scaleY: 1 }, { scaleY: 0, duration: 1.8, ease: "power2.inOut" }, stops); // draws the path in step with the ride
         ride.current = gsap.timeline({ delay: stops })
           .to(o, { scrollTop: () => o.scrollHeight - o.clientHeight, duration: 1.8, ease: "power2.inOut" })
           .to(o, { scrollTop: 0, duration: 1.2, ease: "power2.inOut" }, "+=0.7");
