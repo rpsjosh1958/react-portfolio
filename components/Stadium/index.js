@@ -128,6 +128,16 @@ const Motif = ({ c }) =>
       style={{ background: `repeating-linear-gradient(90deg, ${c.ink} 0 2px, transparent 2px 4px, ${c.ink} 4px 5px, transparent 5px 8px)` }} />
   ) : c.motif === "chip" ? (
     <Chip color={c.accent} />
+  ) : c.motif === "lit" ? (
+    // Literally's "lit." mark (rebus-game/assets/brand/lit.svg), letters in ink, the dot in accent
+    <svg width="34" height="34" viewBox="80 85 340 330" aria-hidden="true">
+      <g fill={c.ink}>
+        <path d="M84.49,89.46h39.19v316.18h-39.19V89.46Z" />
+        <path d="M182.23,129.54c.45,13.36-9.35,24.05-24.94,24.05-13.81,0-23.6-10.69-23.6-24.05s10.24-24.49,24.49-24.49,24.05,10.69,24.05,24.49ZM138.58,405.64v-215.54h39.19v215.54h-39.19Z" />
+        <path d="M262.99,128.2v61.9h56.11v29.84h-56.11v116.23c0,26.72,7.57,41.86,29.39,41.86,10.24,0,17.81-1.34,22.71-2.67l1.78,29.39c-7.57,3.12-19.59,5.34-34.74,5.34-18.26,0-32.95-5.79-42.31-16.48-11.13-11.58-15.14-30.73-15.14-56.11v-117.57h-33.4v-29.84h33.4v-51.66l38.3-10.24Z" />
+      </g>
+      <path d="M338.5,369.77c0-23.94,16.18-40.77,38.83-40.77s38.18,16.83,38.18,40.77-14.88,40.77-38.83,40.77c-22.65,0-38.18-17.47-38.18-40.77Z" fill={c.accent} />
+    </svg>
   ) : (
     <svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true" style={{ color: c.accent }}>
       <ellipse cx="22" cy="15" rx="20" ry="13" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="2 3" />

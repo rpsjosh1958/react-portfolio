@@ -52,7 +52,7 @@ function Project({ num, big, body, tags, url, urlLabel = "VISIT THE LIVE SITE", 
     // phones: the panel sits under the text
     document.getElementById("live-build")?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
-  const parts = spots ? body.split(new RegExp(`(${Object.keys(spots).join("|")})`)) : [body];
+  const parts = spots ? body.split(new RegExp(`(${Object.keys(spots).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`)) : [body];
   return (
     <div className="flex min-h-0 flex-wrap items-stretch gap-10">
       <div className="fu flex min-w-0 flex-[1.2_1_480px] flex-col justify-end gap-[22px]">
@@ -80,15 +80,25 @@ function Project({ num, big, body, tags, url, urlLabel = "VISIT THE LIVE SITE", 
 
 // Mounted only while the detail view is open, so its video / embed / image only loads then.
 // A missing video falls back to the placeholder. `long` scrolls a full-page screenshot inside the panel.
-function Live({ video, embed, image, alt = "", long, tag }) {
+function Live({ video, embed, image, alt = "", long, phone, tag }) {
   const [failed, setFailed] = useState(false);
   const fill = "absolute inset-0 h-full w-full";
   const tagCls = "pointer-events-none absolute bg-st-ink px-2 py-1 text-[11px] tracking-[.14em] text-[#8E9BFF]";
   if (failed) video = null;
   return (
-    <div id="live-build" className={`fu relative flex min-w-0 flex-[1_1_380px] flex-col items-center justify-center gap-2.5 overflow-hidden bg-st-ink p-6 text-center text-st-paper ${long ? "min-h-[440px]" : "min-h-[320px]"}`}>
+    <div id="live-build" className={`fu relative flex min-w-0 flex-[1_1_380px] flex-col items-center justify-center gap-2.5 overflow-hidden p-6 text-center text-st-paper ${phone ? "min-h-[560px] bg-st-orange" : long ? "min-h-[440px] bg-st-ink" : "min-h-[320px] bg-st-ink"}`}>
       {video ? <video className={`${fill} object-cover`} src={video} autoPlay muted loop playsInline onError={() => setFailed(true)} />
         : embed ? <iframe className={`${fill} border-0`} src={embed} title="Live build" loading="lazy" />
+        : image && phone ? (
+          <div className={`${fill} flex items-center justify-center px-6 pb-6 pt-14`}>
+            <div className="aspect-[390/882] h-full max-h-[640px] rounded-[44px] bg-st-ink p-2 shadow-[0_24px_48px_rgba(17,17,17,.35)]">
+              <div className="flex h-full flex-col overflow-hidden rounded-[36px] bg-[#0F0F14]">
+                <div className="flex h-[4.3%] shrink-0 items-center justify-center"><span className="h-[58%] w-[30%] rounded-full bg-black" /></div>
+                <img className="min-h-0 w-full flex-1 object-cover object-top" src={image} alt={alt} decoding="async" />
+              </div>
+            </div>
+          </div>
+        )
         : image && long ? (
           <div className={`${fill} overflow-y-auto overscroll-contain ${ring} focus-visible:-outline-offset-2`} tabIndex={0} role="region" aria-label={`${alt}, scrollable`}>
             <img className="block h-auto w-full" src={image} alt={alt} decoding="async" />
