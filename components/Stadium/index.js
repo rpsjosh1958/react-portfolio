@@ -119,7 +119,12 @@ const Bowl = memo(function Bowl({ enter, leave, open }) {
 });
 
 const Motif = ({ c }) =>
-  c.motif === "qr" ? (
+  c.logos ? (
+    // the client's own marks; `tile` puts them on white so they keep their real colours on a dark pass
+    <span className={`flex items-center gap-1.5 ${c.tile ? "rounded-[5px] bg-white px-2 py-1" : ""}`} aria-hidden="true">
+      {c.logos.map(([src, h]) => <img key={src} src={src} alt="" style={{ height: h }} />)}
+    </span>
+  ) : c.motif === "qr" ? (
     <div className="grid grid-cols-[repeat(5,6px)] gap-px" aria-hidden="true">
       {QR.map((v, i) => <div key={i} className="h-1.5 w-1.5" style={{ background: v ? c.ink : "transparent" }} />)}
     </div>
@@ -162,6 +167,9 @@ const Card = memo(forwardRef(function Card({ hover, flipped, setFlipped, paused 
     cycle();
     return () => clearTimeout(t);
   }, []);
+
+  // warm the logo cache so the first hover doesn't pop them in
+  useEffect(() => Object.values(CARDS).flatMap((x) => x.logos || []).forEach(([src]) => { new Image().src = src; }), []);
 
   const c = hover >= 0 ? CARDS[SECS[hover].id] : THEMES[theme];
   useGSAP(() => {

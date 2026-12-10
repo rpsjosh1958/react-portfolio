@@ -68,10 +68,10 @@ export const THEMES = [
   { bg: "#E8E5DD", ink: "#111111", accent: "#3D4BFF" },
 ];
 
-// The card each section turns into on hover.
+// The card each section turns into on hover. `logos`: [src, height px] pairs from public/stadium/logos, in place of a motif.
 export const CARDS = {
-  bhim: { bg: "#0E0E10", ink: "#F3F1EC", accent: "#E8C547", motif: "bars", label: "DEV PASS · ALL ACCESS", title: "BHIM FEST\n2026", sub: "NEXT.JS · THREE.JS · 3D MAP · TICKET ANIMATION", fL: "24.12.26", fR: "UG STADIUM" },
-  newmont: { bg: "#14233F", ink: "#F3F1EC", accent: "#D4AF5A", motif: "ring", label: "PAVILION · 02", title: "NEWMONT\nAT 20", sub: "THREE.JS · TO-SCALE PLANNING MAP", fL: "20.11.26", fR: "AHAFO, GH" },
+  bhim: { bg: "#0E0E10", ink: "#F3F1EC", accent: "#E8C547", logos: [["/stadium/logos/bhim.png", 44]], label: "DEV PASS · ALL ACCESS", title: "BHIM FEST\n2026", sub: "NEXT.JS · THREE.JS · 3D MAP · TICKET ANIMATION", fL: "24.12.26", fR: "UG STADIUM" },
+  newmont: { bg: "#14233F", ink: "#F3F1EC", accent: "#D4AF5A", logos: [["/stadium/logos/newmont.png", 12], ["/stadium/logos/newmont-20.png", 26]], tile: true, label: "PAVILION · 02", title: "NEWMONT\nAT 20", sub: "THREE.JS · TO-SCALE PLANNING MAP", fL: "20.11.26", fR: "AHAFO, GH" },
   literally: { bg: "#F15822", ink: "#F3F1EC", accent: "#111111", motif: "lit", label: "PUZZLE PASS · 03", title: "LITERALLY", sub: "SAY WHAT YOU SEE. · PICTURE REBUS GAME", fL: "159 BOARDS", fR: "FLUTTER" },
   affinity: { bg: "#3D4BFF", ink: "#F3F1EC", accent: "#E1FF4F", motif: "chip", label: "BUSINESS · 04", title: "AFFINITY FOR\nBUSINESS", sub: "FLUTTER · ON TESTFLIGHT", fL: "•••• 2026", fR: "MOBILE DEV" },
   side: { bg: "#E1FF4F", ink: "#111111", accent: "#111111", motif: "ring", label: "PLAYGROUND · 05", title: "SIDE\nPROJECTS", sub: "ACTUALLY · TEAM SHEET", fL: "FOR FUN", fR: "NETLIFY" },
