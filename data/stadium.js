@@ -1,0 +1,74 @@
+// Homepage ("The Stadium") content. Projects and socials come from the existing JSON; this file only adds
+// what the stadium needs on top: the seven sections, their card designs and the experience timeline.
+import projects from "./projects-data.json";
+import portfolio from "./portfolio.json";
+
+const social = (title) => portfolio.socials.find((s) => s.title === title).link;
+export const LINKS = {
+  github: social("Github"),
+  linkedin: social("LinkedIn"),
+  x: social("Twitter"),
+  email: social("Email"),
+  cv: "/cv.pdf", // [ADD: drop your CV at public/cv.pdf]
+};
+const EMAIL = LINKS.email.replace("mailto:", "");
+
+export { projects };
+
+// `media` fills the LIVE BUILD panel and loads only when the section opens: { video: "/x.mp4" } or { embed: "https://…" }.
+export const SECS = [
+  { id: "bhim", num: "01", short: "BHIM FEST 2026", kicker: "NEXT.JS / THREE.JS", big: "BHIM FEST\n2026", demo: true, url: "https://bhimfestival.com",
+    body: "The official site for BHIM Festival 2026, Stonebwoy’s artist-led music festival at UG Sports Stadium on 24 December.\n\nI developed the whole site in Next.js: line-up, tickets and FAQs, the decade documentary, news, the countdown, past editions, vendors and the newsletter. On top of that I built the interactive 3D festival map in Three.js, with tappable zones, routes and Find my seat, and the 3D ticket animation.\n\nDevelopment, 3D map + ticket animation: me. Creative direction: Kuuku.",
+    tags: ["NEXT.JS", "THREE.JS", "WEBGL", "MOTION"] },
+  { id: "newmont", num: "02", short: "NEWMONT", kicker: "[STACK]", big: "NEWMONT\nAT 20", demo: true,
+    body: "[ADD: one or two lines on what the Newmont at 20 map does, who used it and where it ran.]", tags: ["[STACK]", "[ROLE]"] },
+  { id: "scanna", num: "03", short: "SCANNA", kicker: "SYSTEM DESIGN", big: "SCANNA", demo: true,
+    body: "Offline-first ticket scanning for festival gates. Steward phones decide entry on the spot and sync with a hub laptop at the venue, so gates keep moving without internet. Crew, artists and media get signed QR passes with their own gates, zones and hours.",
+    tags: ["FLUTTER", "NODE.JS", "POSTGRES"] },
+  { id: "affinity", num: "04", short: "AFFINITY", kicker: "DAY JOB · FLUTTER", big: "AFFINITY FOR\nBUSINESS", demo: true,
+    body: "The mobile app for Affinity’s business platform, built in Flutter to sit alongside the existing web app. I’m taking it from design through to testing, and it’s on TestFlight now.",
+    tags: ["FLUTTER", "DART", "IOS", "ANDROID"] },
+  { id: "side", num: "05", short: "SIDE PROJECTS", kicker: "FOR FUN", big: "SIDE\nPROJECTS", demo: true,
+    body: "Literally: a puzzle game where pictures stand in for everyday phrases.\n\nTeam Sheet: a lineup and formation app for my FC squad, with animated 3D plays.",
+    tags: ["GAMES", "CSS 3D", "NETLIFY"] },
+  { id: "journey", num: "06", short: "EXPERIENCE", kicker: "THE JOURNEY", big: "A LITTLE\nCONTEXT", demo: false, body: "", tags: [] },
+  { id: "contact", num: "07", short: "CONTACT", kicker: "EXIT GATE", big: "SAY\nHELLO", demo: false,
+    body: `Got a project, a role, or an event that needs a map?\n\nEmail: ${EMAIL}`,
+    url: LINKS.email, urlLabel: "EMAIL ME",
+    tags: ["OPEN TO WORK", ["GITHUB", LINKS.github], ["LINKEDIN", LINKS.linkedin], ["X", LINKS.x]] },
+];
+
+// Idle business-card colourways, cycled every 4.5–8s.
+export const THEMES = [
+  { bg: "#111111", ink: "#F3F1EC", accent: "#FF6A1A" },
+  { bg: "#3D4BFF", ink: "#F3F1EC", accent: "#E1FF4F" },
+  { bg: "#FF6A1A", ink: "#111111", accent: "#111111" },
+  { bg: "#E8E5DD", ink: "#111111", accent: "#3D4BFF" },
+];
+
+// The card each section turns into on hover.
+export const CARDS = {
+  bhim: { bg: "#0E0E10", ink: "#F3F1EC", accent: "#E8C547", motif: "bars", label: "DEV PASS · ALL ACCESS", title: "BHIM FEST\n2026", sub: "NEXT.JS · THREE.JS · 3D MAP · TICKET ANIMATION", fL: "24.12.26", fR: "UG STADIUM" },
+  newmont: { bg: "#14233F", ink: "#F3F1EC", accent: "#D4AF5A", motif: "ring", label: "PAVILION · 02", title: "NEWMONT\nAT 20", sub: "[STACK] · INTERACTIVE MAP", fL: "20 YEARS", fR: "[VENUE]" },
+  scanna: { bg: "#F3F1EC", ink: "#111111", accent: "#3D4BFF", motif: "qr", label: "CREW PASS · GATE E", title: "SCANNA", sub: "OFFLINE-FIRST GATE SCANNING", fL: "FLUTTER", fR: "SIGNED QR" },
+  affinity: { bg: "#3D4BFF", ink: "#F3F1EC", accent: "#E1FF4F", motif: "chip", label: "BUSINESS · 04", title: "AFFINITY FOR\nBUSINESS", sub: "FLUTTER · ON TESTFLIGHT", fL: "•••• 2026", fR: "MOBILE DEV" },
+  side: { bg: "#E1FF4F", ink: "#111111", accent: "#111111", motif: "ring", label: "PLAYGROUND · 05", title: "SIDE\nPROJECTS", sub: "LITERALLY · ACTUALLY · TEAM SHEET", fL: "FOR FUN", fR: "NETLIFY" },
+  journey: { bg: "#E8E5DD", ink: "#111111", accent: "#FF6A1A", motif: "bars", label: "EXPERIENCE · 06", title: "A LITTLE\nCONTEXT", sub: "KNUST → GOLDEN ANTS → PANDORA → AFFINITY", fL: "2023", fR: "NOW" },
+  contact: { bg: "#FF6A1A", ink: "#111111", accent: "#111111", motif: "qr", label: "EXIT GATE · 07", title: "SAY\nHELLO", sub: EMAIL, fL: "ACCRA, GH", fR: "OPEN TO WORK" },
+};
+
+// Back of the card: Selected Works, straight from projects-data.json.
+export const WORKS = ["maleewa", "actually", "copdrop", "sorta", "chaos", "biz360"].map((id) => {
+  const p = projects.find((x) => x.id === id);
+  return { id, name: p.title, type: `${p.category} · ${p.stack[0]}`.toUpperCase(), body: p.description,
+    tags: p.stack.map((t) => t.toUpperCase()), url: p.url, image: p.image };
+});
+
+// 06 Experience. l/t place each stop on the desktop path; `logo` is an image path for the round slot.
+export const TIMELINE = [
+  { name: "KNUST", role: "BSc Telecom Engineering", dates: "[YEAR] – [YEAR]", l: "6%", t: 262, first: true },
+  { name: "Golden Ants Technologies", role: "Web Designer", dates: "2023 – Now", l: "25%", t: 232 },
+  { name: "Pandora Software", role: "Frontend Engineer · React Native ERP", dates: "2024 – 2026", l: "44%", t: 190 },
+  { name: "Affinity Africa", role: "Mobile App Developer · Flutter", dates: "2026 – Now", l: "63%", t: 130 },
+  { name: "Freelance", role: "Web + 3D · BHIM Fest 2026, Newmont at 20", dates: "2026 – Now", l: "82%", t: 50, live: true },
+];

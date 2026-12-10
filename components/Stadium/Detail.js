@@ -1,0 +1,162 @@
+import { SECS, WORKS, TIMELINE, projects } from "../../data/stadium";
+
+export const ring = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-st-blue";
+export const Arrow = ({ size = 16, d = "M7 17L17 7M8 7h9v9" }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" aria-hidden="true"><path d={d} /></svg>
+);
+const pad = (n) => String(n).padStart(2, "0");
+const ext = (href) => (href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {});
+const chip = "px-2.5 py-1.5 text-[11px] font-bold tracking-[.06em] shadow-[inset_0_0_0_1.5px_#111]";
+const solid = `inline-flex min-h-[44px] items-center gap-2.5 px-[18px] font-hanson text-[14px] ${ring}`;
+
+// Full-screen view for a section (?s=), a selected work (?w=id) or every project (?w=all).
+export default function Detail({ shown, go }) {
+  if (!shown) return null;
+  const s = SECS[shown.sec], w = WORKS[shown.work];
+  const label = s ? `SECTION ${s.num} · ${s.kicker}` : w ? `SELECTED WORK ${pad(shown.work + 1)} · ${w.type}` : `ALL WORK · ${pad(projects.length)}`;
+  const next = s ? SECS[(shown.sec + 1) % SECS.length] : w && WORKS[(shown.work + 1) % WORKS.length];
+
+  return (
+    <div className="grid min-h-full grid-rows-[auto_1fr_auto] gap-[22px] px-5 py-6 st:px-8 st:py-[26px]">
+      <div className="fu flex flex-wrap items-center justify-between gap-4">
+        <button data-back onClick={() => go({})}
+          className={`inline-flex min-h-[44px] items-center gap-2.5 px-4 text-[11px] font-bold tracking-[.08em] shadow-[inset_0_0_0_1.5px_#111] transition-colors hover:bg-st-ink hover:text-st-paper ${ring}`}>
+          <Arrow d="M19 12H5M11 6l-6 6 6 6" />BACK TO THE STADIUM
+        </button>
+        <div className="text-[11px] tracking-[.1em]">{label}</div>
+      </div>
+
+      {s?.id === "journey" ? <Journey /> : shown.all ? <All /> : s ? (
+        <Project num={s.num} big={s.big} body={s.body} tags={s.tags} url={s.url} urlLabel={s.urlLabel} media={s.demo && (s.media || {})} />
+      ) : (
+        <Project num={`W${shown.work + 1}`} big={w.name.toUpperCase()} body={w.body} tags={w.tags} url={w.url} media={{ image: w.image, alt: `${w.name} screenshot` }} />
+      )}
+
+      {next ? (
+        <div className="fu flex flex-wrap items-center justify-between gap-4 border-t-[1.5px] border-st-ink pt-[18px]">
+          <span className="text-[11px] tracking-[.08em]">UP NEXT — {s ? next.big.replace("\n", " ") : next.name.toUpperCase()}</span>
+          <button onClick={() => go(s ? { s: next.id } : { w: next.id })} className={`${solid} bg-st-blue text-st-paper`}>
+            NEXT SECTION <Arrow d="M5 12h14M13 6l6 6-6 6" />
+          </button>
+        </div>
+      ) : <span />}
+    </div>
+  );
+}
+
+function Project({ num, big, body, tags, url, urlLabel = "VISIT THE LIVE SITE", media }) {
+  return (
+    <div className="flex min-h-0 flex-wrap items-stretch gap-10">
+      <div className="fu flex min-w-0 flex-[1.2_1_480px] flex-col justify-end gap-[22px]">
+        <span className="font-archivo text-[72px] font-extralight leading-[.8] text-transparent [-webkit-text-stroke:1.5px_#111] [font-stretch:125%] st:text-[110px]">{num}</span>
+        <h2 className="m-0 whitespace-pre-line font-hanson text-[40px] leading-[.9] tracking-[-.02em] st:text-[min(10vh,4.4vw)]">{big}</h2>
+        {body && <p className="m-0 max-w-[600px] whitespace-pre-line font-archivo text-base leading-normal">{body}</p>}
+        <div className="flex flex-wrap gap-2">
+          {tags.map((t) => typeof t === "string" ? <span key={t} className={chip}>{t}</span> : (
+            <a key={t[0]} href={t[1]} {...ext(t[1])} className={`${chip} transition-colors hover:bg-st-ink hover:text-st-paper ${ring}`}>{t[0]} ↗</a>
+          ))}
+        </div>
+        {url && <a href={url} {...ext(url)} className={`${solid} self-start bg-st-ink text-st-paper`}>{urlLabel}<Arrow /></a>}
+      </div>
+      {media && <Live {...media} />}
+    </div>
+  );
+}
+
+// Mounted only while the detail view is open, so its video / embed / image only loads then.
+function Live({ video, embed, image, alt = "" }) {
+  const fill = "absolute inset-0 h-full w-full";
+  return (
+    <div className="fu relative flex min-h-[320px] min-w-0 flex-[1_1_380px] flex-col items-center justify-center gap-2.5 overflow-hidden bg-st-ink p-6 text-center text-st-paper">
+      {video ? <video className={`${fill} object-cover`} src={video} autoPlay muted loop playsInline />
+        : embed ? <iframe className={`${fill} border-0`} src={embed} title="Live build" loading="lazy" />
+        : image ? <img className={`${fill} object-cover object-top`} src={image} alt={alt} loading="lazy" decoding="async" />
+        : (
+          <>
+            <span className="text-[11px] tracking-[.14em] text-[#8E9BFF]">LIVE BUILD</span>
+            <span className="font-hanson text-[22px]">The real thing plays here</span>
+            <span className="max-w-[300px] text-xs text-st-seat">Screen recording or embedded build, loaded only when this section opens</span>
+          </>
+        )}
+      {(video || embed || image) && <span className="absolute left-4 top-4 bg-st-ink px-2 py-1 text-[11px] tracking-[.14em] text-[#8E9BFF]">LIVE BUILD</span>}
+    </div>
+  );
+}
+
+function All() {
+  return (
+    <div className="fu min-h-0">
+      <h2 className="m-0 mb-6 font-hanson text-[40px] leading-[.9] st:text-[min(10vh,4.4vw)]">ALL WORK</h2>
+      <ul className="grid gap-x-10 st:grid-cols-2">
+        {projects.map((p, i) => (
+          <li key={p.id}>
+            <a href={p.url} {...ext(p.url)} className={`grid grid-cols-[32px_minmax(0,1fr)_auto] items-baseline gap-4 border-t-[1.5px] border-st-ink py-3 transition-colors hover:text-st-blue ${ring}`}>
+              <span className="text-[11px]">{pad(i + 1)}</span>
+              <span className="font-hanson text-lg">{p.title}</span>
+              <span className="text-[11px] tracking-[.06em]">{p.category.toUpperCase()} ↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Journey() {
+  return (
+    <div className="flex min-h-0 flex-col gap-[18px]">
+      <div className="fu flex flex-col gap-3.5">
+        <div className="text-[11px] font-bold tracking-[.16em] text-[#4A4A46]">EXPERIENCE</div>
+        <h2 className="m-0 font-hanson text-[40px] leading-[.95] tracking-[-.02em] st:text-[min(8vh,64px)]">A little context.</h2>
+        <p className="m-0 max-w-[620px] font-archivo text-lg leading-normal text-[#3A3A36]">
+          Telecom engineer by degree, product designer and engineer by choice. From signals to software, and lately to places people walk through.
+        </p>
+      </div>
+
+      <div className="relative flex shrink-0 flex-col gap-8 st:block st:h-[470px]">
+        <div className="absolute inset-0 hidden st:block">
+          <svg viewBox="0 0 1000 470" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 h-full w-full overflow-visible">
+            <path d="M0,300 C25,280 40,268 60,262 C120,248 190,240 250,232 C320,222 380,210 440,190 C510,166 570,150 630,130 C700,106 760,78 820,50 C880,26 940,18 985,14" fill="none" stroke="#3D4BFF" strokeWidth="1.6" strokeDasharray="6 7" vectorEffect="non-scaling-stroke" />
+            <path d="M975,6 L987,14 L975,22" fill="none" stroke="#3D4BFF" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
+          </svg>
+          {/* slides away to draw the path in (transform only, keeps the dashes) */}
+          <div className="tl-cover absolute -inset-3 origin-right bg-st-paper" />
+        </div>
+
+        <div className="note absolute left-[8%] top-[70px] hidden w-[210px] text-center st:block">
+          <div className="-rotate-[5deg] font-caveat text-[25px] font-medium leading-[1.05] text-st-blue">somewhere here, signals became software.</div>
+          <svg width="60" height="76" viewBox="0 0 60 76" fill="none" stroke="#3D4BFF" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true" className="ml-[70px] mt-1.5 block">
+            <path d="M30 4C10 18 8 46 34 66" /><path d="M22 64l12 3 1-12" />
+          </svg>
+        </div>
+
+        {TIMELINE.map((s) => (
+          <div key={s.name} className="stop relative pl-7 st:absolute st:left-[var(--l)] st:top-[var(--t)] st:pl-0" style={{ "--l": s.l, "--t": `${s.t}px` }}>
+            {s.live ? (
+              <span className="absolute left-0 top-1 h-[18px] w-[18px] st:-left-[9px] st:-top-[9px]">
+                <span className="absolute inset-0 animate-ping rounded-full bg-st-orange opacity-60" />
+                <span className="absolute inset-0 rounded-full bg-st-orange" />
+              </span>
+            ) : (
+              <span className={`absolute left-0 top-1 h-3.5 w-3.5 rounded-full st:-left-[7px] st:-top-[7px] ${s.first ? "bg-st-ink" : "bg-st-blue"}`} />
+            )}
+            <div className="flex w-[200px] flex-col gap-[5px] st:absolute st:-left-[18px] st:top-[22px]">
+              {s.live ? (
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-st-ink">
+                  <svg width="32" height="24" viewBox="0 0 34 26" aria-hidden="true"><ellipse cx="17" cy="13" rx="15" ry="11" fill="none" stroke="#FF6A1A" strokeWidth="2" strokeDasharray="2 3" /><rect x="11" y="9" width="12" height="8" fill="none" stroke="#F3F1EC" strokeWidth="1.6" /></svg>
+                </div>
+              ) : (
+                <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-[#E4E1D9] text-[10px] text-[#4A4A46]">
+                  {s.logo ? <img src={s.logo} alt={`${s.name} logo`} className="h-full w-full object-contain" /> : "Logo"}
+                </div>
+              )}
+              <div className="mt-1.5 font-hanson text-[17px] leading-tight">{s.name}</div>
+              <div className="font-archivo text-sm text-[#3A3A36]">{s.role}</div>
+              <div className="text-xs text-[#4A4A46]">{s.dates}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
