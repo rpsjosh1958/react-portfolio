@@ -24,6 +24,21 @@
   }
 }
 
+/* homepage intro: _document hides these before the first paint, then the intro timeline brings them in */
+.st-intro :is([data-in], [data-s], [data-lb], .av) {
+  opacity: 0;
+}
+
+/* a sweep behind an image, video or embed until it has loaded (Stadium/ui Load); static under reduced motion */
+.shimmer {
+  background: linear-gradient(100deg, rgba(127, 127, 127, 0.14) 40%, rgba(127, 127, 127, 0.32) 50%, rgba(127, 127, 127, 0.14) 60%) 0 0 / 250% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
 body {
   @apply dark:bg-black dark:text-white;
 }

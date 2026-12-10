@@ -17,7 +17,7 @@ export const NPC_USER = "ysljosh"; // npc.aikins.xyz: live now-playing, the reco
 export { projects };
 
 // `media` fills the LIVE BUILD panel and loads only when the section opens: { video: "/x.mp4" }, { embed: "https://…" }
-// or { image, alt } (`long: true` scrolls a full-page screenshot inside the panel; `phone: true` puts it in a phone). `spots` turns phrases of the body
+// or { image, alt } (`long: true` scrolls a full-page screenshot inside the panel; `phone: true` puts it in a phone, plus `bar: true` if the shot keeps its status bar). `spots` turns phrases of the body
 // into buttons that swap the panel to their own media; pressing one again goes back to `media`.
 export const SECS = [
   { id: "bhim", num: "01", short: "BHIM FEST 2026", kicker: "NEXT.JS / THREE.JS", big: "BHIM FEST\n2026", demo: true, url: "https://bhimfestival.com",
@@ -48,7 +48,14 @@ export const SECS = [
     body: "A picture-rebus game where every board literally shows a phrase. CUT sitting above REST? That’s a cut above the rest. Say what you see.\n\nI designed and built it in Flutter: 159 boards that move, so the motion is the first clue, plus hints and reveals, clean-solve streaks and a live leaderboard. One account works across Literally, Actually and Sorta, and progress follows you between devices.",
     tags: ["FLUTTER", "DART", "RIVERPOD", "FIREBASE"] },
   { id: "affinity", num: "04", short: "AFFINITY", kicker: "DAY JOB · FLUTTER", big: "AFFINITY FOR\nBUSINESS", demo: true,
-    body: "The mobile app for Affinity’s business platform, built in Flutter to sit alongside the existing web app. I’m taking it from design through to testing, and it’s on TestFlight now.",
+    // real TestFlight screens, with the email, business name, balances, account and phone numbers painted out
+    media: { image: "/stadium/affinity-home.webp", alt: "Affinity for Business home: the total balance, hidden, and quick actions for payment links, POS requests and sending money", phone: true, bar: true },
+    spots: {
+      "sign in": { image: "/stadium/affinity-login.webp", alt: "Sign-in screen: Welcome back, enter your email address or number", phone: true, bar: true },
+      "accounts at a glance": { image: "/stadium/affinity-accounts.webp", alt: "Accounts: Business Daily, Growth, Future and Boost (coming soon), balances hidden", phone: true, bar: true },
+      "request payments": { image: "/stadium/affinity-pay.webp", alt: "Waiting for payment: a mobile-wallet request sent to a customer, account and phone numbers hidden", phone: true, bar: true },
+    },
+    body: "The mobile app for Affinity’s business platform, built in Flutter to sit alongside the existing web app. Businesses sign in, see their accounts at a glance and request payments straight to a customer’s mobile wallet.\n\nI’m taking it from design through to testing, and it’s on TestFlight now.",
     tags: ["FLUTTER", "DART", "IOS", "ANDROID"] },
   { id: "side", num: "05", short: "SIDE PROJECTS", kicker: "FOR FUN", big: "SIDE\nPROJECTS", demo: true,
     body: `Actually: ${projects.find((p) => p.id === "actually").description}\n\nTeam Sheet: a lineup and formation app for my FC squad, with animated 3D plays.`,
@@ -108,7 +115,7 @@ export const ABOUT = {
 // 06 Experience. l/t place each stop on the desktop path; `logo` is an image path for the round slot,
 // `url` an optional link under the stop.
 export const TIMELINE = [
-  { name: "KNUST", role: "BSc Telecom Engineering", dates: "[YEAR] – [YEAR]", logo: "/stadium/logos/knust.png", l: "6%", t: 262, first: true },
+  { name: "KNUST", role: "BSc Telecom Engineering", dates: "2019 – 2023", logo: "/stadium/logos/knust.png", l: "6%", t: 262, first: true },
   { name: "National Communications Authority", role: "National Service", dates: "2023 – 2024", logo: "/stadium/logos/nca.png", l: "25%", t: 232 },
   { name: "Pandora Software", role: "Frontend Engineer · React Native ERP", dates: "2024 – 2026", logo: "/stadium/logos/pandora.png", l: "44%", t: 190 },
   { name: "Affinity Africa", role: "Mobile App Developer · Flutter", dates: "2026 – Now", logo: "/stadium/logos/affinity-mark.png", l: "63%", t: 130 },

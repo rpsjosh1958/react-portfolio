@@ -184,8 +184,10 @@ const Card = memo(forwardRef(function Card({ hover, flipped, setFlipped, paused 
 
   const flip = () => setFlipped((f) => !f);
   return (
-    <div ref={ref} className="relative z-[3] h-[190px] w-[320px] [perspective:1000px] st:absolute st:left-1/2 st:top-1/2 st:-ml-[160px] st:-mt-[95px]"
-      onPointerEnter={(e) => mouse(e) && setFlipped(true)} onPointerLeave={(e) => mouse(e) && setFlipped(false)}>
+    // mouse: hover flips it; touch: a tap anywhere but its buttons
+    <div ref={ref} data-in="card" className="relative z-[3] h-[190px] w-[320px] [perspective:1000px] st:absolute st:left-1/2 st:top-1/2 st:-ml-[160px] st:-mt-[95px]"
+      onPointerEnter={(e) => mouse(e) && setFlipped(true)} onPointerLeave={(e) => mouse(e) && setFlipped(false)}
+      onPointerUp={(e) => !mouse(e) && !e.target.closest("button") && flip()}>
       <div className={`relative h-full w-full transition-transform duration-700 ease-[cubic-bezier(.3,.7,.2,1)] [transform-style:preserve-3d] ${flipped ? "[transform:rotateY(180deg)]" : ""}`}>
         <div className={faceCls} inert={flipped ? "" : undefined}>
           <div ref={tiles} aria-hidden="true" className="absolute inset-0 grid grid-cols-10 grid-rows-6">
@@ -261,6 +263,21 @@ export default function Stadium({ posts }) {
 
   // Ambient loops: YOU bobs, and a Mexican wave laps the bowl every 9s as one repeating timeline.
   const { contextSafe } = useGSAP(() => {
+    // Intro, on a full page load (_document hid the pieces, and skips it under reduced motion): the name slides up, the rest of the header drops in,
+    // the lights come on round the bowl, the card is dealt onto the pitch. Opacity only on anything the wave, hover
+    // or zoom also moves, so they never fight.
+    const html = document.documentElement;
+    if (html.classList.contains("st-intro")) {
+      html.classList.remove("st-intro"); // the from()s below take over, before the next paint
+      gsap.timeline({ defaults: { ease: "power3.out" } })
+        .from("[data-in=word]", { yPercent: 110, duration: 0.9, ease: "expo.out", stagger: 0.09 })
+        .from("[data-in=top]", { autoAlpha: 0, y: -10, duration: 0.6, stagger: 0.08 }, 0.2)
+        .from("[data-s]", { autoAlpha: 0, duration: 0.3, stagger: (i) => ((SEATS[i].w - 2.4) / 2.8) * 0.9 }, 0.1)
+        .from("[data-lb]", { autoAlpha: 0, duration: 0.4, stagger: 0.9 / N }, 0.25)
+        .from(card.current, { autoAlpha: 0, yPercent: 35, rotationX: -55, transformPerspective: 900, duration: 1, ease: "expo.out" }, 0.4)
+        .from("[data-in=bottom]", { autoAlpha: 0, y: 14, duration: 0.6, stagger: 0.08 }, 0.6)
+        .from(".av, [data-in=fade]", { autoAlpha: 0, duration: 0.6 }, 0.9);
+    }
     if (reduced()) return;
     gsap.to(".av-bob", { y: -4, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: -1 });
     const wave = gsap.timeline({ repeat: -1 });
@@ -368,10 +385,14 @@ export default function Stadium({ posts }) {
       <div inert={shown ? "" : undefined} className="flex min-h-[100svh] flex-col st:block st:min-h-0">
         <header className="relative z-[4] flex flex-wrap items-start justify-between gap-4 px-5 pt-6 st:absolute st:inset-x-0 st:top-0 st:px-8 st:pt-[26px]">
           <div>
-            <h1 className="m-0 font-hanson text-[20px] tracking-[-.01em]">JOSH TETTEH</h1>
-            <div className="mt-1.5 text-[11px] tracking-[.08em]">PRODUCT DESIGNER + ENGINEER · ACCRA, GH · <span className="font-bold text-st-blue"><Clock /> GMT</span></div>
+            {/* each word slides up out of its own clip line in the intro */}
+            <h1 className="m-0 font-hanson text-[20px] tracking-[-.01em]">
+              <span className="inline-block overflow-hidden pt-px align-bottom"><span data-in="word" className="inline-block">JOSH</span></span>{" "}
+              <span className="inline-block overflow-hidden pt-px align-bottom"><span data-in="word" className="inline-block">TETTEH</span></span>
+            </h1>
+            <div data-in="top" className="mt-1.5 text-[11px] tracking-[.08em]">PRODUCT DESIGNER + ENGINEER · ACCRA, GH · <span className="font-bold text-st-blue"><Clock /> GMT</span></div>
           </div>
-          <nav aria-label="Links" className="relative flex items-center gap-2 max-[359px]:gap-1 laptop:gap-2.5">
+          <nav data-in="top" aria-label="Links" className="relative flex items-center gap-2 max-[359px]:gap-1 laptop:gap-2.5">
             {ICONS.map(([label, href, icon]) => (
               <a key={label} href={href} aria-label={label} {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : href === LINKS.cv ? { download: true } : {})}
                 className={`inline-flex h-[42px] w-[42px] items-center justify-center rounded-full shadow-[inset_0_0_0_1.5px_#111] transition-[background-color,color,transform] duration-200 hover:-translate-y-0.5 hover:bg-st-ink hover:text-st-paper ${ring}`}>
@@ -382,13 +403,14 @@ export default function Stadium({ posts }) {
           </nav>
         </header>
 
-        <div className="relative flex flex-1 flex-col items-center justify-center gap-8 py-8 st:absolute st:inset-0 st:py-0">
+        {/* phones: the extra top room keeps the now-playing tag clear of the 01, without shifting the bowl when a song starts */}
+        <div className="relative flex flex-1 flex-col items-center justify-center gap-8 pb-8 pt-[52px] st:absolute st:inset-0 st:py-0">
           <div className="relative h-[270px] w-[333px] max-[379px]:h-[244px] max-[379px]:w-[301px] st:h-[520px] st:w-[640px]">
             <div className="h-[520px] w-[640px] origin-top-left scale-[.52] max-[379px]:scale-[.47] st:scale-100">
               <div ref={zoomBox} className="relative h-full w-full"><Bowl enter={api.enter} leave={api.leave} open={api.open} /></div>
             </div>
             {/* phones: the card sits below the bowl, so the empty pitch carries the title, then the section's own as it opens */}
-            <p className="pointer-events-none absolute left-1/2 top-1/2 m-0 w-[150px] -translate-x-1/2 -translate-y-1/2 whitespace-pre-line text-center font-hanson text-[13px] leading-[1.1] max-[379px]:text-[12px] st:hidden">
+            <p data-in="fade" className="pointer-events-none absolute left-1/2 top-1/2 m-0 w-[150px] -translate-x-1/2 -translate-y-1/2 whitespace-pre-line text-center font-hanson text-[13px] leading-[1.1] max-[379px]:text-[12px] st:hidden">
               {hover >= 0 ? SECS[hover].big : "EVERY SECTION\nIS A PROJECT."}
             </p>
           </div>
@@ -396,11 +418,11 @@ export default function Stadium({ posts }) {
         </div>
 
         <div className="relative z-[4] flex flex-wrap items-end justify-between gap-5 px-5 pb-8 st:static">
-          <div className="hidden max-w-[340px] text-[11px] leading-[1.7] tracking-[.06em] st:absolute st:bottom-7 st:left-8 st:block">
+          <div data-in="bottom" className="hidden max-w-[340px] text-[11px] leading-[1.7] tracking-[.06em] st:absolute st:bottom-7 st:left-8 st:block">
             <div className="font-bold">EVERY SECTION IS A PROJECT.</div>
             <div className="text-[#4A4A46]">Hover to preview on the pitch. Click to take your seat.</div>
           </div>
-          <button onClick={() => api.open(N - 1)}
+          <button data-in="bottom" onClick={() => api.open(N - 1)}
             className={`inline-flex min-h-[48px] w-full items-center justify-center gap-3 bg-st-ink px-5 font-hanson text-[15px] text-st-paper st:absolute st:bottom-[26px] st:right-8 st:w-auto ${ring}`}>
             SAY HELLO <Arrow size={18} />
           </button>
