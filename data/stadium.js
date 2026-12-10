@@ -9,7 +9,7 @@ export const LINKS = {
   linkedin: social("LinkedIn"),
   x: social("Twitter"),
   email: social("Email"),
-  cv: "/cv.pdf", // [ADD: drop your CV at public/cv.pdf]
+  cv: "/cv.pdf", // JOSH TETTEH CV 2026
 };
 const EMAIL = LINKS.email.replace("mailto:", "");
 const biz360 = projects.find((p) => p.id === "biz360"); // section 05: its link and stack come from the JSON

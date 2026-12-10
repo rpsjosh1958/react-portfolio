@@ -74,6 +74,19 @@ const FlipIcon = () => (
   </svg>
 );
 
+// The RPS ART mark (public/images/LOADERLOGO.svg), framed tight to its letters: the ME card and the splash.
+const RPS = [
+  "M518.34,1286.06l-188.62-343.28h200.24c16.09,0,29.64-5.5,40.67-16.54,11.02-11.02,16.54-24.58,16.54-40.67s-5.52-29.64-16.54-40.67c-11.03-11.02-24.58-16.54-40.67-16.54H243.89v457.7h-114.43v-572.13h400.49c47.67,0,88.19,16.69,121.58,50.06,33.37,33.38,50.06,73.9,50.06,121.58s-16.69,88.21-50.06,121.58-73.9,50.06-121.58,50.06h-25.03l126.94,228.85h-113.53Z",
+  "M829.35,1286.06h-114.43v-572.13h400.49c47.67,0,88.19,16.69,121.58,50.06,33.37,33.38,50.06,73.9,50.06,121.58s-16.69,88.21-50.06,121.58c-33.38,33.38-73.9,50.06-121.58,50.06h-219.29v-114.43h219.29c16.09,0,29.64-5.5,40.67-16.54s16.54-24.58,16.54-40.67-5.52-29.64-16.54-40.67c-11.03-11.02-24.58-16.54-40.67-16.54h-286.06v457.7Z",
+  "M1698.89,1286.06h-686.55v-114.43h686.55c16.09,0,29.64-5.5,40.67-16.54s16.54-24.58,16.54-40.67-5.52-29.64-16.54-40.67c-11.03-11.02-24.58-16.54-40.67-16.54h-228.85c-47.69,0-88.21-16.68-121.58-50.06-33.38-33.37-50.06-73.89-50.06-121.58s16.68-88.19,50.06-121.58c33.37-33.37,73.89-50.06,121.58-50.06h343.28v114.43h-343.28c-16.09,0-29.65,5.52-40.67,16.54s-16.54,24.58-16.54,40.67,5.5,29.65,16.54,40.67c11.02,11.03,24.58,16.54,40.67,16.54h228.85c47.67,0,88.19,16.69,121.58,50.06,33.37,33.38,50.06,73.9,50.06,121.58s-16.69,88.21-50.06,121.58c-33.38,33.38-73.9,50.06-121.58,50.06Z",
+  "M1586.85,1399l40.5-85.06,40.5,85.06h-18.23l-22.28-46.58-22.28,46.58h-18.23Z",
+  "M1745.57,1432.84l-45.3-82.45h28.35c2.28,0,4.2-.78,5.76-2.34s2.34-3.48,2.34-5.76-.78-4.2-2.34-5.76c-1.56-1.56-3.48-2.34-5.76-2.34h-40.5v64.81h-16.2v-81.01h56.71c6.75,0,12.49,2.36,17.21,7.09,4.73,4.73,7.09,10.46,7.09,17.21s-2.36,12.49-7.09,17.21c-4.73,4.73-10.46,7.09-17.21,7.09h-3.54l36.75,66.25h-16.25Z",
+  "M1804.94,1334.19v64.81h-16.2v-64.81h-32.4v-16.2h81.01v16.2h-32.4Z",
+];
+const RpsMark = (props) => (
+  <svg viewBox="120 705 1725 735" aria-hidden="true" {...props}>{RPS.map((d) => <path key={d} d={d} />)}</svg>
+);
+
 const ICONS = [
   ["GitHub", LINKS.github, <svg key="g" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3" /></svg>],
   ["LinkedIn", LINKS.linkedin, <svg key="l" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4z" /></svg>],
@@ -125,15 +138,7 @@ const Motif = ({ c }) =>
       {c.logos.map(([src, h]) => <img key={src} src={src} alt="" style={{ height: h }} />)}
     </span>
   ) : c.motif === "rps" ? (
-    // the RPS ART mark (public/images/LOADERLOGO.svg), framed tight to its letters, in the card's ink
-    <svg width="70" height="30" viewBox="120 705 1725 735" fill={c.ink} aria-hidden="true">
-      <path d="M518.34,1286.06l-188.62-343.28h200.24c16.09,0,29.64-5.5,40.67-16.54,11.02-11.02,16.54-24.58,16.54-40.67s-5.52-29.64-16.54-40.67c-11.03-11.02-24.58-16.54-40.67-16.54H243.89v457.7h-114.43v-572.13h400.49c47.67,0,88.19,16.69,121.58,50.06,33.37,33.38,50.06,73.9,50.06,121.58s-16.69,88.21-50.06,121.58-73.9,50.06-121.58,50.06h-25.03l126.94,228.85h-113.53Z" />
-      <path d="M829.35,1286.06h-114.43v-572.13h400.49c47.67,0,88.19,16.69,121.58,50.06,33.37,33.38,50.06,73.9,50.06,121.58s-16.69,88.21-50.06,121.58c-33.38,33.38-73.9,50.06-121.58,50.06h-219.29v-114.43h219.29c16.09,0,29.64-5.5,40.67-16.54s16.54-24.58,16.54-40.67-5.52-29.64-16.54-40.67c-11.03-11.02-24.58-16.54-40.67-16.54h-286.06v457.7Z" />
-      <path d="M1698.89,1286.06h-686.55v-114.43h686.55c16.09,0,29.64-5.5,40.67-16.54s16.54-24.58,16.54-40.67-5.52-29.64-16.54-40.67c-11.03-11.02-24.58-16.54-40.67-16.54h-228.85c-47.69,0-88.21-16.68-121.58-50.06-33.38-33.37-50.06-73.89-50.06-121.58s16.68-88.19,50.06-121.58c33.37-33.37,73.89-50.06,121.58-50.06h343.28v114.43h-343.28c-16.09,0-29.65,5.52-40.67,16.54s-16.54,24.58-16.54,40.67,5.5,29.65,16.54,40.67c11.02,11.03,24.58,16.54,40.67,16.54h228.85c47.67,0,88.19,16.69,121.58,50.06,33.37,33.38,50.06,73.9,50.06,121.58s-16.69,88.21-50.06,121.58c-33.38,33.38-73.9,50.06-121.58,50.06Z" />
-      <path d="M1586.85,1399l40.5-85.06,40.5,85.06h-18.23l-22.28-46.58-22.28,46.58h-18.23Z" />
-      <path d="M1745.57,1432.84l-45.3-82.45h28.35c2.28,0,4.2-.78,5.76-2.34s2.34-3.48,2.34-5.76-.78-4.2-2.34-5.76c-1.56-1.56-3.48-2.34-5.76-2.34h-40.5v64.81h-16.2v-81.01h56.71c6.75,0,12.49,2.36,17.21,7.09,4.73,4.73,7.09,10.46,7.09,17.21s-2.36,12.49-7.09,17.21c-4.73,4.73-10.46,7.09-17.21,7.09h-3.54l36.75,66.25h-16.25Z" />
-      <path d="M1804.94,1334.19v64.81h-16.2v-64.81h-32.4v-16.2h81.01v16.2h-32.4Z" />
-    </svg>
+    <RpsMark width="70" height="30" fill={c.ink} />
   ) : c.motif === "bars" ? (
     <div className="h-[22px] w-[54px]" aria-hidden="true"
       style={{ background: `repeating-linear-gradient(90deg, ${c.ink} 0 2px, transparent 2px 4px, ${c.ink} 4px 5px, transparent 5px 8px)` }} />
@@ -241,12 +246,13 @@ const Card = memo(forwardRef(function Card({ hover, flipped, setFlipped, paused 
               <button onClick={flip} className={flipCls} aria-label="Flip card back"><FlipIcon /></button>
             </span>
           </div>
-          <div className="grid flex-1 grid-cols-2 grid-rows-3 gap-[5px]">
+          {/* rows split what's left of the card, and each name stays on one line, so a long one can't push the grid off it */}
+          <div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-3 gap-1.5">
             {WORKS.map((w) => (
               <button key={w.id} onClick={() => go({ w: w.id })}
-                className="group flex flex-col items-start justify-center gap-[3px] rounded-md bg-[#1C1C1F] px-2.5 text-left transition-colors duration-200 hover:bg-st-orange hover:text-st-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-st-orange">
-                <span className="font-hanson text-[12px]">{w.name}</span>
-                <span className="text-[8.5px] tracking-[.08em] text-[#B8B5AD] group-hover:text-st-ink">{w.type}</span>
+                className="group flex min-w-0 flex-col items-start justify-center gap-1 rounded-md bg-[#1C1C1F] px-2 text-left transition-colors duration-200 hover:bg-st-orange hover:text-st-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-st-orange">
+                <span className="max-w-full truncate font-hanson text-[11px] leading-tight">{w.name}</span>
+                <span className="max-w-full truncate text-[8.5px] leading-tight tracking-[.08em] text-[#B8B5AD] group-hover:text-st-ink">{w.type}</span>
               </button>
             ))}
           </div>
@@ -259,7 +265,7 @@ const Card = memo(forwardRef(function Card({ hover, flipped, setFlipped, paused 
 export default function Stadium({ posts }) {
   const router = useRouter();
   const root = useRef(), zoomBox = useRef(), card = useRef(), overlay = useRef();
-  const tl = useRef(), cur = useRef(-1), leaving = useRef(), pending = useRef(null), ride = useRef();
+  const tl = useRef(), cur = useRef(-1), leaving = useRef(), pending = useRef(null), ride = useRef(), splash = useRef(), lift = useRef();
   const [hover, setHover] = useState(-1);
   const [flipped, setFlipped] = useState(false);
   const [shown, setShown] = useState(null); // what the detail view renders: { sec } | { work } | { all }
@@ -272,9 +278,11 @@ export default function Stadium({ posts }) {
     // the lights come on round the bowl, the card is dealt onto the pitch. Opacity only on anything the wave, hover
     // or zoom also moves, so they never fight.
     const html = document.documentElement;
+    window.stLive = true; // _document's fallback stands down
+    let intro;
     if (html.classList.contains("st-intro")) {
       html.classList.remove("st-intro"); // the from()s below take over, before the next paint
-      gsap.timeline({ defaults: { ease: "power3.out" } })
+      intro = gsap.timeline({ defaults: { ease: "power3.out" } })
         .from("[data-in=word]", { yPercent: 110, duration: 0.9, ease: "expo.out", stagger: 0.09 })
         .from("[data-in=top]", { autoAlpha: 0, y: -10, duration: 0.6, stagger: 0.08 }, 0.2)
         .from("[data-s]", { autoAlpha: 0, duration: 0.3, stagger: (i) => ((SEATS[i].w - 2.4) / 2.8) * 0.9 }, 0.1)
@@ -282,6 +290,19 @@ export default function Stadium({ posts }) {
         .from(card.current, { autoAlpha: 0, yPercent: 35, rotationX: -55, transformPerspective: 900, duration: 1, ease: "expo.out" }, 0.4)
         .from("[data-in=bottom]", { autoAlpha: 0, y: 14, duration: 0.6, stagger: 0.08 }, 0.6)
         .from(".av, [data-in=fade]", { autoAlpha: 0, duration: 0.6 }, 0.9);
+    }
+    // The splash (once a session, see _document) plays its own CSS from the first paint. Once the app is live and
+    // that has had ~1.3s, it lifts away and the intro plays as it rises. A tap or any key lifts it straight away.
+    if (html.classList.contains("st-splash")) {
+      const t = gsap.timeline({ paused: true })
+        // the curtain's bottom edge rises (a clip, not a move: moving it would count as a layout shift)
+        .fromTo(splash.current, { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 100% 0%)", duration: 1.1, ease: "expo.inOut", onComplete: () => html.classList.remove("st-splash") })
+        .to(".sp-in", { autoAlpha: 0, duration: 0.5, ease: "power2.in" }, 0.15);
+      if (intro) t.add(intro, 0.25);
+      const go = () => { hold.kill(); lift.current = null; t.play(); };
+      const hold = gsap.delayedCall(Math.max(0, 1.3 - performance.now() / 1000), go);
+      lift.current = go;
+      addEventListener("keydown", () => lift.current?.(), { once: true });
     }
     if (reduced()) return;
     gsap.to(".av-bob", { y: -4, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: -1 });
@@ -395,11 +416,11 @@ export default function Stadium({ posts }) {
               <span className="inline-block overflow-hidden pt-px align-bottom"><span data-in="word" className="inline-block">JOSH</span></span>{" "}
               <span className="inline-block overflow-hidden pt-px align-bottom"><span data-in="word" className="inline-block">TETTEH</span></span>
             </h1>
-            <div data-in="top" className="mt-1.5 text-[11px] tracking-[.08em]">PRODUCT DESIGNER + ENGINEER · ACCRA, GH · <span className="font-bold text-st-blue"><Clock /> GMT</span></div>
+            <div className="mt-1.5 text-[11px] tracking-[.08em]">PRODUCT DESIGNER + ENGINEER · ACCRA, GH · <span className="font-bold text-st-blue"><Clock /> GMT</span></div>
           </div>
           <nav data-in="top" aria-label="Links" className="relative flex items-center gap-2 max-[359px]:gap-1 laptop:gap-2.5">
             {ICONS.map(([label, href, icon]) => (
-              <a key={label} href={href} aria-label={label} {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : href === LINKS.cv ? { download: true } : {})}
+              <a key={label} href={href} aria-label={label} {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : href === LINKS.cv ? { download: "Josh-Tetteh-CV.pdf" } : {})}
                 className={`inline-flex h-[42px] w-[42px] items-center justify-center rounded-full shadow-[inset_0_0_0_1.5px_#111] transition-[background-color,color,transform] duration-200 hover:-translate-y-0.5 hover:bg-st-ink hover:text-st-paper ${ring}`}>
                 {icon}
               </a>
@@ -431,6 +452,23 @@ export default function Stadium({ posts }) {
             className={`inline-flex min-h-[48px] w-full items-center justify-center gap-3 bg-st-ink px-5 font-hanson text-[15px] text-st-paper st:absolute st:bottom-[26px] st:right-8 st:w-auto ${ring}`}>
             SAY HELLO <Arrow size={18} />
           </button>
+        </div>
+      </div>
+
+      {/* splash: an ink curtain, hidden unless _document set .st-splash. The mark wipes in and the seven dots fill
+          (globals.css), then the curtain rises off the stadium. */}
+      <div ref={splash} aria-hidden="true" onPointerDown={() => lift.current?.()}
+        className="st-splash-el fixed inset-0 z-[7] hidden items-center justify-center bg-st-ink text-st-paper">
+        <div className="sp-in flex flex-col items-center gap-7">
+          {/* an ink cover shrinks off the mark: a clip-path wipe would count as a layout shift */}
+          <div className="relative">
+            <RpsMark className="block h-auto w-[min(280px,62vw)]" fill="#F3F1EC" />
+            <span className="st-splash-cover absolute -inset-1 bg-st-ink" />
+          </div>
+          <div className="flex gap-2.5">
+            {SECS.map((c, i) => <i key={c.id} className="st-splash-dot h-[7px] w-[7px] rounded-full bg-[#3A3A36]" style={{ "--i": i }} />)}
+          </div>
+          <p className="m-0 text-[11px] tracking-[.16em] text-st-seat">JOSH TETTEH · ACCRA, GH</p>
         </div>
       </div>
 
