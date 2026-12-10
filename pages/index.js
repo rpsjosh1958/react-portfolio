@@ -4,7 +4,7 @@ import { getAllPosts, byChapter } from "../utils/api";
 
 export default function Home({ posts }) {
   return (
-    <Paper title="Josh Tetteh · The Stadium" description="Josh Tetteh, product designer and engineer in Accra, Ghana. Every section is a project.">
+    <Paper title="Josh Tetteh" description="Josh Tetteh, product designer and engineer in Accra, Ghana. Every section is a project.">
       <Stadium posts={posts} />
     </Paper>
   );

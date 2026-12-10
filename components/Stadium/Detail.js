@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { SECS, WORKS, TIMELINE, ABOUT, projects } from "../../data/stadium";
-import { ring, Arrow, BACK, NEXT, pad, chip, outline, solid, postLabel } from "./ui";
+import { ring, Arrow, BACK, NEXT, pad, chip, outline, solid, postLabel, Load } from "./ui";
 
 const ext = (href) => (href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {});
 
@@ -16,7 +16,7 @@ export default function Detail({ shown, go, posts }) {
     <div className="grid min-h-full grid-rows-[auto_1fr_auto] gap-[22px] px-5 py-6 st:px-8 st:py-[26px]">
       <div className="fu flex flex-wrap items-center justify-between gap-4">
         <button data-back onClick={() => go({})} className={outline}>
-          <Arrow d={BACK} />BACK TO THE STADIUM
+          <Arrow d={BACK} />BACK HOME
         </button>
         <div className="text-[11px] tracking-[.1em]">{label}</div>
       </div>
@@ -82,31 +82,32 @@ function Project({ num, big, body, tags, url, urlLabel = "VISIT THE LIVE SITE", 
 
 // Mounted only while the detail view is open, so its video / embed / image only loads then.
 // A missing video falls back to the placeholder. `long` scrolls a full-page screenshot inside the panel.
-function Live({ video, embed, image, alt = "", long, phone, tag }) {
+function Live({ video, embed, image, alt = "", long, phone, bar, tag }) {
   const [failed, setFailed] = useState(false);
   const fill = "absolute inset-0 h-full w-full";
   const tagCls = "pointer-events-none absolute bg-st-ink px-2 py-1 text-[11px] tracking-[.14em] text-[#8E9BFF]";
   if (failed) video = null;
   return (
     <div id="live-build" className={`fu relative flex min-w-0 flex-[1_1_380px] flex-col items-center justify-center gap-2.5 overflow-hidden p-6 text-center text-st-paper ${phone ? "min-h-[560px] bg-st-orange" : long ? "min-h-[440px] bg-st-ink" : "min-h-[320px] bg-st-ink"}`}>
-      {video ? <video className={`${fill} object-cover`} src={video} autoPlay muted loop playsInline onError={() => setFailed(true)} />
-        : embed ? <iframe className={`${fill} border-0`} src={embed} title="Live build" loading="lazy" />
+      {video ? <Load as="video" className={`${fill} object-cover`} src={video} autoPlay muted loop playsInline onError={() => setFailed(true)} />
+        : embed ? <Load as="iframe" className={`${fill} border-0`} src={embed} title="Live build" loading="lazy" />
         : image && phone ? (
           <div className={`${fill} flex items-center justify-center px-6 pb-6 pt-14`}>
-            <div className="aspect-[390/882] h-full max-h-[640px] rounded-[44px] bg-st-ink p-2 shadow-[0_24px_48px_rgba(17,17,17,.35)]">
-              <div className="flex h-full flex-col overflow-hidden rounded-[36px] bg-[#0F0F14]">
-                <div className="flex h-[4.3%] shrink-0 items-center justify-center"><span className="h-[58%] w-[30%] rounded-full bg-black" /></div>
-                <img className="min-h-0 w-full flex-1 object-cover object-top" src={image} alt={alt} decoding="async" />
+            {/* `bar`: the shot has its own status bar, so the island floats over it and the frame fits the full shot */}
+            <div className={`${bar ? "aspect-[390/820]" : "aspect-[390/882]"} h-full max-h-[640px] rounded-[44px] bg-st-ink p-2 shadow-[0_24px_48px_rgba(17,17,17,.35)]`}>
+              <div className="relative flex h-full flex-col overflow-hidden rounded-[36px] bg-[#0F0F14]">
+                <div className={`flex h-[4.3%] shrink-0 items-center justify-center ${bar ? "absolute inset-x-0 top-0" : ""}`}><span className="h-[58%] w-[30%] rounded-full bg-black" /></div>
+                <Load className="min-h-0 w-full flex-1 object-cover object-top" src={image} alt={alt} decoding="async" />
               </div>
             </div>
           </div>
         )
         : image && long ? (
           <div className={`${fill} overflow-y-auto overscroll-contain ${ring} focus-visible:-outline-offset-2`} tabIndex={0} role="region" aria-label={`${alt}, scrollable`}>
-            <img className="block h-auto w-full" src={image} alt={alt} decoding="async" />
+            <Load className="block h-auto min-h-full w-full" src={image} alt={alt} decoding="async" />
           </div>
         )
-        : image ? <img className={`${fill} object-cover object-top`} src={image} alt={alt} loading="lazy" decoding="async" />
+        : image ? <Load className={`${fill} object-cover object-top`} src={image} alt={alt} loading="lazy" decoding="async" />
         : (
           <>
             <span className="text-[11px] tracking-[.14em] text-[#8E9BFF]">LIVE BUILD{tag && ` · ${tag.toUpperCase()}`}</span>
@@ -121,11 +122,21 @@ function Live({ video, embed, image, alt = "", long, phone, tag }) {
 }
 
 // 07 Contact's right-hand panel. /blog is a plain <a>: a full page load brings in the blog's fonts (see _document).
-// IMG_8199 crushed to sand: an alpha mask of ink grains (public/stadium/josh-sand.png), so CSS can recolour it.
-const Portrait = ({ className }) => (
-  <div role="img" aria-label="Portrait of Josh" className={`shrink-0 bg-st-ink transition-colors duration-500 hover:bg-st-blue ${className}`}
-    style={{ WebkitMaskImage: "url(/stadium/josh-sand.png)", maskImage: "url(/stadium/josh-sand.png)", WebkitMaskSize: "100% 100%", maskSize: "100% 100%" }} />
-);
+// IMG_8199 crushed to sand: an alpha mask of ink grains, so CSS can recolour it. A mask draws nothing until it
+// loads, so it shimmers until then.
+const SAND = "/stadium/josh-sand.png";
+const mask = { WebkitMaskImage: `url(${SAND})`, maskImage: `url(${SAND})`, WebkitMaskSize: "100% 100%", maskSize: "100% 100%" };
+function Portrait({ className }) {
+  const [done, setDone] = useState(false);
+  useEffect(() => {
+    const i = new Image();
+    i.onload = i.onerror = () => setDone(true);
+    i.src = SAND;
+    if (i.complete) setDone(true);
+  }, []);
+  return <div role="img" aria-label="Portrait of Josh" style={done ? mask : undefined}
+    className={`shrink-0 ${done ? "bg-st-ink transition-colors duration-500 hover:bg-st-blue" : "shimmer"} ${className}`} />;
+}
 
 // Wide screens: bio across the top, then What I do + Elsewhere beside Writing, so it all fits one screen.
 function About({ posts = [] }) {
@@ -287,7 +298,7 @@ function Journey() {
                   </div>
                 ) : (
                   <div className={`flex h-14 w-14 items-center justify-center overflow-hidden rounded-full text-[10px] text-[#4A4A46] ${s.logo ? "bg-white p-2.5 shadow-[inset_0_0_0_1px_#E4E1D9]" : "bg-[#E4E1D9]"}`}>
-                    {s.logo ? <img src={s.logo} alt={`${s.name} logo`} className="h-full w-full object-contain" /> : "Logo"}
+                    {s.logo ? <Load src={s.logo} alt={`${s.name} logo`} className="h-full w-full object-contain" /> : "Logo"}
                   </div>
                 )}
                 <div className="mt-1.5 font-hanson text-[17px] leading-tight">{s.name}</div>

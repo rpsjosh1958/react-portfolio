@@ -8,7 +8,7 @@ export default function Blog({ groups, total }) {
       <div className="min-h-screen bg-st-paper font-jbmono text-st-ink">
         <div className="flex flex-col gap-10 px-5 py-6 st:px-8 st:py-[26px]">
           <header className="flex flex-col items-start gap-4 st:flex-row st:items-center st:justify-between">
-            <Link href="/" className={outline}><Arrow d={BACK} />BACK TO THE STADIUM</Link>
+            <Link href="/" className={outline}><Arrow d={BACK} />BACK HOME</Link>
             <span className="text-[11px] tracking-[.1em]">WRITING · {pad(total)} POSTS</span>
           </header>
 

@@ -9,15 +9,16 @@ export const LINKS = {
   linkedin: social("LinkedIn"),
   x: social("Twitter"),
   email: social("Email"),
-  cv: "/cv.pdf", // [ADD: drop your CV at public/cv.pdf]
+  cv: "/cv.pdf", // JOSH TETTEH CV 2026
 };
 const EMAIL = LINKS.email.replace("mailto:", "");
+const biz360 = projects.find((p) => p.id === "biz360"); // section 05: its link and stack come from the JSON
 export const NPC_USER = "ysljosh"; // npc.aikins.xyz: live now-playing, the record in the header
 
 export { projects };
 
 // `media` fills the LIVE BUILD panel and loads only when the section opens: { video: "/x.mp4" }, { embed: "https://…" }
-// or { image, alt } (`long: true` scrolls a full-page screenshot inside the panel; `phone: true` puts it in a phone). `spots` turns phrases of the body
+// or { image, alt } (`long: true` scrolls a full-page screenshot inside the panel; `phone: true` puts it in a phone, plus `bar: true` if the shot keeps its status bar). `spots` turns phrases of the body
 // into buttons that swap the panel to their own media; pressing one again goes back to `media`.
 export const SECS = [
   { id: "bhim", num: "01", short: "BHIM FEST 2026", kicker: "NEXT.JS / THREE.JS", big: "BHIM FEST\n2026", demo: true, url: "https://bhimfestival.com",
@@ -48,13 +49,22 @@ export const SECS = [
     body: "A picture-rebus game where every board literally shows a phrase. CUT sitting above REST? That’s a cut above the rest. Say what you see.\n\nI designed and built it in Flutter: 159 boards that move, so the motion is the first clue, plus hints and reveals, clean-solve streaks and a live leaderboard. One account works across Literally, Actually and Sorta, and progress follows you between devices.",
     tags: ["FLUTTER", "DART", "RIVERPOD", "FIREBASE"] },
   { id: "affinity", num: "04", short: "AFFINITY", kicker: "DAY JOB · FLUTTER", big: "AFFINITY FOR\nBUSINESS", demo: true,
-    body: "The mobile app for Affinity’s business platform, built in Flutter to sit alongside the existing web app. I’m taking it from design through to testing, and it’s on TestFlight now.",
+    // real TestFlight screens, with the email, business name, balances, account and phone numbers painted out
+    media: { image: "/stadium/affinity-home.webp", alt: "Affinity for Business home: the total balance, hidden, and quick actions for payment links, POS requests and sending money", phone: true, bar: true },
+    spots: {
+      "sign in": { image: "/stadium/affinity-login.webp", alt: "Sign-in screen: Welcome back, enter your email address or number", phone: true, bar: true },
+      "accounts at a glance": { image: "/stadium/affinity-accounts.webp", alt: "Accounts: Business Daily, Growth, Future and Boost (coming soon), balances hidden", phone: true, bar: true },
+      "request payments": { image: "/stadium/affinity-pay.webp", alt: "Waiting for payment: a mobile-wallet request sent to a customer, account and phone numbers hidden", phone: true, bar: true },
+    },
+    body: "The mobile app for Affinity’s business platform, built in Flutter to sit alongside the existing web app. Businesses sign in, see their accounts at a glance and request payments straight to a customer’s mobile wallet.\n\nI’m taking it from design through to testing, and it’s on TestFlight now.",
     tags: ["FLUTTER", "DART", "IOS", "ANDROID"] },
-  { id: "side", num: "05", short: "SIDE PROJECTS", kicker: "FOR FUN", big: "SIDE\nPROJECTS", demo: true,
-    body: `Actually: ${projects.find((p) => p.id === "actually").description}\n\nTeam Sheet: a lineup and formation app for my FC squad, with animated 3D plays.`,
-    tags: ["GAMES", "CSS 3D", "NETLIFY"] },
+  { id: "biz360", num: "05", short: "BIZ360", kicker: "PANDORA · REACT NATIVE", big: "BIZ360\nERP", demo: true,
+    url: biz360.url, urlLabel: "VISIT BIZ360",
+    media: { image: "/stadium/biz360-store.webp", alt: "Biz360 ERP on the App Store, by Pandora Software: its sign-in screen and a dashboard of orders, invoices and top vendors", phone: true, bar: true },
+    body: "Pandora Software’s ERP. The web app runs the business, and the Biz360 app takes it to iOS and Android: employee self-service, plus dashboards for orders, invoices and top vendors.\n\nI led the mobile build in React Native and Expo as a frontend engineer at Pandora, from 2024 to 2026.",
+    tags: biz360.stack.map((t) => t.toUpperCase()) },
   { id: "journey", num: "06", short: "EXPERIENCE", kicker: "THE JOURNEY", big: "A LITTLE\nCONTEXT", demo: false, body: "", tags: [] },
-  { id: "contact", num: "07", short: "CONTACT", kicker: "EXIT GATE", big: "SAY\nHELLO", demo: false,
+  { id: "contact", num: "07", short: "ME", kicker: "EXIT GATE", big: "SAY\nHELLO", demo: false,
     body: `Got a project?\n\nEmail: ${EMAIL}`,
     url: LINKS.email, urlLabel: "EMAIL ME",
     tags: ["OPEN TO WORK", ["GITHUB", LINKS.github], ["LINKEDIN", LINKS.linkedin], ["X", LINKS.x]] },
@@ -74,13 +84,13 @@ export const CARDS = {
   newmont: { bg: "#14233F", ink: "#F3F1EC", accent: "#D4AF5A", logos: [["/stadium/logos/newmont.png", 12], ["/stadium/logos/newmont-20.png", 26]], tile: true, label: "PAVILION · 02", title: "NEWMONT\nAT 20", sub: "THREE.JS · TO-SCALE PLANNING MAP", fL: "20.11.26", fR: "AHAFO, GH" },
   literally: { bg: "#F15822", ink: "#F3F1EC", accent: "#111111", motif: "lit", label: "PUZZLE PASS · 03", title: "LITERALLY", sub: "SAY WHAT YOU SEE. · PICTURE REBUS GAME", fL: "159 BOARDS", fR: "FLUTTER" },
   affinity: { bg: "#3D4BFF", ink: "#F3F1EC", accent: "#E1FF4F", logos: [["/stadium/logos/affinity.png", 34]], label: "BUSINESS · 04", title: "AFFINITY FOR\nBUSINESS", sub: "FLUTTER · ON TESTFLIGHT", fL: "•••• 2026", fR: "MOBILE DEV" },
-  side: { bg: "#E1FF4F", ink: "#111111", accent: "#111111", motif: "ring", label: "PLAYGROUND · 05", title: "SIDE\nPROJECTS", sub: "ACTUALLY · TEAM SHEET", fL: "FOR FUN", fR: "NETLIFY" },
+  biz360: { bg: "#235E8C", ink: "#F3F1EC", accent: "#BFE0F5", logos: [["/stadium/logos/biz360.png", 34]], tile: true, label: "ENTERPRISE · 05", title: "BIZ360\nERP", sub: "REACT NATIVE · EXPO · IOS + ANDROID", fL: "2024 – 26", fR: "PANDORA" },
   journey: { bg: "#E8E5DD", ink: "#111111", accent: "#FF6A1A", motif: "bars", label: "EXPERIENCE · 06", title: "A LITTLE\nCONTEXT", sub: "KNUST → NCA → PANDORA → AFFINITY", fL: "2023", fR: "NOW" },
-  contact: { bg: "#FF6A1A", ink: "#111111", accent: "#111111", motif: "qr", label: "EXIT GATE · 07", title: "SAY\nHELLO", sub: EMAIL, fL: "ACCRA, GH", fR: "OPEN TO WORK" },
+  contact: { bg: "#FF6A1A", ink: "#111111", accent: "#111111", motif: "rps", label: "EXIT GATE · 07", title: "SAY\nHELLO", sub: EMAIL, fL: "ACCRA, GH", fR: "OPEN TO WORK" },
 };
 
 // Back of the card: Selected Works, straight from projects-data.json.
-export const WORKS = ["maleewa", "actually", "copdrop", "sorta", "chaos", "biz360"].map((id) => {
+export const WORKS = ["maleewa", "actually", "copdrop", "sorta", "chaos", "kamen"].map((id) => {
   const p = projects.find((x) => x.id === id);
   return { id, name: p.title, type: `${p.category} · ${p.stack[0]}`.toUpperCase(), body: p.description,
     tags: p.stack.map((t) => t.toUpperCase()), url: p.url, image: p.image };
@@ -108,7 +118,7 @@ export const ABOUT = {
 // 06 Experience. l/t place each stop on the desktop path; `logo` is an image path for the round slot,
 // `url` an optional link under the stop.
 export const TIMELINE = [
-  { name: "KNUST", role: "BSc Telecom Engineering", dates: "[YEAR] – [YEAR]", logo: "/stadium/logos/knust.png", l: "6%", t: 262, first: true },
+  { name: "KNUST", role: "BSc Telecom Engineering", dates: "2019 – 2023", logo: "/stadium/logos/knust.png", l: "6%", t: 262, first: true },
   { name: "National Communications Authority", role: "National Service", dates: "2023 – 2024", logo: "/stadium/logos/nca.png", l: "25%", t: 232 },
   { name: "Pandora Software", role: "Frontend Engineer · React Native ERP", dates: "2024 – 2026", logo: "/stadium/logos/pandora.png", l: "44%", t: 190 },
   { name: "Affinity Africa", role: "Mobile App Developer · Flutter", dates: "2026 – Now", logo: "/stadium/logos/affinity-mark.png", l: "63%", t: 130 },

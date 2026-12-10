@@ -83,7 +83,7 @@
     "description": "A full-stack marketplace for buyers and sellers, with a shop, admin system and a companion mobile app.",
     "url": "https://copdrop.io",
     "github": "",
-    "image": "/images/work images/copdrop.PNG",
+    "image": "/images/work images/copdrop.png",
     "stack": ["Next.js", "React", "React Native", "Expo", "Firebase", "Tailwind CSS"],
     "category": "E-Commerce",
     "year": "2025",

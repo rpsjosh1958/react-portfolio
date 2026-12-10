@@ -38,7 +38,6 @@ const CLIP = SECS.map((_, i) => {
 const HOME = [CX, CY + 125]; // where YOU stands when nothing is hovered
 const ZOOM = 2.6;
 const JOURNEY = SECS.findIndex((s) => s.id === "journey");
-const QR = [1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1];
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mouse = (e) => e.pointerType === "mouse";
@@ -73,6 +72,19 @@ const FlipIcon = () => (
   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
     <path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5" />
   </svg>
+);
+
+// The RPS ART mark (public/images/LOADERLOGO.svg), framed tight to its letters: the ME card and the splash.
+const RPS = [
+  "M518.34,1286.06l-188.62-343.28h200.24c16.09,0,29.64-5.5,40.67-16.54,11.02-11.02,16.54-24.58,16.54-40.67s-5.52-29.64-16.54-40.67c-11.03-11.02-24.58-16.54-40.67-16.54H243.89v457.7h-114.43v-572.13h400.49c47.67,0,88.19,16.69,121.58,50.06,33.37,33.38,50.06,73.9,50.06,121.58s-16.69,88.21-50.06,121.58-73.9,50.06-121.58,50.06h-25.03l126.94,228.85h-113.53Z",
+  "M829.35,1286.06h-114.43v-572.13h400.49c47.67,0,88.19,16.69,121.58,50.06,33.37,33.38,50.06,73.9,50.06,121.58s-16.69,88.21-50.06,121.58c-33.38,33.38-73.9,50.06-121.58,50.06h-219.29v-114.43h219.29c16.09,0,29.64-5.5,40.67-16.54s16.54-24.58,16.54-40.67-5.52-29.64-16.54-40.67c-11.03-11.02-24.58-16.54-40.67-16.54h-286.06v457.7Z",
+  "M1698.89,1286.06h-686.55v-114.43h686.55c16.09,0,29.64-5.5,40.67-16.54s16.54-24.58,16.54-40.67-5.52-29.64-16.54-40.67c-11.03-11.02-24.58-16.54-40.67-16.54h-228.85c-47.69,0-88.21-16.68-121.58-50.06-33.38-33.37-50.06-73.89-50.06-121.58s16.68-88.19,50.06-121.58c33.37-33.37,73.89-50.06,121.58-50.06h343.28v114.43h-343.28c-16.09,0-29.65,5.52-40.67,16.54s-16.54,24.58-16.54,40.67,5.5,29.65,16.54,40.67c11.02,11.03,24.58,16.54,40.67,16.54h228.85c47.67,0,88.19,16.69,121.58,50.06,33.37,33.38,50.06,73.9,50.06,121.58s-16.69,88.21-50.06,121.58c-33.38,33.38-73.9,50.06-121.58,50.06Z",
+  "M1586.85,1399l40.5-85.06,40.5,85.06h-18.23l-22.28-46.58-22.28,46.58h-18.23Z",
+  "M1745.57,1432.84l-45.3-82.45h28.35c2.28,0,4.2-.78,5.76-2.34s2.34-3.48,2.34-5.76-.78-4.2-2.34-5.76c-1.56-1.56-3.48-2.34-5.76-2.34h-40.5v64.81h-16.2v-81.01h56.71c6.75,0,12.49,2.36,17.21,7.09,4.73,4.73,7.09,10.46,7.09,17.21s-2.36,12.49-7.09,17.21c-4.73,4.73-10.46,7.09-17.21,7.09h-3.54l36.75,66.25h-16.25Z",
+  "M1804.94,1334.19v64.81h-16.2v-64.81h-32.4v-16.2h81.01v16.2h-32.4Z",
+];
+const RpsMark = (props) => (
+  <svg viewBox="120 705 1725 735" aria-hidden="true" {...props}>{RPS.map((d) => <path key={d} d={d} />)}</svg>
 );
 
 const ICONS = [
@@ -125,10 +137,8 @@ const Motif = ({ c }) =>
     <span className={`flex items-center gap-1.5 ${c.tile ? "rounded-[5px] bg-white px-2 py-1" : ""}`} aria-hidden="true">
       {c.logos.map(([src, h]) => <img key={src} src={src} alt="" style={{ height: h }} />)}
     </span>
-  ) : c.motif === "qr" ? (
-    <div className="grid grid-cols-[repeat(5,6px)] gap-px" aria-hidden="true">
-      {QR.map((v, i) => <div key={i} className="h-1.5 w-1.5" style={{ background: v ? c.ink : "transparent" }} />)}
-    </div>
+  ) : c.motif === "rps" ? (
+    <RpsMark width="70" height="30" fill={c.ink} />
   ) : c.motif === "bars" ? (
     <div className="h-[22px] w-[54px]" aria-hidden="true"
       style={{ background: `repeating-linear-gradient(90deg, ${c.ink} 0 2px, transparent 2px 4px, ${c.ink} 4px 5px, transparent 5px 8px)` }} />
@@ -184,8 +194,10 @@ const Card = memo(forwardRef(function Card({ hover, flipped, setFlipped, paused 
 
   const flip = () => setFlipped((f) => !f);
   return (
-    <div ref={ref} className="relative z-[3] h-[190px] w-[320px] [perspective:1000px] st:absolute st:left-1/2 st:top-1/2 st:-ml-[160px] st:-mt-[95px]"
-      onPointerEnter={(e) => mouse(e) && setFlipped(true)} onPointerLeave={(e) => mouse(e) && setFlipped(false)}>
+    // mouse: hover flips it; touch: a tap anywhere but its buttons
+    <div ref={ref} data-in="card" className="relative z-[3] h-[190px] w-[320px] [perspective:1000px] st:absolute st:left-1/2 st:top-1/2 st:-ml-[160px] st:-mt-[95px]"
+      onPointerEnter={(e) => mouse(e) && setFlipped(true)} onPointerLeave={(e) => mouse(e) && setFlipped(false)}
+      onPointerUp={(e) => !mouse(e) && !e.target.closest("button") && flip()}>
       <div className={`relative h-full w-full transition-transform duration-700 ease-[cubic-bezier(.3,.7,.2,1)] [transform-style:preserve-3d] ${flipped ? "[transform:rotateY(180deg)]" : ""}`}>
         <div className={faceCls} inert={flipped ? "" : undefined}>
           <div ref={tiles} aria-hidden="true" className="absolute inset-0 grid grid-cols-10 grid-rows-6">
@@ -234,12 +246,13 @@ const Card = memo(forwardRef(function Card({ hover, flipped, setFlipped, paused 
               <button onClick={flip} className={flipCls} aria-label="Flip card back"><FlipIcon /></button>
             </span>
           </div>
-          <div className="grid flex-1 grid-cols-2 grid-rows-3 gap-[5px]">
+          {/* rows split what's left of the card, and each name stays on one line, so a long one can't push the grid off it */}
+          <div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-3 gap-1.5">
             {WORKS.map((w) => (
               <button key={w.id} onClick={() => go({ w: w.id })}
-                className="group flex flex-col items-start justify-center gap-[3px] rounded-md bg-[#1C1C1F] px-2.5 text-left transition-colors duration-200 hover:bg-st-orange hover:text-st-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-st-orange">
-                <span className="font-hanson text-[12px]">{w.name}</span>
-                <span className="text-[8.5px] tracking-[.08em] text-[#B8B5AD] group-hover:text-st-ink">{w.type}</span>
+                className="group flex min-w-0 flex-col items-start justify-center gap-1 rounded-md bg-[#1C1C1F] px-2 text-left transition-colors duration-200 hover:bg-st-orange hover:text-st-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-st-orange">
+                <span className="max-w-full truncate font-hanson text-[11px] leading-tight">{w.name}</span>
+                <span className="max-w-full truncate text-[8.5px] leading-tight tracking-[.08em] text-[#B8B5AD] group-hover:text-st-ink">{w.type}</span>
               </button>
             ))}
           </div>
@@ -252,7 +265,7 @@ const Card = memo(forwardRef(function Card({ hover, flipped, setFlipped, paused 
 export default function Stadium({ posts }) {
   const router = useRouter();
   const root = useRef(), zoomBox = useRef(), card = useRef(), overlay = useRef();
-  const tl = useRef(), cur = useRef(-1), leaving = useRef(), pending = useRef(null), ride = useRef();
+  const tl = useRef(), cur = useRef(-1), leaving = useRef(), pending = useRef(null), ride = useRef(), splash = useRef(), lift = useRef();
   const [hover, setHover] = useState(-1);
   const [flipped, setFlipped] = useState(false);
   const [shown, setShown] = useState(null); // what the detail view renders: { sec } | { work } | { all }
@@ -261,6 +274,36 @@ export default function Stadium({ posts }) {
 
   // Ambient loops: YOU bobs, and a Mexican wave laps the bowl every 9s as one repeating timeline.
   const { contextSafe } = useGSAP(() => {
+    // Intro, on a full page load (_document hid the pieces, and skips it under reduced motion): the name slides up, the rest of the header drops in,
+    // the lights come on round the bowl, the card is dealt onto the pitch. Opacity only on anything the wave, hover
+    // or zoom also moves, so they never fight.
+    const html = document.documentElement;
+    window.stLive = true; // _document's fallback stands down
+    let intro;
+    if (html.classList.contains("st-intro")) {
+      html.classList.remove("st-intro"); // the from()s below take over, before the next paint
+      intro = gsap.timeline({ defaults: { ease: "power3.out" } })
+        .from("[data-in=word]", { yPercent: 110, duration: 0.9, ease: "expo.out", stagger: 0.09 })
+        .from("[data-in=top]", { autoAlpha: 0, y: -10, duration: 0.6, stagger: 0.08 }, 0.2)
+        .from("[data-s]", { autoAlpha: 0, duration: 0.3, stagger: (i) => ((SEATS[i].w - 2.4) / 2.8) * 0.9 }, 0.1)
+        .from("[data-lb]", { autoAlpha: 0, duration: 0.4, stagger: 0.9 / N }, 0.25)
+        .from(card.current, { autoAlpha: 0, yPercent: 35, rotationX: -55, transformPerspective: 900, duration: 1, ease: "expo.out" }, 0.4)
+        .from("[data-in=bottom]", { autoAlpha: 0, y: 14, duration: 0.6, stagger: 0.08 }, 0.6)
+        .from(".av, [data-in=fade]", { autoAlpha: 0, duration: 0.6 }, 0.9);
+    }
+    // The splash (once a session, see _document) plays its own CSS from the first paint. Once the app is live and
+    // that has had ~1.3s, it lifts away and the intro plays as it rises. A tap or any key lifts it straight away.
+    if (html.classList.contains("st-splash")) {
+      const t = gsap.timeline({ paused: true })
+        // the curtain's bottom edge rises (a clip, not a move: moving it would count as a layout shift)
+        .fromTo(splash.current, { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 100% 0%)", duration: 1.1, ease: "expo.inOut", onComplete: () => html.classList.remove("st-splash") })
+        .to(".sp-in", { autoAlpha: 0, duration: 0.5, ease: "power2.in" }, 0.15);
+      if (intro) t.add(intro, 0.25);
+      const go = () => { hold.kill(); lift.current = null; t.play(); };
+      const hold = gsap.delayedCall(Math.max(0, 1.3 - performance.now() / 1000), go);
+      lift.current = go;
+      addEventListener("keydown", () => lift.current?.(), { once: true });
+    }
     if (reduced()) return;
     gsap.to(".av-bob", { y: -4, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: -1 });
     const wave = gsap.timeline({ repeat: -1 });
@@ -368,12 +411,16 @@ export default function Stadium({ posts }) {
       <div inert={shown ? "" : undefined} className="flex min-h-[100svh] flex-col st:block st:min-h-0">
         <header className="relative z-[4] flex flex-wrap items-start justify-between gap-4 px-5 pt-6 st:absolute st:inset-x-0 st:top-0 st:px-8 st:pt-[26px]">
           <div>
-            <h1 className="m-0 font-hanson text-[20px] tracking-[-.01em]">JOSH TETTEH</h1>
+            {/* each word slides up out of its own clip line in the intro */}
+            <h1 className="m-0 font-hanson text-[20px] tracking-[-.01em]">
+              <span className="inline-block overflow-hidden pt-px align-bottom"><span data-in="word" className="inline-block">JOSH</span></span>{" "}
+              <span className="inline-block overflow-hidden pt-px align-bottom"><span data-in="word" className="inline-block">TETTEH</span></span>
+            </h1>
             <div className="mt-1.5 text-[11px] tracking-[.08em]">PRODUCT DESIGNER + ENGINEER · ACCRA, GH · <span className="font-bold text-st-blue"><Clock /> GMT</span></div>
           </div>
-          <nav aria-label="Links" className="relative flex items-center gap-2 max-[359px]:gap-1 laptop:gap-2.5">
+          <nav data-in="top" aria-label="Links" className="relative flex items-center gap-2 max-[359px]:gap-1 laptop:gap-2.5">
             {ICONS.map(([label, href, icon]) => (
-              <a key={label} href={href} aria-label={label} {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : href === LINKS.cv ? { download: true } : {})}
+              <a key={label} href={href} aria-label={label} {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : href === LINKS.cv ? { download: "Josh-Tetteh-CV.pdf" } : {})}
                 className={`inline-flex h-[42px] w-[42px] items-center justify-center rounded-full shadow-[inset_0_0_0_1.5px_#111] transition-[background-color,color,transform] duration-200 hover:-translate-y-0.5 hover:bg-st-ink hover:text-st-paper ${ring}`}>
                 {icon}
               </a>
@@ -382,13 +429,14 @@ export default function Stadium({ posts }) {
           </nav>
         </header>
 
-        <div className="relative flex flex-1 flex-col items-center justify-center gap-8 py-8 st:absolute st:inset-0 st:py-0">
+        {/* phones: the extra top room keeps the now-playing tag clear of the 01, without shifting the bowl when a song starts */}
+        <div className="relative flex flex-1 flex-col items-center justify-center gap-8 pb-8 pt-[52px] st:absolute st:inset-0 st:py-0">
           <div className="relative h-[270px] w-[333px] max-[379px]:h-[244px] max-[379px]:w-[301px] st:h-[520px] st:w-[640px]">
             <div className="h-[520px] w-[640px] origin-top-left scale-[.52] max-[379px]:scale-[.47] st:scale-100">
               <div ref={zoomBox} className="relative h-full w-full"><Bowl enter={api.enter} leave={api.leave} open={api.open} /></div>
             </div>
             {/* phones: the card sits below the bowl, so the empty pitch carries the title, then the section's own as it opens */}
-            <p className="pointer-events-none absolute left-1/2 top-1/2 m-0 w-[150px] -translate-x-1/2 -translate-y-1/2 whitespace-pre-line text-center font-hanson text-[13px] leading-[1.1] max-[379px]:text-[12px] st:hidden">
+            <p data-in="fade" className="pointer-events-none absolute left-1/2 top-1/2 m-0 w-[150px] -translate-x-1/2 -translate-y-1/2 whitespace-pre-line text-center font-hanson text-[13px] leading-[1.1] max-[379px]:text-[12px] st:hidden">
               {hover >= 0 ? SECS[hover].big : "EVERY SECTION\nIS A PROJECT."}
             </p>
           </div>
@@ -396,14 +444,31 @@ export default function Stadium({ posts }) {
         </div>
 
         <div className="relative z-[4] flex flex-wrap items-end justify-between gap-5 px-5 pb-8 st:static">
-          <div className="hidden max-w-[340px] text-[11px] leading-[1.7] tracking-[.06em] st:absolute st:bottom-7 st:left-8 st:block">
+          <div data-in="bottom" className="hidden max-w-[340px] text-[11px] leading-[1.7] tracking-[.06em] st:absolute st:bottom-7 st:left-8 st:block">
             <div className="font-bold">EVERY SECTION IS A PROJECT.</div>
             <div className="text-[#4A4A46]">Hover to preview on the pitch. Click to take your seat.</div>
           </div>
-          <button onClick={() => api.open(N - 1)}
+          <button data-in="bottom" onClick={() => api.open(N - 1)}
             className={`inline-flex min-h-[48px] w-full items-center justify-center gap-3 bg-st-ink px-5 font-hanson text-[15px] text-st-paper st:absolute st:bottom-[26px] st:right-8 st:w-auto ${ring}`}>
             SAY HELLO <Arrow size={18} />
           </button>
+        </div>
+      </div>
+
+      {/* splash: an ink curtain, hidden unless _document set .st-splash. The mark wipes in and the seven dots fill
+          (globals.css), then the curtain rises off the stadium. */}
+      <div ref={splash} aria-hidden="true" onPointerDown={() => lift.current?.()}
+        className="st-splash-el fixed inset-0 z-[7] hidden items-center justify-center bg-st-ink text-st-paper">
+        <div className="sp-in flex flex-col items-center gap-7">
+          {/* an ink cover shrinks off the mark: a clip-path wipe would count as a layout shift */}
+          <div className="relative">
+            <RpsMark className="block h-auto w-[min(280px,62vw)]" fill="#F3F1EC" />
+            <span className="st-splash-cover absolute -inset-1 bg-st-ink" />
+          </div>
+          <div className="flex gap-2.5">
+            {SECS.map((c, i) => <i key={c.id} className="st-splash-dot h-[7px] w-[7px] rounded-full bg-[#3A3A36]" style={{ "--i": i }} />)}
+          </div>
+          <p className="m-0 text-[11px] tracking-[.16em] text-st-seat">JOSH TETTEH · ACCRA, GH</p>
         </div>
       </div>
 

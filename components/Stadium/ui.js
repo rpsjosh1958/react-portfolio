@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Head from "next/head";
 import localFont from "next/font/local";
 import { Archivo, JetBrains_Mono, Caveat } from "next/font/google";
@@ -33,6 +34,14 @@ export const pad = (n) => String(n).padStart(2, "0");
 export const chip = "px-2.5 py-1.5 text-[11px] font-bold tracking-[.06em] shadow-[inset_0_0_0_1.5px_#111]";
 export const outline = `inline-flex min-h-[44px] items-center gap-2.5 px-4 text-[11px] font-bold tracking-[.08em] shadow-[inset_0_0_0_1.5px_#111] transition-colors hover:bg-st-ink hover:text-st-paper ${ring}`;
 export const solid = `inline-flex min-h-[44px] items-center gap-2.5 px-[18px] font-hanson text-[14px] ${ring}`;
+
+// An <img>, <video> or <iframe> that shimmers until it has loaded (or failed).
+export function Load({ as: Tag = "img", className = "", onError, ...props }) {
+  const [done, setDone] = useState(false);
+  const end = () => setDone(true);
+  return <Tag {...props} className={`${className} ${done ? "" : "shimmer"}`} ref={(el) => el?.complete && end()}
+    onLoad={end} onLoadedData={end} onError={(e) => { end(); onError?.(e); }} />;
+}
 
 // Blog posts: "CH 01" for a memoir chapter, else the tag; the date in UTC so server and browser agree.
 export const postLabel = (p) => (p.chapter ? `CH ${pad(p.chapter)}` : (p.tag || "post").toUpperCase());
