@@ -4,7 +4,8 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import C from "../../styles/tokens";
 import { SECS, CARDS, THEMES, WORKS, LINKS, projects } from "../../data/stadium";
-import Detail, { ring, Arrow } from "./Detail";
+import Detail from "./Detail";
+import { ring, Arrow } from "./ui";
 import Blimp from "./Blimp";
 
 gsap.registerPlugin(useGSAP);

@@ -1,14 +1,9 @@
 import { useState } from "react";
+import Link from "next/link";
 import { SECS, WORKS, TIMELINE, ABOUT, projects } from "../../data/stadium";
+import { ring, Arrow, BACK, NEXT, pad, chip, outline, solid, postLabel } from "./ui";
 
-export const ring = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-st-blue";
-export const Arrow = ({ size = 16, d = "M7 17L17 7M8 7h9v9" }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" aria-hidden="true"><path d={d} /></svg>
-);
-const pad = (n) => String(n).padStart(2, "0");
 const ext = (href) => (href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {});
-const chip = "px-2.5 py-1.5 text-[11px] font-bold tracking-[.06em] shadow-[inset_0_0_0_1.5px_#111]";
-const solid = `inline-flex min-h-[44px] items-center gap-2.5 px-[18px] font-hanson text-[14px] ${ring}`;
 
 // Full-screen view for a section (?s=), a selected work (?w=id) or every project (?w=all).
 export default function Detail({ shown, go, posts }) {
@@ -20,9 +15,8 @@ export default function Detail({ shown, go, posts }) {
   return (
     <div className="grid min-h-full grid-rows-[auto_1fr_auto] gap-[22px] px-5 py-6 st:px-8 st:py-[26px]">
       <div className="fu flex flex-wrap items-center justify-between gap-4">
-        <button data-back onClick={() => go({})}
-          className={`inline-flex min-h-[44px] items-center gap-2.5 px-4 text-[11px] font-bold tracking-[.08em] shadow-[inset_0_0_0_1.5px_#111] transition-colors hover:bg-st-ink hover:text-st-paper ${ring}`}>
-          <Arrow d="M19 12H5M11 6l-6 6 6 6" />BACK TO THE STADIUM
+        <button data-back onClick={() => go({})} className={outline}>
+          <Arrow d={BACK} />BACK TO THE STADIUM
         </button>
         <div className="text-[11px] tracking-[.1em]">{label}</div>
       </div>
@@ -37,7 +31,7 @@ export default function Detail({ shown, go, posts }) {
         <div className="fu flex flex-wrap items-center justify-between gap-4 border-t-[1.5px] border-st-ink pt-[18px]">
           <span className="text-[11px] tracking-[.08em]">UP NEXT — {s ? next.big.replace("\n", " ") : next.name.toUpperCase()}</span>
           <button onClick={() => go(s ? { s: next.id } : { w: next.id })} className={`${solid} bg-st-blue text-st-paper`}>
-            NEXT SECTION <Arrow d="M5 12h14M13 6l6 6-6 6" />
+            NEXT SECTION <Arrow d={NEXT} />
           </button>
         </div>
       ) : <span />}
@@ -159,16 +153,15 @@ function About({ posts = [] }) {
         <section className="min-w-0">
           <h3 className={`${label} flex justify-between`}>
             WRITING
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full load, so /blog gets its fonts (see _document) */}
-            <a href="/blog" className={`transition-colors hover:text-st-blue ${ring}`}>ALL {posts.length} ↗</a>
+            <Link href="/blog" className={`transition-colors hover:text-st-blue ${ring}`}>ALL {posts.length} ↗</Link>
           </h3>
           <ul>
             {posts.map((p) => (
               <li key={p.slug}>
-                <a href={`/blog/${p.slug}`} title={p.title} className={`flex items-baseline gap-2.5 border-t-[1.5px] border-st-ink py-1.5 transition-colors hover:text-st-blue ${ring}`}>
-                  <span className="w-11 shrink-0 text-[10px] tracking-[.08em] text-[#4A4A46]">{p.chapter ? `CH ${pad(p.chapter)}` : (p.tag || "post").toUpperCase()}</span>
+                <Link href={`/blog/${p.slug}`} title={p.title} className={`flex items-baseline gap-2.5 border-t-[1.5px] border-st-ink py-1.5 transition-colors hover:text-st-blue ${ring}`}>
+                  <span className="w-11 shrink-0 text-[10px] tracking-[.08em] text-[#4A4A46]">{postLabel(p)}</span>
                   <span className="truncate font-archivo text-sm">{p.title}</span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

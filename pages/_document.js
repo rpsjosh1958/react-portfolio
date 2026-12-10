@@ -1,11 +1,11 @@
 import { Html, Head, Main, NextScript } from 'next/document';
 
-// Fonts for the blog, resume and editor pages. The homepage self-hosts its own through next/font, so it skips
-// this render-blocking stylesheet. If the homepage ever gets a client-side <Link> to those pages, load this there instead.
+// Fonts for the resume and editor pages. The homepage and the blog self-host theirs through next/font (Stadium/ui),
+// so they skip this render-blocking stylesheet. If they ever get a client-side <Link> to those pages, load this there instead.
 const FONTS = 'https://fonts.googleapis.com/css2?family=Hind:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap';
 
 export default function Document({ __NEXT_DATA__ }) {
-  const legacyFonts = __NEXT_DATA__.page !== '/';
+  const legacyFonts = !['/', '/blog', '/blog/[slug]'].includes(__NEXT_DATA__.page);
   return (
     <Html lang="en">
       <Head>

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { NPC_USER } from "../../data/stadium";
-import { ring } from "./Detail";
+import { ring } from "./ui";
 
 const API = "https://npc-api.aikins.xyz";
 const PROFILE = `https://npc.aikins.xyz/@${NPC_USER}`;
