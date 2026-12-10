@@ -6,7 +6,7 @@ import C from "../../styles/tokens";
 import { SECS, CARDS, THEMES, WORKS, LINKS, projects } from "../../data/stadium";
 import Detail from "./Detail";
 import { ring, Arrow } from "./ui";
-import Blimp from "./Blimp";
+import NowPlaying from "./NowPlaying";
 
 gsap.registerPlugin(useGSAP);
 
@@ -353,13 +353,14 @@ export default function Stadium({ posts }) {
             <h1 className="m-0 font-hanson text-[20px] tracking-[-.01em]">JOSH TETTEH</h1>
             <div className="mt-1.5 text-[11px] tracking-[.08em]">PRODUCT DESIGNER + ENGINEER · ACCRA, GH · <span className="font-bold text-st-blue"><Clock /> GMT</span></div>
           </div>
-          <nav aria-label="Links" className="flex items-center gap-2.5">
+          <nav aria-label="Links" className="relative flex items-center gap-2 max-[359px]:gap-1 laptop:gap-2.5">
             {ICONS.map(([label, href, icon]) => (
               <a key={label} href={href} aria-label={label} {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : href === LINKS.cv ? { download: true } : {})}
                 className={`inline-flex h-[42px] w-[42px] items-center justify-center rounded-full shadow-[inset_0_0_0_1.5px_#111] transition-[background-color,color,transform] duration-200 hover:-translate-y-0.5 hover:bg-st-ink hover:text-st-paper ${ring}`}>
                 {icon}
               </a>
             ))}
+            <NowPlaying />
           </nav>
         </header>
 
@@ -372,7 +373,6 @@ export default function Stadium({ posts }) {
             <p className="pointer-events-none absolute left-1/2 top-[43%] m-0 w-[150px] -translate-x-1/2 -translate-y-1/2 text-center font-hanson text-[13px] leading-[1.1] max-[379px]:text-[12px] st:hidden">
               EVERY SECTION<br />IS A PROJECT.
             </p>
-            <Blimp />
           </div>
           <Card ref={card} hover={hover} flipped={flipped} setFlipped={setFlipped} paused={!!shown} />
         </div>

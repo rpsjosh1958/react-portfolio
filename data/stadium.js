@@ -12,7 +12,7 @@ export const LINKS = {
   cv: "/cv.pdf", // [ADD: drop your CV at public/cv.pdf]
 };
 const EMAIL = LINKS.email.replace("mailto:", "");
-export const NPC_USER = "ysljosh"; // npc.aikins.xyz: live now-playing, flown on the blimp
+export const NPC_USER = "ysljosh"; // npc.aikins.xyz: live now-playing, the record in the header
 
 export { projects };
 
@@ -55,7 +55,7 @@ export const SECS = [
     tags: ["GAMES", "CSS 3D", "NETLIFY"] },
   { id: "journey", num: "06", short: "EXPERIENCE", kicker: "THE JOURNEY", big: "A LITTLE\nCONTEXT", demo: false, body: "", tags: [] },
   { id: "contact", num: "07", short: "CONTACT", kicker: "EXIT GATE", big: "SAY\nHELLO", demo: false,
-    body: `Got a project, a role, or an event that needs a map?\n\nEmail: ${EMAIL}`,
+    body: `Got a project?\n\nEmail: ${EMAIL}`,
     url: LINKS.email, urlLabel: "EMAIL ME",
     tags: ["OPEN TO WORK", ["GITHUB", LINKS.github], ["LINKEDIN", LINKS.linkedin], ["X", LINKS.x]] },
 ];
