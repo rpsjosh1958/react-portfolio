@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Josh Tetteh · The Stadium</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F1EC}
+a{color:#111}a:hover{color:#3D4BFF}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes seatIn{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+@keyframes wave{0%{transform:none}3%{transform:translateY(-7px) scale(1.6);background:#3D4BFF}7%,100%{transform:none}}
+@keyframes bob{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,-112%)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(61,75,255,.45)}100%{box-shadow:0 0 0 18px rgba(61,75,255,0)}}
+.seat{position:absolute;width:7px;height:7px;border-radius:50%;margin:-3.5px 0 0 -3.5px;animation:seatIn .5s cubic-bezier(.2,.8,.2,1) backwards,wave 9s ease-in-out infinite}
+.wedge{position:absolute;inset:0;border:0;padding:0;background:transparent;cursor:pointer}
+.wedge:focus-visible{background:rgba(61,75,255,.12);outline:none}
+.lb{position:absolute;transform:translate(-50%,-50%);border:0;background:transparent;cursor:pointer;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap;padding:8px;color:#111;transition:color .2s}
+.lb:hover,.lb.on{color:#3D4BFF}.lb:focus-visible,.bt:focus-visible,.ic:focus-visible{outline:2px solid #3D4BFF;outline-offset:2px}
+.av{position:absolute;transition:left .8s cubic-bezier(.4,.1,.2,1),top .8s cubic-bezier(.4,.1,.2,1);animation:bob .5s ease-in-out infinite;pointer-events:none}
+.std{transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.num{color:transparent;-webkit-text-stroke:1.5px #111}
+.fu{animation:fadeUp .6s cubic-bezier(.2,.8,.2,1) both}
+.bt{cursor:pointer;border:0;transition:background .2s,color .2s}
+.ic{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#111;box-shadow:inset 0 0 0 1.5px #111;transition:background .2s,color .2s,transform .2s}.ic:hover{background:#111;color:#F3F1EC;transform:translateY(-2px)}
+.tl{animation:wipe 1.6s cubic-bezier(.6,0,.2,1) .2s both}
+.face{position:absolute;inset:0;border-radius:12px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 22px 44px rgba(17,17,17,.3)}
+.flipb{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:0 8px;border:0;border-radius:99px;background:rgba(127,127,127,.18);font:700 9px 'JetBrains Mono',monospace;letter-spacing:.1em;cursor:pointer}
+.wk{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;padding:0 10px;border:0;border-radius:6px;background:#1C1C1F;color:#F3F1EC;text-align:left;cursor:pointer;transition:background .2s}.wk:hover{background:#FF6A1A;color:#111}.wk:hover span{color:#111 !important}.wk:focus-visible,.flipb:focus-visible{outline:2px solid #FF6A1A}
+@media (max-width:760px){.std-wrap{transform:scale(.52)}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; height: 100vh; min-height: 760px; overflow: hidden; background: #F3F1EC; color: #111; font-family: 'JetBrains Mono', monospace">
+
+  <header style="position: absolute; top: 0; left: 0; right: 0; z-index: 4; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; padding: 26px 32px">
+    <div>
+      <h1 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 125%; font-size: 20px; letter-spacing: -.01em">JOSH TETTEH</h1>
+      <div style="font-size: 11px; letter-spacing: .08em; margin-top: 6px">PRODUCT DESIGNER + ENGINEER · ACCRA, GH · <span style="color: #3D4BFF; font-weight: 700">{{clock}} GMT</span></div>
+    </div>
+    <nav aria-label="Links" style="display: flex; gap: 10px; align-items: center">
+      <a class="ic" href="#" aria-label="GitHub">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"></path></svg>
+      </a>
+      <a class="ic" href="#" aria-label="LinkedIn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4z"></path></svg>
+      </a>
+      <a class="ic" href="#" aria-label="X (Twitter)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.3L6.3 22H3.2l7.3-8.4L1 2h6.4l4.4 5.8zm-1.1 18h1.7L6.3 3.9H4.5z"></path></svg>
+      </a>
+      <a class="ic" href="#" aria-label="Email">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+      </a>
+      <a class="ic" href="#" aria-label="Download CV">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3"></path></svg>
+      </a>
+    </nav>
+  </header>
+
+  <div class="std-wrap" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center">
+    <div class="std" style="position: relative; width: 640px; height: 520px; transform: {{zoom}}">
+
+      <div onMouseEnter="{{cardIn}}" onMouseLeave="{{cardOut}}" style="position: absolute; left: 160px; top: 165px; width: 320px; height: 190px; perspective: 1000px; z-index: 3">
+        <div style="position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,.7,.2,1); transform: {{flipT}}">
+
+          <div class="face">
+            <div style="position: absolute; inset: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr))">
+              <sc-for list="{{tiles}}" as="t" hint-placeholder-count="60">
+                <div style="background-color: {{t.bg}}; transition: background-color .35s ease {{t.d}}s"></div>
+              </sc-for>
+            </div>
+            <div aria-hidden="true" style="position: absolute; inset: 0; color: {{c.ink}}; opacity: .1; background-image: linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px); background-size: 32px 31.67px; transition: color .4s ease .3s"></div>
+
+            <sc-if value="{{idleCard}}" hint-placeholder-val="{{ true }}">
+              <div class="fu" style="position: absolute; inset: 0; padding: 15px 18px; display: flex; flex-direction: column; justify-content: space-between; color: {{c.ink}}; transition: color .4s ease .3s; animation-duration: .35s">
+                <div style="display: flex; justify-content: space-between; align-items: center">
+                  <div style="display: flex; align-items: center; gap: 7px"><span style="width: 10px; height: 10px; background: {{c.accent}}; transition: background .4s ease .3s"></span><span style="font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 125%; font-size: 13px">RPS</span></div>
+                  <span style="font-size: 9px; font-weight: 700; letter-spacing: .1em">ACCRA {{clock}} GMT</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 7px">
+                  <div style="font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 125%; font-size: 21px; line-height: .92; letter-spacing: -.02em">JOSH GIDEON<br>TETTEH</div>
+                  <div style="font-size: 9px; font-weight: 500; letter-spacing: .06em; line-height: 1.5">PRODUCT DESIGNER · SOFTWARE ENGINEER · FRONTEND DEV</div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: flex-end">
+                  <span style="font-size: 9px; font-weight: 700; letter-spacing: .08em">3+ YRS · 20+ PROJECTS</span>
+                  <button class="flipb" onClick="{{flip}}" aria-label="Flip card to see selected works" style="color: {{c.ink}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"></path></svg>FLIP</button>
+                  <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true" style="color: {{c.accent}}"><rect x="1" y="1" width="32" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M1 9h10M1 17h10M23 9h10M23 17h10M11 1v24M23 1v24" stroke="currentColor" stroke-width="1.2"></path></svg>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{projCard}}" hint-placeholder-val="{{ false }}">
+              <div class="fu" style="position: absolute; inset: 0; padding: 15px 18px; display: flex; flex-direction: column; justify-content: space-between; color: {{c.ink}}; transition: color .4s ease .3s; animation-duration: .35s">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px">
+                  <span style="font-size: 9px; font-weight: 700; letter-spacing: .12em; color: {{c.accent}}">{{c.label}}</span>
+                  <sc-if value="{{m.qr}}" hint-placeholder-val="{{ false }}">
+                    <div style="display: grid; grid-template-columns: repeat(5, 6px); gap: 1px">
+                      <sc-for list="{{qr}}" as="q" hint-placeholder-count="25"><div style="width: 6px; height: 6px; background: {{q.bg}}"></div></sc-for>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{m.bars}}" hint-placeholder-val="{{ false }}">
+                    <div style="width: 54px; height: 22px; background: repeating-linear-gradient(90deg, {{c.ink}} 0 2px, transparent 2px 4px, {{c.ink}} 4px 5px, transparent 5px 8px)"></div>
+                  </sc-if>
+                  <sc-if value="{{m.chip}}" hint-placeholder-val="{{ false }}">
+                    <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true" style="color: {{c.accent}}"><rect x="1" y="1" width="32" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M1 9h10M1 17h10M23 9h10M23 17h10M11 1v24M23 1v24" stroke="currentColor" stroke-width="1.2"></path></svg>
+                  </sc-if>
+                  <sc-if value="{{m.ring}}" hint-placeholder-val="{{ false }}">
+                    <svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true" style="color: {{c.accent}}"><ellipse cx="22" cy="15" rx="20" ry="13" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 3"></ellipse><rect x="15" y="10" width="14" height="10" fill="none" stroke="currentColor" stroke-width="1.6"></rect></svg>
+                  </sc-if>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 7px">
+                  <div style="font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 118%; font-size: 23px; line-height: .9; letter-spacing: -.02em; white-space: pre-line">{{c.title}}</div>
+                  <div style="font-size: 9px; font-weight: 500; letter-spacing: .06em; line-height: 1.5">{{c.sub}}</div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid {{c.accent}}; font-size: 9px; font-weight: 700; letter-spacing: .1em">
+                  <span>{{c.fL}}</span><span>CLICK SEATS TO OPEN</span><span>{{c.fR}}</span>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+
+          <div class="face" style="transform: rotateY(180deg); background: #111; color: #F3F1EC; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 9px; font-weight: 700; letter-spacing: .12em">
+              <span>SELECTED WORKS <span style="color: #FF6A1A">(06)</span></span>
+              <a href="https://rpsjosh.dev" target="_blank" rel="noopener" style="color: #FF6A1A; text-decoration: none">ALL 18 ↗</a>
+            </div>
+            <div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 5px">
+              <sc-for list="{{works}}" as="w" hint-placeholder-count="6">
+                <button class="wk" onClick="{{w.open}}">
+                  <span style="font-family: Archivo, sans-serif; font-weight: 800; font-stretch: 112%; font-size: 13px">{{w.name}}</span>
+                  <span style="font-size: 8.5px; letter-spacing: .08em; color: #B8B5AD">{{w.type}}</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <sc-for list="{{seats}}" as="s" hint-placeholder-count="40">
+        <div class="seat" style="left: {{s.x}}px; top: {{s.y}}px; background-color: {{s.bg}}; scale: {{s.sc}}; opacity: {{s.op}}; box-shadow: {{s.gl}}; transition: background-color .25s ease {{s.td}}s, scale .45s cubic-bezier(.34,1.9,.5,1) {{s.td}}s, box-shadow .3s ease {{s.td}}s, opacity .3s ease; animation-delay: {{s.d}}s, {{s.w}}s"></div>
+      </sc-for>
+
+      <sc-for list="{{secs}}" as="c" hint-placeholder-count="8">
+        <button class="wedge" onClick="{{c.open}}" onMouseEnter="{{c.enter}}" onMouseLeave="{{leave}}" onFocus="{{c.enter}}" aria-label="{{c.aria}}" style="clip-path: {{c.clip}}"></button>
+      </sc-for>
+
+      <sc-for list="{{secs}}" as="c" hint-placeholder-count="8">
+        <button class="lb {{c.cls}}" onClick="{{c.open}}" onMouseEnter="{{c.enter}}" onMouseLeave="{{leave}}" tabindex="-1" aria-hidden="true" style="left: {{c.lx}}px; top: {{c.ly}}px">{{c.num}} {{c.short}}</button>
+      </sc-for>
+
+      <div class="av" style="left: {{avX}}px; top: {{avY}}px; display: flex; flex-direction: column; align-items: center; gap: 3px">
+        <div style="padding: 2px 6px; background: #111; color: #F3F1EC; font-size: 9px; font-weight: 700; letter-spacing: .1em">YOU</div>
+        <div style="width: 14px; height: 14px; border-radius: 50%; background: #3D4BFF; box-shadow: 0 0 0 4px rgba(61,75,255,.2)"></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 32px; bottom: 28px; z-index: 4; font-size: 11px; line-height: 1.7; letter-spacing: .06em; max-width: 340px">
+    <div style="font-weight: 700">EVERY SECTION IS A PROJECT.</div>
+    <div style="color: #4A4A46">Hover to preview on the pitch. Click to take your seat.</div>
+  </div>
+  <button class="bt" onClick="{{hello}}" style="position: absolute; right: 32px; bottom: 26px; z-index: 4; display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 20px; background: #111; color: #F3F1EC; font-family: Archivo, sans-serif; font-weight: 800; font-stretch: 112%; font-size: 15px">SAY HELLO
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg>
+  </button>
+
+  <sc-if value="{{showDetail}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; z-index: 6; background: #F3F1EC; display: grid; grid-template-rows: auto 1fr auto; padding: 26px 32px; box-sizing: border-box; gap: 22px">
+      <div class="fu" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+        <button class="bt" onClick="{{back}}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; background: transparent; color: #111; box-shadow: inset 0 0 0 1.5px #111; font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .08em">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>BACK TO THE STADIUM
+        </button>
+        <div style="font-size: 11px; letter-spacing: .1em">{{a.label}}</div>
+      </div>
+
+      <sc-if value="{{isProject}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; gap: 40px; flex-wrap: wrap; min-height: 0; align-items: stretch">
+          <div class="fu" style="flex: 1.2 1 480px; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 22px; animation-delay: .08s">
+            <span class="num" style="font-family: Archivo, sans-serif; font-weight: 200; font-stretch: 125%; font-size: 110px; line-height: .8">{{a.num}}</span>
+            <h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 125%; font-size: min(10vh, 4.4vw); line-height: .86; letter-spacing: -.035em; white-space: pre-line">{{a.big}}</h2>
+            <p style="margin: 0; max-width: 600px; font-family: Archivo, sans-serif; font-size: 16px; line-height: 1.5; white-space: pre-line">{{a.body}}</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <sc-for list="{{a.tags}}" as="t" hint-placeholder-count="3">
+                <span style="padding: 6px 10px; box-shadow: inset 0 0 0 1.5px #111; font-size: 11px; font-weight: 700; letter-spacing: .06em">{{t.t}}</span>
+              </sc-for>
+            </div>
+            <sc-if value="{{hasUrl}}" hint-placeholder-val="{{ false }}">
+              <a class="bt" href="{{a.url}}" target="_blank" rel="noopener" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; background: #111; color: #F3F1EC; font-family: Archivo, sans-serif; font-weight: 800; font-stretch: 112%; font-size: 14px; text-decoration: none">{{a.urlLabel}}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg>
+              </a>
+            </sc-if>
+          </div>
+          <div class="fu" style="flex: 1 1 380px; min-width: 0; min-height: 320px; background: #111; color: #F3F1EC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 24px; box-sizing: border-box; animation-delay: .16s">
+            <span style="font-size: 11px; letter-spacing: .14em; color: #8E9BFF">{{a.demoLabel}}</span>
+            <span style="font-family: Archivo, sans-serif; font-weight: 800; font-stretch: 112%; font-size: 22px">The real thing plays here</span>
+            <span style="font-size: 12px; color: #C9C7C0; max-width: 300px">Screen recording or embedded build, loaded only when this section opens</span>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isJourney}}" hint-placeholder-val="{{ false }}">
+        <div style="min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 18px">
+          <div class="fu" style="display: flex; flex-direction: column; gap: 14px; animation-delay: .06s">
+            <div style="font-size: 11px; font-weight: 700; letter-spacing: .16em; color: #4A4A46">EXPERIENCE</div>
+            <h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 112%; font-size: min(8vh, 64px); line-height: .95; letter-spacing: -.035em">A little context.</h2>
+            <p style="margin: 0; max-width: 620px; font-family: Archivo, sans-serif; font-size: 18px; line-height: 1.5; color: #3A3A36">Telecom engineer by degree, product designer and engineer by choice. From signals to software, and lately to places people walk through.</p>
+          </div>
+
+          <div style="position: relative; width: 100%; height: 470px; flex-shrink: 0">
+            <svg class="tl" viewBox="0 0 1000 470" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
+              <path d="M0,300 C25,280 40,268 60,262 C120,248 190,240 250,232 C320,222 380,210 440,190 C510,166 570,150 630,130 C700,106 760,78 820,50 C880,26 940,18 985,14" fill="none" stroke="#3D4BFF" stroke-width="1.6" stroke-dasharray="6 7" vector-effect="non-scaling-stroke"></path>
+              <path d="M975,6 L987,14 L975,22" fill="none" stroke="#3D4BFF" stroke-width="1.6" vector-effect="non-scaling-stroke"></path>
+            </svg>
+
+            <div class="fu" style="position: absolute; left: 8%; top: 70px; width: 210px; text-align: center; animation-delay: 1.6s">
+              <div style="font-family: Caveat, cursive; font-size: 25px; line-height: 1.05; color: #3D4BFF; transform: rotate(-5deg)">somewhere here, signals became software.</div>
+              <svg width="60" height="76" viewBox="0 0 60 76" fill="none" stroke="#3D4BFF" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" style="display: block; margin: 6px 0 0 70px"><path d="M30 4C10 18 8 46 34 66"></path><path d="M22 64l12 3 1-12"></path></svg>
+            </div>
+
+            <div class="fu" style="position: absolute; left: 6%; top: 262px; animation-delay: 0.4s">
+              <div style="position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #111"></div>
+              <div style="position: absolute; left: -18px; top: 22px; width: 200px; display: flex; flex-direction: column; gap: 5px">
+                <div data-picture-slot="contain" style="width: 56px; height: 56px; border-radius: 50%; background: #E4E1D9; font-size: 10px; display: flex; align-items: center; justify-content: center; color: #4A4A46">Logo</div>
+                <div style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 19px; margin-top: 6px">KNUST</div>
+                <div style="font-family: Archivo, sans-serif; font-size: 14px; color: #3A3A36">BSc Telecom Engineering</div>
+                <div style="font-size: 12px; color: #4A4A46">[YEAR] – [YEAR]</div>
+              </div>
+            </div>
+            <div class="fu" style="position: absolute; left: 25%; top: 232px; animation-delay: 0.65s">
+              <div style="position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #3D4BFF"></div>
+              <div style="position: absolute; left: -18px; top: 22px; width: 200px; display: flex; flex-direction: column; gap: 5px">
+                <div data-picture-slot="contain" style="width: 56px; height: 56px; border-radius: 50%; background: #E4E1D9; font-size: 10px; display: flex; align-items: center; justify-content: center; color: #4A4A46">Logo</div>
+                <div style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 19px; margin-top: 6px">Golden Ants Technologies</div>
+                <div style="font-family: Archivo, sans-serif; font-size: 14px; color: #3A3A36">Web Designer</div>
+                <div style="font-size: 12px; color: #4A4A46">2023 – Now</div>
+              </div>
+            </div>
+            <div class="fu" style="position: absolute; left: 44%; top: 190px; animation-delay: 0.9s">
+              <div style="position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #3D4BFF"></div>
+              <div style="position: absolute; left: -18px; top: 22px; width: 200px; display: flex; flex-direction: column; gap: 5px">
+                <div data-picture-slot="contain" style="width: 56px; height: 56px; border-radius: 50%; background: #E4E1D9; font-size: 10px; display: flex; align-items: center; justify-content: center; color: #4A4A46">Logo</div>
+                <div style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 19px; margin-top: 6px">Pandora Software</div>
+                <div style="font-family: Archivo, sans-serif; font-size: 14px; color: #3A3A36">Frontend Engineer · React Native ERP</div>
+                <div style="font-size: 12px; color: #4A4A46">2024 – 2026</div>
+              </div>
+            </div>
+            <div class="fu" style="position: absolute; left: 63%; top: 130px; animation-delay: 1.15s">
+              <div style="position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #3D4BFF"></div>
+              <div style="position: absolute; left: -18px; top: 22px; width: 200px; display: flex; flex-direction: column; gap: 5px">
+                <div data-picture-slot="contain" style="width: 56px; height: 56px; border-radius: 50%; background: #E4E1D9; font-size: 10px; display: flex; align-items: center; justify-content: center; color: #4A4A46">Logo</div>
+                <div style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 19px; margin-top: 6px">Affinity Africa</div>
+                <div style="font-family: Archivo, sans-serif; font-size: 14px; color: #3A3A36">Mobile App Developer · Flutter</div>
+                <div style="font-size: 12px; color: #4A4A46">2026 – Now</div>
+              </div>
+            </div>
+            <div class="fu" style="position: absolute; left: 82%; top: 50px; animation-delay: 1.4s">
+              <div style="position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: #FF6A1A; animation: ping 1.6s ease-out infinite"></div>
+              <div style="position: absolute; left: -18px; top: 22px; width: 200px; display: flex; flex-direction: column; gap: 5px">
+                <div style="width: 56px; height: 56px; border-radius: 50%; background: #111; display: flex; align-items: center; justify-content: center"><svg width="32" height="24" viewBox="0 0 34 26" aria-hidden="true"><ellipse cx="17" cy="13" rx="15" ry="11" fill="none" stroke="#FF6A1A" stroke-width="2" stroke-dasharray="2 3"></ellipse><rect x="11" y="9" width="12" height="8" fill="none" stroke="#F3F1EC" stroke-width="1.6"></rect></svg></div>
+                <div style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 19px; margin-top: 6px">Freelance</div>
+                <div style="font-family: Archivo, sans-serif; font-size: 14px; color: #3A3A36">Web + 3D · BHIM Fest 2026, Newmont at 20</div>
+                <div style="font-size: 12px; color: #4A4A46">2026 – Now</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <div class="fu" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 18px; border-top: 1.5px solid #111; animation-delay: .22s">
+        <span style="font-size: 11px; letter-spacing: .08em">UP NEXT — {{nextName}}</span>
+        <button class="bt" onClick="{{next}}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; background: #3D4BFF; color: #F3F1EC; font-family: Archivo, sans-serif; font-weight: 800; font-stretch: 112%; font-size: 14px">NEXT SECTION
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const SECS = [
+  { id: 'bhim', num: '01', short: 'BHIM FEST 2026', kicker: 'NEXT.JS / THREE.JS', big: 'BHIM FEST\n2026', demo: true, url: 'https://bhimfestival.com',
+    body: 'The official site for BHIM Festival 2026, Stonebwoy\u2019s artist-led music festival at UG Sports Stadium on 24 December.\n\nI developed the whole site in Next.js: line-up, tickets and FAQs, the decade documentary, news, the countdown, past editions, vendors and the newsletter. On top of that I built the interactive 3D festival map in Three.js, with tappable zones, routes and Find my seat, and the 3D ticket animation.\n\nDevelopment, 3D map + ticket animation: me. Creative direction: Kuuku.',
+    tags: ['NEXT.JS', 'THREE.JS', 'WEBGL', 'MOTION'] },
+  { id: 'newmont', num: '02', short: 'NEWMONT', kicker: '[STACK]', big: 'NEWMONT\nAT 20', demo: true,
+    body: '[ADD: one or two lines on what the Newmont at 20 map does, who used it and where it ran.]', tags: ['[STACK]', '[ROLE]'] },
+  { id: 'scanna', num: '03', short: 'SCANNA', kicker: 'SYSTEM DESIGN', big: 'SCANNA', demo: true,
+    body: 'Offline-first ticket scanning for festival gates. Steward phones decide entry on the spot and sync with a hub laptop at the venue, so gates keep moving without internet. Crew, artists and media get signed QR passes with their own gates, zones and hours.',
+    tags: ['FLUTTER', 'NODE.JS', 'POSTGRES'] },
+  { id: 'affinity', num: '04', short: 'AFFINITY', kicker: 'DAY JOB · FLUTTER', big: 'AFFINITY FOR\nBUSINESS', demo: true,
+    body: 'The mobile app for Affinity\u2019s business platform, built in Flutter to sit alongside the existing web app. I\u2019m taking it from design through to testing, and it\u2019s on TestFlight now.',
+    tags: ['FLUTTER', 'DART', 'IOS', 'ANDROID'] },
+  { id: 'side', num: '05', short: 'SIDE PROJECTS', kicker: 'FOR FUN', big: 'SIDE\nPROJECTS', demo: true,
+    body: 'Literally: a puzzle game where pictures stand in for everyday phrases.\n\nTeam Sheet: a lineup and formation app for my FC squad, with animated 3D plays.',
+    tags: ['GAMES', 'CSS 3D', 'NETLIFY'] },
+  { id: 'journey', num: '06', short: 'EXPERIENCE', kicker: 'THE JOURNEY', big: 'A LITTLE\nCONTEXT', demo: false, body: '', tags: [] },
+  { id: 'contact', num: '07', short: 'CONTACT', kicker: 'EXIT GATE', big: 'SAY\nHELLO', demo: false,
+    body: 'Got a project, a role, or an event that needs a map?\n\nEmail: [YOUR EMAIL]\nGitHub: [YOUR GITHUB]\nLinkedIn: [YOUR LINKEDIN]',
+    tags: ['OPEN TO WORK'] }
+];
+const N = SECS.length, STEP = 360 / N;
+const CX = 320, CY = 260, RX = 300, RY = 230, D = Math.PI / 180;
+const pt = (a, r) => [CX + RX * r * Math.cos(a), CY + RY * r * Math.sin(a)];
+const span = (i) => { const c = (-90 + i * STEP) * D, h = (STEP / 2 - 2) * D; return [c - h, c + h, c]; };
+const ROWS = [[0.70, 8], [0.79, 9], [0.88, 10], [0.97, 11]].map(([r, n]) => [r, Math.round(n * 8 / N)]);
+const SEATS = [];
+SECS.forEach((_, i) => {
+  const [a0, a1] = span(i);
+  ROWS.forEach(([r, n], ri) => {
+    for (let k = 0; k < n; k++) {
+      const a = a0 + (a1 - a0) * (k + .5) / n, p = pt(a, r);
+      const frac = ((a / D + 90 + STEP / 2) % 360 + 360) % 360 / 360;
+      SEATS.push({ sec: i, kf: (k + .5) / n, ri, x: p[0].toFixed(1), y: p[1].toFixed(1), taken: ((k * 7 + ri * 3 + i * 5) % 11) === 0,
+        d: (i * .06 + ri * .05 + k * .008).toFixed(3), w: (2.4 + frac * 2.6 + ri * .05).toFixed(3) });
+    }
+  });
+});
+const CLIP = SECS.map((_, i) => {
+  const [a0, a1] = span(i), pts = [];
+  for (let k = 0; k <= 6; k++) pts.push(pt(a0 + (a1 - a0) * k / 6, 0.63));
+  for (let k = 6; k >= 0; k--) pts.push(pt(a0 + (a1 - a0) * k / 6, 1.04));
+  return 'polygon(' + pts.map(p => (p[0] / 640 * 100).toFixed(2) + '% ' + (p[1] / 520 * 100).toFixed(2) + '%').join(', ') + ')';
+});
+const THEMES = [
+  { bg: '#111111', ink: '#F3F1EC', accent: '#FF6A1A' },
+  { bg: '#3D4BFF', ink: '#F3F1EC', accent: '#E1FF4F' },
+  { bg: '#FF6A1A', ink: '#111111', accent: '#111111' },
+  { bg: '#E8E5DD', ink: '#111111', accent: '#3D4BFF' }
+];
+const CARDS = {
+  bhim: { bg: '#0E0E10', ink: '#F3F1EC', accent: '#E8C547', motif: 'bars', label: 'DEV PASS · ALL ACCESS', title: 'BHIM FEST\n2026', sub: 'NEXT.JS · THREE.JS · 3D MAP · TICKET ANIMATION', fL: '24.12.26', fR: 'UG STADIUM' },
+  newmont: { bg: '#14233F', ink: '#F3F1EC', accent: '#D4AF5A', motif: 'ring', label: 'PAVILION · 02', title: 'NEWMONT\nAT 20', sub: '[STACK] · INTERACTIVE MAP', fL: '20 YEARS', fR: '[VENUE]' },
+  scanna: { bg: '#F3F1EC', ink: '#111111', accent: '#3D4BFF', motif: 'qr', label: 'CREW PASS · GATE E', title: 'SCANNA', sub: 'OFFLINE-FIRST GATE SCANNING', fL: 'FLUTTER', fR: 'SIGNED QR' },
+  affinity: { bg: '#3D4BFF', ink: '#F3F1EC', accent: '#E1FF4F', motif: 'chip', label: 'BUSINESS · 04', title: 'AFFINITY FOR\nBUSINESS', sub: 'FLUTTER · ON TESTFLIGHT', fL: '•••• 2026', fR: 'MOBILE DEV' },
+  side: { bg: '#E1FF4F', ink: '#111111', accent: '#111111', motif: 'ring', label: 'PLAYGROUND · 05', title: 'SIDE\nPROJECTS', sub: 'LITERALLY · ACTUALLY · TEAM SHEET', fL: 'FOR FUN', fR: 'NETLIFY' },
+  journey: { bg: '#E8E5DD', ink: '#111111', accent: '#FF6A1A', motif: 'bars', label: 'EXPERIENCE · 06', title: 'A LITTLE\nCONTEXT', sub: 'KNUST → GOLDEN ANTS → PANDORA → AFFINITY', fL: '2023', fR: 'NOW' },
+  contact: { bg: '#FF6A1A', ink: '#111111', accent: '#111111', motif: 'qr', label: 'EXIT GATE · 07', title: 'SAY\nHELLO', sub: '[YOUR EMAIL]', fL: 'ACCRA, GH', fR: 'OPEN TO WORK' }
+};
+const WORKS = [
+  { name: 'MALEEWA', type: 'WEBSITE · NEXT.JS', big: 'MALEEWA', tags: ['WEBSITE', 'NEXT.JS'], body: '[ADD: one or two lines on MALEEWA.]' },
+  { name: 'ACTUALLY', type: 'GAME · FLUTTER', big: 'ACTUALLY', tags: ['GAME', 'FLUTTER'], body: 'Part of my word-play puzzle series, alongside Literally and SORTA.\n\n[ADD: what makes this one different.]' },
+  { name: 'CopDrop', type: 'E-COMMERCE · NEXT.JS', big: 'COPDROP', tags: ['E-COMMERCE', 'NEXT.JS'], body: '[ADD: one or two lines on CopDrop.]' },
+  { name: 'SORTA', type: 'MOBILE', big: 'SORTA', tags: ['MOBILE'], body: '[ADD: one or two lines on SORTA.]' },
+  { name: 'chaos.tasks', type: 'WEB APP', big: 'CHAOS.TASKS', tags: ['WEB APP'], body: '[ADD: one or two lines on chaos.tasks.]' },
+  { name: 'Biz360 ERP', type: 'ENTERPRISE', big: 'BIZ360 ERP', tags: ['ENTERPRISE'], body: '[ADD: one or two lines on Biz360 ERP.]' }
+];
+const SEATC = { bhim: ['#C99A00', 'rgba(201,154,0,.25)'], newmont: ['#14233F', 'rgba(20,35,63,.22)'], scanna: ['#111111', 'rgba(17,17,17,.18)'], affinity: ['#3D4BFF', 'rgba(61,75,255,.25)'], side: ['#8FA800', 'rgba(143,168,0,.28)'], journey: ['#FF6A1A', 'rgba(255,106,26,.25)'], contact: ['#E0480E', 'rgba(224,72,14,.25)'] };
+const QR = [1,1,1,0,1, 1,0,1,1,0, 1,1,1,0,1, 0,1,0,1,1, 1,0,1,1,1];
+const accra = () => { const d = new Date(); return String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0'); };
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { hover: -1, active: -1, work: -1, stage: 'stadium', clock: accra(), theme: 0, flipped: false }; }
+  componentDidMount() {
+    this.iv = setInterval(() => this.setState({ clock: accra() }), 15000);
+    const cycle = () => { this.tc = setTimeout(() => { const st = this.state; if (st.hover < 0 && !st.flipped && st.stage === 'stadium') this.setState({ theme: (st.theme + 1) % THEMES.length }); cycle(); }, 4500 + Math.random() * 3500); };
+    cycle();
+  }
+  componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.tc); clearInterval(this.iv); }
+  open(i) {
+    clearTimeout(this.t);
+    this.setState({ active: i, hover: i, work: -1, flipped: false, stage: 'zoom' });
+    this.t = setTimeout(() => this.setState({ stage: 'detail' }), 750);
+  }
+  openWork(i) { clearTimeout(this.t); this.setState({ work: i, active: -1, hover: -1, flipped: false, stage: 'detail' }); }
+  renderVals() {
+    const s = this.state, h = s.hover, act = s.active, wk = s.work;
+    const focus = act >= 0 ? act : h;
+    let zoom = 'none';
+    if (s.stage !== 'stadium' && act >= 0) {
+      const c = pt(span(act)[2], 0.84);
+      zoom = 'scale(2.6) translate(' + (CX - c[0]).toFixed(1) + 'px, ' + (CY - c[1]).toFixed(1) + 'px)';
+    }
+    const av = focus >= 0 ? pt(span(focus)[2], 0.58) : [CX, CY + 125];
+    const card = focus >= 0 ? CARDS[SECS[focus].id] : THEMES[s.theme];
+    const rev = ((focus >= 0 ? focus : s.theme) % 2) === 1;
+    const tiles = [];
+    for (let r = 0; r < 6; r++) for (let k = 0; k < 10; k++) tiles.push({ bg: card.bg, d: ((rev ? 9 - k : k) * .03 + r * .025).toFixed(3) });
+    let a;
+    if (wk >= 0) {
+      const w = WORKS[wk];
+      a = { ...w, num: 'W' + (wk + 1), label: 'SELECTED WORK ' + String(wk + 1).padStart(2, '0') + ' · ' + w.type, demo: true, url: 'https://rpsjosh.dev', urlLabel: 'VIEW ON RPSJOSH.DEV' };
+    } else {
+      const x = SECS[act >= 0 ? act : 0];
+      a = { ...x, label: 'SECTION ' + x.num + ' · ' + x.kicker, urlLabel: 'VISIT THE LIVE SITE' };
+    }
+    const journey = wk < 0 && act >= 0 && SECS[act].id === 'journey';
+    return {
+      zoom,
+      clock: s.clock,
+      seats: SEATS.map(x => {
+        const on = x.sec === focus;
+        return { x: x.x, y: x.y, d: x.d, w: x.w,
+          bg: on ? '#111111' : (x.taken ? '#111111' : '#C9C7C0'),
+          sc: on ? 1.6 : 1,
+          op: 1,
+          gl: '0 0 0 0 transparent',
+          td: on ? (x.kf * .12 + x.ri * .03).toFixed(3) : '0' };
+      }),
+      secs: SECS.map((c, i) => {
+        const l = pt(span(i)[2], 1.15);
+        return { num: c.num, short: c.short, lx: l[0].toFixed(1), ly: l[1].toFixed(1), clip: CLIP[i], cls: i === focus ? 'on' : '',
+          aria: 'Section ' + c.num + ': ' + c.big.replace('\n', ' '),
+          enter: () => this.setState({ hover: i }), open: () => this.open(i) };
+      }),
+      leave: () => this.setState({ hover: -1 }),
+      hello: () => this.open(N - 1),
+      c: card,
+      tiles,
+      idleCard: focus < 0,
+      projCard: focus >= 0,
+      m: { qr: card.motif === 'qr', bars: card.motif === 'bars', chip: card.motif === 'chip', ring: card.motif === 'ring' },
+      qr: QR.map(v => ({ bg: v ? card.ink : 'transparent' })),
+      flipT: s.flipped ? 'rotateY(180deg)' : 'none',
+      cardIn: () => this.setState({ flipped: true, hover: -1 }),
+      cardOut: () => this.setState({ flipped: false }),
+      flip: () => this.setState({ flipped: !s.flipped }),
+      works: WORKS.map((w, i) => ({ name: w.name, type: w.type, open: () => this.openWork(i) })),
+      avX: av[0].toFixed(1), avY: av[1].toFixed(1),
+      showDetail: s.stage === 'detail',
+      isJourney: journey,
+      isProject: !journey,
+      hasUrl: !!a.url,
+      a: { ...a, demoLabel: a.demo ? 'LIVE BUILD' : 'MORE SOON', tags: (a.tags || []).map(t => ({ t })) },
+      nextName: wk >= 0 ? WORKS[(wk + 1) % WORKS.length].name.toUpperCase() : SECS[(Math.max(act, 0) + 1) % N].big.replace('\n', ' '),
+      back: () => { clearTimeout(this.t); this.setState({ stage: 'stadium', active: -1, hover: -1, work: -1 }); },
+      next: () => {
+        if (wk >= 0) { this.openWork((wk + 1) % WORKS.length); return; }
+        const n = (act + 1) % N; this.setState({ stage: 'stadium', active: -1 }); clearTimeout(this.t); this.t = setTimeout(() => this.open(n), 450);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
