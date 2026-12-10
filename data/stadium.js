@@ -86,7 +86,7 @@ export const CARDS = {
   affinity: { bg: "#3D4BFF", ink: "#F3F1EC", accent: "#E1FF4F", logos: [["/stadium/logos/affinity.png", 34]], label: "BUSINESS · 04", title: "AFFINITY FOR\nBUSINESS", sub: "FLUTTER · ON TESTFLIGHT", fL: "•••• 2026", fR: "MOBILE DEV" },
   biz360: { bg: "#235E8C", ink: "#F3F1EC", accent: "#BFE0F5", logos: [["/stadium/logos/biz360.png", 34]], tile: true, label: "ENTERPRISE · 05", title: "BIZ360\nERP", sub: "REACT NATIVE · EXPO · IOS + ANDROID", fL: "2024 – 26", fR: "PANDORA" },
   journey: { bg: "#E8E5DD", ink: "#111111", accent: "#FF6A1A", motif: "bars", label: "EXPERIENCE · 06", title: "A LITTLE\nCONTEXT", sub: "KNUST → NCA → PANDORA → AFFINITY", fL: "2023", fR: "NOW" },
-  contact: { bg: "#FF6A1A", ink: "#111111", accent: "#111111", motif: "qr", label: "EXIT GATE · 07", title: "SAY\nHELLO", sub: EMAIL, fL: "ACCRA, GH", fR: "OPEN TO WORK" },
+  contact: { bg: "#FF6A1A", ink: "#111111", accent: "#111111", motif: "rps", label: "EXIT GATE · 07", title: "SAY\nHELLO", sub: EMAIL, fL: "ACCRA, GH", fR: "OPEN TO WORK" },
 };
 
 // Back of the card: Selected Works, straight from projects-data.json.
