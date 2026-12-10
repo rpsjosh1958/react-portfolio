@@ -6,108 +6,103 @@
   @apply mt-5 p-5;
 }
 
-/* Blog post body — clean centered reading layout */
+/* Blog post body: ink on the Stadium paper. The fonts are the page's next/font variables (components/Stadium/ui). */
 .blog-body .markdown-class {
   margin: 0;
   padding: 0;
-  font-family: 'Space Grotesk', system-ui, sans-serif;
-  font-size: 17px;
-  line-height: 1.8;
-  color: #C9C7CF;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+  color: #111;
 }
 
-.blog-body .markdown-class p {
-  margin-top: 0;
-  margin-bottom: 1.6em;
+.blog-body .markdown-class p,
+.blog-body .markdown-class li {
+  margin: 0 0 1.4em;
   opacity: 1;
-  font-size: 17px;
-  line-height: 1.8;
-  color: #C9C7CF;
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 1.7;
+  color: #111;
 }
+
+.blog-body .markdown-class li { margin-bottom: 0.4em; }
 
 .blog-body .markdown-class h1,
 .blog-body .markdown-class h2,
 .blog-body .markdown-class h3,
 .blog-body .markdown-class h4 {
-  color: #F5F4F2;
-  font-family: 'Space Grotesk', system-ui, sans-serif;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  margin-top: 2.4em;
-  margin-bottom: 0.8em;
+  font-family: var(--font-hanson), var(--font-archivo), sans-serif;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 2em 0 0.6em;
 }
 
-.blog-body .markdown-class h1 { font-size: 28px; }
-.blog-body .markdown-class h2 { font-size: 22px; }
-.blog-body .markdown-class h3 { font-size: 18px; }
-.blog-body .markdown-class h4 { font-size: 16px; }
+.blog-body .markdown-class h1 { font-size: 30px; }
+.blog-body .markdown-class h2 { font-size: 24px; }
+.blog-body .markdown-class h3 { font-size: 20px; }
+.blog-body .markdown-class h4 { font-size: 18px; }
 
 .blog-body .markdown-class a {
-  color: #FF6B1A;
+  color: #3D4BFF;
   text-decoration: underline;
   text-underline-offset: 3px;
   opacity: 1;
-  font-weight: 400;
+  font-weight: inherit;
   font-size: inherit;
 }
 
-.blog-body .markdown-class strong {
-  color: #F5F4F2;
-  font-weight: 600;
-}
+.blog-body .markdown-class strong { font-weight: 700; }
 
 .blog-body .markdown-class hr {
   border: none;
-  border-top: 1px solid rgba(255,255,255,0.07);
+  border-top: 1.5px solid #111;
   margin: 2.5em 0;
 }
 
 .blog-body .markdown-class blockquote {
-  border-left: 3px solid #FF6B1A;
-  background: rgba(255,107,26,0.05);
-  border-radius: 0 8px 8px 0;
-  padding: 16px 20px;
-  margin: 2em 0;
+  border-left: 3px solid #3D4BFF;
+  background: none;
+  border-radius: 0;
   box-shadow: none;
+  padding: 2px 0 2px 18px;
+  margin: 2em 0;
 }
 
 .blog-body .markdown-class blockquote p {
-  color: #A2A0A8;
-  font-size: 16px;
+  color: #4A4A46;
+  font-size: 18px;
   font-style: italic;
   margin: 0;
 }
 
 .blog-body .markdown-class ul,
 .blog-body .markdown-class ol {
-  padding-left: 1.5em;
-  margin-bottom: 1.6em;
-}
-
-.blog-body .markdown-class li {
-  color: #C9C7CF;
-  font-size: 17px;
-  line-height: 1.8;
-  margin-bottom: 0.4em;
-  opacity: 1;
+  margin: 0 0 1.4em;
+  padding-left: 1.4em;
 }
 
 .blog-body .markdown-class img {
   width: 100%;
-  border-radius: 10px;
   margin: 2em 0;
   max-height: none;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  border-radius: 0;
+  box-shadow: none;
 }
 
-.blog-body .markdown-class code {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 13px;
-  background: rgba(255,255,255,0.07);
-  padding: 2px 6px;
-  border-radius: 4px;
-  color: #C9C7CF;
+/* inline code only: code blocks are SyntaxHighlighter's own dark panel */
+.blog-body .markdown-class p code,
+.blog-body .markdown-class li code {
+  font-family: var(--font-jbmono), ui-monospace, monospace;
+  font-size: 0.85em;
+  background: #E4E1DA;
+  padding: 2px 5px;
+  border-radius: 3px;
 }
+
+.blog-body .markdown-class pre,
+.blog-body .markdown-class div:has(> code) { margin: 1.6em 0 !important; }
 
 /* Headings */
 

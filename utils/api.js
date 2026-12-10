@@ -33,6 +33,9 @@ export function getPostBySlug(slug, fields = []) {
   return items;
 }
 
+// The memoir in chapter order, then everything else newest first (getAllPosts' order: sort is stable).
+export const byChapter = (a, b) => (a.chapter ?? Infinity) - (b.chapter ?? Infinity);
+
 export function getAllPosts(fields = []) {
   const slugs = getPostSlugs();
   const posts = slugs

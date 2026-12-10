@@ -1,148 +1,57 @@
-import Head from "next/head";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { getPostBySlug, getAllPosts } from "../../utils/api";
 import ContentSection from "../../components/ContentSection";
+import { Paper, Arrow, BACK, NEXT, pad, outline, solid, postLabel, postDate } from "../../components/Stadium/ui";
+import { getPostBySlug, getAllPosts, byChapter } from "../../utils/api";
 
-function formatDate(iso) {
-  if (!iso) return '';
-  return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-}
-
-const ACCENT = '#FF6B1A';
-const MONO = "'JetBrains Mono', ui-monospace, monospace";
-const SANS = "'Space Grotesk', system-ui, sans-serif";
-
-export default function BlogPost({ post, prevPost, nextPost }) {
+export default function BlogPost({ post, prev, next }) {
+  const kind = post.chapter ? "CHAPTER" : "POST";
   return (
-    <>
-      <Head>
-        <title>{post.chapter ? `Chapter ${String(post.chapter).padStart(2, '0')} — ${post.title}` : post.title}</title>
-        <meta name="description" content={post.preview} />
-      </Head>
+    <Paper title={`${post.chapter ? `Chapter ${pad(post.chapter)}: ` : ""}${post.title} · Josh Tetteh`} description={post.preview}>
+      <div className="min-h-screen bg-st-paper font-jbmono text-st-ink">
+        <div className="flex flex-col gap-10 px-5 py-6 st:px-8 st:py-[26px]">
+          <header className="flex flex-col items-start gap-4 st:flex-row st:items-center st:justify-between">
+            <Link href="/blog" className={outline}><Arrow d={BACK} />ALL WRITING</Link>
+            <span className="text-[11px] tracking-[.1em]">{post.chapter && `${kind} ${pad(post.chapter)} · `}{(post.tag || "post").toUpperCase()}</span>
+          </header>
 
-      <div style={{ minHeight: '100vh', background: '#0C0C0E', color: '#E8E6E3', fontFamily: SANS }}>
-        {/* back nav */}
-        <div style={{ padding: '22px 28px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-          <Link href="/blog" style={{ fontFamily: MONO, fontSize: 12, color: '#55535C', textDecoration: 'none', letterSpacing: '0.06em', transition: 'color .15s' }}
-            onMouseEnter={e => e.currentTarget.style.color = '#F5F4F2'}
-            onMouseLeave={e => e.currentTarget.style.color = '#55535C'}
-          >
-            ← Blog
-          </Link>
-        </div>
-
-        {/* article */}
-        <article style={{ maxWidth: 680, margin: '0 auto', padding: '64px 32px 80px' }}>
-          {/* meta */}
-          <div style={{ marginBottom: 32 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18 }}>
-              {post.chapter && (
-                <span style={{ fontFamily: MONO, fontSize: 11, color: '#55535C', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-                  Chapter {String(post.chapter).padStart(2, '0')}
-                </span>
-              )}
-              {post.chapter && post.tag && <span style={{ color: '#2a2a2d' }}>·</span>}
-              {post.tag && (
-                <span style={{ fontFamily: MONO, fontSize: 11, color: ACCENT, letterSpacing: '0.12em', textTransform: 'uppercase' }}>{post.tag}</span>
-              )}
+          <article className="grid gap-10 laptop:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] laptop:gap-16">
+            {/* desktop: the title stays put while the story scrolls */}
+            <div className="flex flex-col gap-[22px] laptop:sticky laptop:top-[26px] laptop:self-start">
+              {post.chapter && <span className="font-archivo text-[72px] font-extralight leading-[.8] text-transparent [-webkit-text-stroke:1.5px_#111] [font-stretch:125%] st:text-[110px]">{pad(post.chapter)}</span>}
+              <h1 className="m-0 font-hanson text-[34px] leading-[.95] tracking-[-.02em] st:text-[44px]">{post.title}</h1>
+              {post.tagline && <p className="m-0 max-w-[460px] font-archivo text-lg leading-snug text-[#4A4A46]">{post.tagline}</p>}
+              <span className="text-[11px] tracking-[.08em]">{postDate(post.date)}</span>
             </div>
+            <div className="blog-body min-w-0 max-w-[680px]">
+              <ContentSection content={post.content} />
+            </div>
+          </article>
 
-            <h1 style={{ fontSize: 'clamp(28px, 5vw, 42px)', fontWeight: 500, letterSpacing: '-0.025em', lineHeight: 1.2, margin: '0 0 14px', color: '#F5F4F2' }}>
-              {post.title}
-            </h1>
-
-            {post.tagline && (
-              <p style={{ fontSize: 17, color: '#66646C', lineHeight: 1.5, margin: '0 0 18px', fontStyle: 'italic' }}>
-                {post.tagline}
-              </p>
+          <nav aria-label="More writing" className="flex flex-wrap items-center justify-between gap-4 border-t-[1.5px] border-st-ink pt-[18px]">
+            <Link href={prev ? `/blog/${prev.slug}` : "/blog"} className={outline}>
+              <Arrow d={BACK} />{prev ? `${postLabel(prev)} · ${prev.title.toUpperCase()}` : "ALL WRITING"}
+            </Link>
+            {next && (
+              <div className="flex flex-wrap items-center gap-4">
+                <span className="text-[11px] tracking-[.08em]">UP NEXT — {next.title.toUpperCase()}</span>
+                <Link href={`/blog/${next.slug}`} className={`${solid} bg-st-blue text-st-paper`}>NEXT {kind} <Arrow d={NEXT} /></Link>
+              </div>
             )}
-
-            <div style={{ fontFamily: MONO, fontSize: 11, color: '#3a3a3d' }}>{formatDate(post.date)}</div>
-          </div>
-
-          <hr style={{ border: 'none', borderTop: '1px solid rgba(255,255,255,0.06)', marginBottom: 48 }} />
-
-          {/* content */}
-          <div className="blog-body">
-            <ContentSection content={post.content} />
-          </div>
-
-          {/* prev / next */}
-          {(prevPost || nextPost) && (
-            <>
-              <hr style={{ border: 'none', borderTop: '1px solid rgba(255,255,255,0.06)', margin: '64px 0 48px' }} />
-              <nav style={{ display: 'flex', justifyContent: 'space-between', gap: 16 }}>
-                {prevPost ? (
-                  <ChapterLink post={prevPost} direction="prev" />
-                ) : <div />}
-                {nextPost ? (
-                  <ChapterLink post={nextPost} direction="next" />
-                ) : <div />}
-              </nav>
-            </>
-          )}
-        </article>
+          </nav>
+        </div>
       </div>
-    </>
+    </Paper>
   );
 }
 
-function ChapterLink({ post, direction }) {
-  const isPrev = direction === 'prev';
-  return (
-    <Link href={`/blog/${post.slug}`} style={{ textDecoration: 'none', flex: 1, maxWidth: 280 }}>
-      <motion.div
-        whileHover={{ x: isPrev ? -4 : 4 }}
-        transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-        style={{
-          display: 'flex', flexDirection: 'column', gap: 6,
-          alignItems: isPrev ? 'flex-start' : 'flex-end',
-          padding: '18px 20px', borderRadius: 14,
-          border: '1px solid rgba(255,255,255,0.06)',
-          background: 'rgba(255,255,255,0.02)',
-          cursor: 'pointer',
-        }}
-      >
-        <span style={{ fontFamily: MONO, fontSize: 10, color: '#3a3a3d', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-          {isPrev ? '← Previous' : 'Next →'}
-        </span>
-        {post.chapter && (
-          <span style={{ fontFamily: MONO, fontSize: 10, color: '#55535C', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-            Chapter {String(post.chapter).padStart(2, '0')}
-          </span>
-        )}
-        <span style={{ fontSize: 14, fontWeight: 500, color: '#F5F4F2', lineHeight: 1.3, textAlign: isPrev ? 'left' : 'right' }}>
-          {post.title}
-        </span>
-      </motion.div>
-    </Link>
-  );
-}
-
+// Previous / next stay inside the post's own tag, so the memoir reads chapter to chapter.
 export async function getStaticProps({ params }) {
-  const post = getPostBySlug(params.slug, [
-    "date", "slug", "preview", "title", "tagline",
-    "image", "content", "chapter", "tag",
-  ]);
-
-  // build prev/next from chapter order
-  const allPosts = getAllPosts(["slug", "title", "chapter"]).sort(
-    (a, b) => (a.chapter || 0) - (b.chapter || 0)
-  );
-  const idx = allPosts.findIndex(p => p.slug === params.slug);
-  const prevPost = idx > 0 ? allPosts[idx - 1] : null;
-  const nextPost = idx < allPosts.length - 1 ? allPosts[idx + 1] : null;
-
-  return {
-    props: { post, prevPost, nextPost },
-  };
+  const post = getPostBySlug(params.slug, ["date", "slug", "preview", "title", "tagline", "content", "chapter", "tag"]);
+  const list = getAllPosts(["slug", "title", "chapter", "tag"]).filter((p) => p.tag === post.tag).sort(byChapter);
+  const i = list.findIndex((p) => p.slug === post.slug);
+  return { props: { post, prev: list[i - 1] ?? null, next: list[i + 1] ?? null } };
 }
 
 export async function getStaticPaths() {
-  const posts = getAllPosts(["slug"]);
-  return {
-    paths: posts.map(post => ({ params: { slug: post.slug } })),
-    fallback: false,
-  };
+  return { paths: getAllPosts(["slug"]).map((p) => ({ params: { slug: p.slug } })), fallback: false };
 }
