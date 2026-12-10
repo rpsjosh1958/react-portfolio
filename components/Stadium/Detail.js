@@ -1,4 +1,4 @@
-import { SECS, WORKS, TIMELINE, projects } from "../../data/stadium";
+import { SECS, WORKS, TIMELINE, ABOUT, projects } from "../../data/stadium";
 
 export const ring = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-st-blue";
 export const Arrow = ({ size = 16, d = "M7 17L17 7M8 7h9v9" }) => (
@@ -27,7 +27,7 @@ export default function Detail({ shown, go }) {
       </div>
 
       {s?.id === "journey" ? <Journey /> : shown.all ? <All /> : s ? (
-        <Project num={s.num} big={s.big} body={s.body} tags={s.tags} url={s.url} urlLabel={s.urlLabel} media={s.demo && (s.media || {})} />
+        <Project num={s.num} big={s.big} body={s.body} tags={s.tags} url={s.url} urlLabel={s.urlLabel} media={s.demo && (s.media || {})} aside={s.id === "contact" && <About />} />
       ) : (
         <Project num={`W${shown.work + 1}`} big={w.name.toUpperCase()} body={w.body} tags={w.tags} url={w.url} media={{ image: w.image, alt: `${w.name} screenshot` }} />
       )}
@@ -44,7 +44,7 @@ export default function Detail({ shown, go }) {
   );
 }
 
-function Project({ num, big, body, tags, url, urlLabel = "VISIT THE LIVE SITE", media }) {
+function Project({ num, big, body, tags, url, urlLabel = "VISIT THE LIVE SITE", media, aside }) {
   return (
     <div className="flex min-h-0 flex-wrap items-stretch gap-10">
       <div className="fu flex min-w-0 flex-[1.2_1_480px] flex-col justify-end gap-[22px]">
@@ -58,7 +58,7 @@ function Project({ num, big, body, tags, url, urlLabel = "VISIT THE LIVE SITE", 
         </div>
         {url && <a href={url} {...ext(url)} className={`${solid} self-start bg-st-ink text-st-paper`}>{urlLabel}<Arrow /></a>}
       </div>
-      {media && <Live {...media} />}
+      {media ? <Live {...media} /> : aside}
     </div>
   );
 }
@@ -79,6 +79,38 @@ function Live({ video, embed, image, alt = "" }) {
           </>
         )}
       {(video || embed || image) && <span className="absolute left-4 top-4 bg-st-ink px-2 py-1 text-[11px] tracking-[.14em] text-[#8E9BFF]">LIVE BUILD</span>}
+    </div>
+  );
+}
+
+// 07 Contact's right-hand panel. /blog is a plain <a>: a full page load brings in the blog's fonts (see _document).
+function About() {
+  const label = "mb-3 text-[11px] font-bold tracking-[.16em] text-[#4A4A46]";
+  return (
+    <div className="fu flex min-w-0 flex-[1_1_380px] flex-col justify-end gap-7">
+      <section>
+        <h3 className={label}>ABOUT</h3>
+        <p className="m-0 max-w-[560px] font-archivo text-base leading-normal">{ABOUT.bio}</p>
+      </section>
+      <section>
+        <h3 className={label}>WHAT I DO</h3>
+        <ul>
+          {ABOUT.services.map(([name, tools]) => (
+            <li key={name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t-[1.5px] border-st-ink py-2.5">
+              <span className="font-hanson text-[14px]">{name}</span>
+              <span className="text-[11px] tracking-[.04em] text-[#4A4A46]">{tools}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section>
+        <h3 className={label}>ELSEWHERE</h3>
+        <div className="flex flex-wrap gap-2">
+          {ABOUT.elsewhere.map(([t, href]) => (
+            <a key={t} href={href} {...ext(href)} className={`${chip} transition-colors hover:bg-st-ink hover:text-st-paper ${ring}`}>{t} ↗</a>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

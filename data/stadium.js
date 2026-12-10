@@ -64,6 +64,25 @@ export const WORKS = ["maleewa", "actually", "copdrop", "sorta", "chaos", "biz36
     tags: p.stack.map((t) => t.toUpperCase()), url: p.url, image: p.image };
 });
 
+// 07 Contact doubles as the About page. Bio: portfolio.json `aboutpara` (editable in /edit).
+export const ABOUT = {
+  bio: portfolio.aboutpara,
+  services: [
+    ["Web apps", "React · Next.js · TypeScript · Flutter + Jaspr"],
+    ["Mobile apps", "Flutter · React Native · Expo"],
+    ["Websites", "WordPress · HTML/CSS · Tailwind"],
+    ["UI/UX", "Figma, wireframes to hi-fi"],
+    ["Graphic design", "Photoshop · Illustrator · brand kits"],
+    ["Motion + video", "After Effects · CapCut · live streams"],
+  ],
+  elsewhere: [
+    ["BLOG", "/blog"],
+    ["RPS RECAP · SPOTIFY", "https://open.spotify.com/show/2CC9k3Wkb36ttOmmFup38u"],
+    ["RPS RECAP · APPLE", "https://podcasts.apple.com/gh/podcast/rps-recap/id1657300696"],
+    ["PINTEREST", social("Pinterest")],
+  ],
+};
+
 // 06 Experience. l/t place each stop on the desktop path; `logo` is an image path for the round slot.
 export const TIMELINE = [
   { name: "KNUST", role: "BSc Telecom Engineering", dates: "[YEAR] – [YEAR]", l: "6%", t: 262, first: true },

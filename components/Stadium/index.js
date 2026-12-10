@@ -170,8 +170,6 @@ const Card = memo(forwardRef(function Card({ hover, flipped, setFlipped, paused 
           <div ref={tiles} aria-hidden="true" className="absolute inset-0 grid grid-cols-10 grid-rows-6">
             {Array.from({ length: 60 }, (_, i) => <div key={i} style={{ backgroundColor: THEMES[0].bg }} />)}
           </div>
-          <div aria-hidden="true" style={{ color: c.ink }}
-            className="absolute inset-0 opacity-10 transition-colors delay-300 duration-[400ms] [background-image:linear-gradient(currentColor_1px,transparent_1px),linear-gradient(90deg,currentColor_1px,transparent_1px)] [background-size:32px_31.67px]" />
           <div ref={face} className="absolute inset-0 flex flex-col justify-between px-[18px] py-[15px]" style={{ color: c.ink }}>
             {hover < 0 ? (
               <>
@@ -326,7 +324,7 @@ export default function Stadium() {
 
   return (
     <div ref={root} className="relative min-h-screen overflow-x-hidden bg-st-paper font-jbmono text-st-ink st:h-screen st:min-h-[760px] st:overflow-hidden">
-      <div inert={shown ? "" : undefined}>
+      <div inert={shown ? "" : undefined} className="flex min-h-[100svh] flex-col st:block st:min-h-0">
         <header className="relative z-[4] flex flex-wrap items-start justify-between gap-4 px-5 pt-6 st:absolute st:inset-x-0 st:top-0 st:px-8 st:pt-[26px]">
           <div>
             <h1 className="m-0 font-hanson text-[20px] tracking-[-.01em]">JOSH TETTEH</h1>
@@ -342,25 +340,26 @@ export default function Stadium() {
           </nav>
         </header>
 
-        <div className="relative flex flex-col items-center gap-8 py-8 st:absolute st:inset-0 st:justify-center st:py-0">
-          <div className="h-[270px] w-[333px] st:h-[520px] st:w-[640px]">
-            <div className="h-[520px] w-[640px] origin-top-left scale-[.52] st:scale-100">
+        <div className="relative flex flex-1 flex-col items-center justify-center gap-8 py-8 st:absolute st:inset-0 st:py-0">
+          <div className="relative h-[270px] w-[333px] max-[379px]:h-[244px] max-[379px]:w-[301px] st:h-[520px] st:w-[640px]">
+            <div className="h-[520px] w-[640px] origin-top-left scale-[.52] max-[379px]:scale-[.47] st:scale-100">
               <div ref={zoomBox} className="relative h-full w-full"><Bowl enter={api.enter} leave={api.leave} open={api.open} /></div>
             </div>
+            {/* phones: the card sits below the bowl, so the empty pitch carries the title */}
+            <p className="pointer-events-none absolute left-1/2 top-[43%] m-0 w-[150px] -translate-x-1/2 -translate-y-1/2 text-center font-hanson text-[13px] leading-[1.1] max-[379px]:text-[12px] st:hidden">
+              EVERY SECTION<br />IS A PROJECT.
+            </p>
           </div>
           <Card ref={card} hover={hover} flipped={flipped} setFlipped={setFlipped} paused={!!shown} />
         </div>
 
         <div className="relative z-[4] flex flex-wrap items-end justify-between gap-5 px-5 pb-8 st:static">
-          <div className="max-w-[340px] text-[11px] leading-[1.7] tracking-[.06em] st:absolute st:bottom-7 st:left-8">
+          <div className="hidden max-w-[340px] text-[11px] leading-[1.7] tracking-[.06em] st:absolute st:bottom-7 st:left-8 st:block">
             <div className="font-bold">EVERY SECTION IS A PROJECT.</div>
-            <div className="text-[#4A4A46]">
-              <span className="hidden st:inline">Hover to preview on the pitch. Click to take your seat.</span>
-              <span className="st:hidden">Tap a section to take your seat.</span>
-            </div>
+            <div className="text-[#4A4A46]">Hover to preview on the pitch. Click to take your seat.</div>
           </div>
           <button onClick={() => api.open(N - 1)}
-            className={`inline-flex min-h-[48px] items-center gap-3 bg-st-ink px-5 font-hanson text-[15px] text-st-paper st:absolute st:bottom-[26px] st:right-8 ${ring}`}>
+            className={`inline-flex min-h-[48px] w-full items-center justify-center gap-3 bg-st-ink px-5 font-hanson text-[15px] text-st-paper st:absolute st:bottom-[26px] st:right-8 st:w-auto ${ring}`}>
             SAY HELLO <Arrow size={18} />
           </button>
         </div>
