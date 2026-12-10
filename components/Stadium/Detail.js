@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { SECS, WORKS, TIMELINE, ABOUT, projects } from "../../data/stadium";
 
 export const ring = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-st-blue";
@@ -27,9 +28,9 @@ export default function Detail({ shown, go }) {
       </div>
 
       {s?.id === "journey" ? <Journey /> : shown.all ? <All /> : s ? (
-        <Project num={s.num} big={s.big} body={s.body} tags={s.tags} url={s.url} urlLabel={s.urlLabel} media={s.demo && (s.media || {})} aside={s.id === "contact" && <About />} />
+        <Project key={s.id} num={s.num} big={s.big} body={s.body} tags={s.tags} url={s.url} urlLabel={s.urlLabel} media={s.demo && (s.media || {})} spots={s.spots} aside={s.id === "contact" && <About />} />
       ) : (
-        <Project num={`W${shown.work + 1}`} big={w.name.toUpperCase()} body={w.body} tags={w.tags} url={w.url} media={{ image: w.image, alt: `${w.name} screenshot` }} />
+        <Project key={w.id} num={`W${shown.work + 1}`} big={w.name.toUpperCase()} body={w.body} tags={w.tags} url={w.url} media={{ image: w.image, alt: `${w.name} screenshot` }} />
       )}
 
       {next ? (
@@ -44,13 +45,27 @@ export default function Detail({ shown, go }) {
   );
 }
 
-function Project({ num, big, body, tags, url, urlLabel = "VISIT THE LIVE SITE", media, aside }) {
+function Project({ num, big, body, tags, url, urlLabel = "VISIT THE LIVE SITE", media, spots, aside }) {
+  const [spot, setSpot] = useState(null);
+  const pick = (k) => {
+    setSpot((x) => (x === k ? null : k));
+    // phones: the panel sits under the text
+    document.getElementById("live-build")?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  const parts = spots ? body.split(new RegExp(`(${Object.keys(spots).join("|")})`)) : [body];
   return (
     <div className="flex min-h-0 flex-wrap items-stretch gap-10">
       <div className="fu flex min-w-0 flex-[1.2_1_480px] flex-col justify-end gap-[22px]">
         <span className="font-archivo text-[72px] font-extralight leading-[.8] text-transparent [-webkit-text-stroke:1.5px_#111] [font-stretch:125%] st:text-[110px]">{num}</span>
         <h2 className="m-0 whitespace-pre-line font-hanson text-[40px] leading-[.9] tracking-[-.02em] st:text-[min(10vh,4.4vw)]">{big}</h2>
-        {body && <p className="m-0 max-w-[600px] whitespace-pre-line font-archivo text-base leading-normal">{body}</p>}
+        {body && (
+          <p className="m-0 max-w-[600px] whitespace-pre-line font-archivo text-base leading-normal">
+            {parts.map((t, i) => spots?.[t] ? (
+              <button key={i} onClick={() => pick(t)} aria-pressed={spot === t} aria-controls="live-build"
+                className={`rounded-sm px-1 font-semibold [box-decoration-break:clone] transition-colors ${spot === t ? "bg-st-ink text-st-paper" : "bg-st-lime hover:bg-st-ink hover:text-st-paper"} ${ring}`}>{t}</button>
+            ) : t)}
+          </p>
+        )}
         <div className="flex flex-wrap gap-2">
           {tags.map((t) => typeof t === "string" ? <span key={t} className={chip}>{t}</span> : (
             <a key={t[0]} href={t[1]} {...ext(t[1])} className={`${chip} transition-colors hover:bg-st-ink hover:text-st-paper ${ring}`}>{t[0]} ↗</a>
@@ -58,27 +73,37 @@ function Project({ num, big, body, tags, url, urlLabel = "VISIT THE LIVE SITE", 
         </div>
         {url && <a href={url} {...ext(url)} className={`${solid} self-start bg-st-ink text-st-paper`}>{urlLabel}<Arrow /></a>}
       </div>
-      {media ? <Live {...media} /> : aside}
+      {media ? <Live key={spot} {...(spot ? spots[spot] : media)} tag={spot} /> : aside}
     </div>
   );
 }
 
 // Mounted only while the detail view is open, so its video / embed / image only loads then.
-function Live({ video, embed, image, alt = "" }) {
+// A missing video falls back to the placeholder. `long` scrolls a full-page screenshot inside the panel.
+function Live({ video, embed, image, alt = "", long, tag }) {
+  const [failed, setFailed] = useState(false);
   const fill = "absolute inset-0 h-full w-full";
+  const tagCls = "pointer-events-none absolute bg-st-ink px-2 py-1 text-[11px] tracking-[.14em] text-[#8E9BFF]";
+  if (failed) video = null;
   return (
-    <div className="fu relative flex min-h-[320px] min-w-0 flex-[1_1_380px] flex-col items-center justify-center gap-2.5 overflow-hidden bg-st-ink p-6 text-center text-st-paper">
-      {video ? <video className={`${fill} object-cover`} src={video} autoPlay muted loop playsInline />
+    <div id="live-build" className={`fu relative flex min-w-0 flex-[1_1_380px] flex-col items-center justify-center gap-2.5 overflow-hidden bg-st-ink p-6 text-center text-st-paper ${long ? "min-h-[440px]" : "min-h-[320px]"}`}>
+      {video ? <video className={`${fill} object-cover`} src={video} autoPlay muted loop playsInline onError={() => setFailed(true)} />
         : embed ? <iframe className={`${fill} border-0`} src={embed} title="Live build" loading="lazy" />
+        : image && long ? (
+          <div className={`${fill} overflow-y-auto overscroll-contain ${ring} focus-visible:-outline-offset-2`} tabIndex={0} role="region" aria-label={`${alt}, scrollable`}>
+            <img className="block h-auto w-full" src={image} alt={alt} decoding="async" />
+          </div>
+        )
         : image ? <img className={`${fill} object-cover object-top`} src={image} alt={alt} loading="lazy" decoding="async" />
         : (
           <>
-            <span className="text-[11px] tracking-[.14em] text-[#8E9BFF]">LIVE BUILD</span>
+            <span className="text-[11px] tracking-[.14em] text-[#8E9BFF]">LIVE BUILD{tag && ` · ${tag.toUpperCase()}`}</span>
             <span className="font-hanson text-[22px]">The real thing plays here</span>
             <span className="max-w-[300px] text-xs text-st-seat">Screen recording or embedded build, loaded only when this section opens</span>
           </>
         )}
-      {(video || embed || image) && <span className="absolute left-4 top-4 bg-st-ink px-2 py-1 text-[11px] tracking-[.14em] text-[#8E9BFF]">LIVE BUILD</span>}
+      {(video || embed || image) && <span className={`${tagCls} left-4 top-4`}>LIVE BUILD{tag && ` · ${tag.toUpperCase()}`}</span>}
+      {image && long && <span className={`${tagCls} bottom-4 right-4`}>SCROLL ↓</span>}
     </div>
   );
 }
@@ -88,9 +113,14 @@ function About() {
   const label = "mb-3 text-[11px] font-bold tracking-[.16em] text-[#4A4A46]";
   return (
     <div className="fu flex min-w-0 flex-[1_1_380px] flex-col justify-end gap-7">
-      <section>
-        <h3 className={label}>ABOUT</h3>
-        <p className="m-0 max-w-[560px] font-archivo text-base leading-normal">{ABOUT.bio}</p>
+      <section className="flex flex-wrap items-end gap-x-6 gap-y-4">
+        {/* IMG_8199 crushed to sand: an alpha mask of ink grains (public/stadium/josh-sand.png), so CSS can recolour it */}
+        <div role="img" aria-label="Portrait of Josh" className="h-[188px] w-[150px] shrink-0 bg-st-ink transition-colors duration-500 hover:bg-st-blue"
+          style={{ WebkitMaskImage: "url(/stadium/josh-sand.png)", maskImage: "url(/stadium/josh-sand.png)", WebkitMaskSize: "100% 100%", maskSize: "100% 100%" }} />
+        <div className="min-w-0 flex-[1_1_300px]">
+          <h3 className={label}>ABOUT</h3>
+          <p className="m-0 max-w-[560px] font-archivo text-base leading-normal">{ABOUT.bio}</p>
+        </div>
       </section>
       <section>
         <h3 className={label}>WHAT I DO</h3>

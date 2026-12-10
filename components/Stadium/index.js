@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react";
 import C from "../../styles/tokens";
 import { SECS, CARDS, THEMES, WORKS, LINKS, projects } from "../../data/stadium";
 import Detail, { ring, Arrow } from "./Detail";
+import Blimp from "./Blimp";
 
 gsap.registerPlugin(useGSAP);
 
@@ -62,7 +63,7 @@ function Clock() {
 }
 
 const Chip = ({ color }) => (
-  <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true" style={{ color }}>
+  <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true" className="transition-colors duration-500" style={{ color }}>
     <rect x="1" y="1" width="32" height="24" rx="5" fill="none" stroke="currentColor" strokeWidth="1.6" />
     <path d="M1 9h10M1 17h10M23 9h10M23 17h10M11 1v24M23 1v24" stroke="currentColor" strokeWidth="1.2" />
   </svg>
@@ -140,7 +141,7 @@ const flipCls = `inline-flex min-h-[26px] items-center gap-[5px] rounded-full bg
 // The business card: a 10×6 tile face that sweeps between colourways, and SELECTED WORKS on the back.
 const Card = memo(forwardRef(function Card({ hover, flipped, setFlipped, paused }, ref) {
   const [theme, setTheme] = useState(0);
-  const tiles = useRef(), face = useRef(), sweeps = useRef(0), idle = useRef();
+  const tiles = useRef(), face = useRef(), sweeps = useRef(0), idle = useRef(), shownHover = useRef(hover);
   idle.current = !paused && hover < 0 && !flipped;
 
   useEffect(() => {
@@ -158,7 +159,10 @@ const Card = memo(forwardRef(function Card({ hover, flipped, setFlipped, paused 
     const rm = reduced();
     gsap.to(tiles.current.children, { backgroundColor: c.bg, duration: rm ? 0 : 0.35, ease: "power1.out", overwrite: true,
       stagger: rm ? 0 : { grid: [6, 10], from: sweeps.current % 2 ? "start" : "end", amount: 0.45 } });
-    rm || gsap.fromTo(face.current, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.35, delay: 0.2, ease: "power2.out", overwrite: true });
+    // A new colourway only recolours the text (CSS transition); new words (a section's pass) fade in.
+    if (shownHover.current === hover) return;
+    shownHover.current = hover;
+    rm || gsap.fromTo(face.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, delay: 0.15, ease: "power1.out", overwrite: true });
   }, { dependencies: [c] });
 
   const flip = () => setFlipped((f) => !f);
@@ -170,11 +174,11 @@ const Card = memo(forwardRef(function Card({ hover, flipped, setFlipped, paused 
           <div ref={tiles} aria-hidden="true" className="absolute inset-0 grid grid-cols-10 grid-rows-6">
             {Array.from({ length: 60 }, (_, i) => <div key={i} style={{ backgroundColor: THEMES[0].bg }} />)}
           </div>
-          <div ref={face} className="absolute inset-0 flex flex-col justify-between px-[18px] py-[15px]" style={{ color: c.ink }}>
+          <div ref={face} className="absolute inset-0 flex flex-col justify-between px-[18px] py-[15px] transition-colors duration-500" style={{ color: c.ink }}>
             {hover < 0 ? (
               <>
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-[7px]"><span className="h-2.5 w-2.5" style={{ background: c.accent }} /><span className="font-hanson text-[13px]">RPS</span></div>
+                  <div className="flex items-center gap-[7px]"><span className="h-2.5 w-2.5 transition-colors duration-500" style={{ backgroundColor: c.accent }} /><span className="font-hanson text-[13px]">RPS</span></div>
                   <span className="text-[9px] font-bold tracking-[.1em]">ACCRA <Clock /> GMT</span>
                 </div>
                 <div className="flex flex-col gap-[7px]">
@@ -349,6 +353,7 @@ export default function Stadium() {
             <p className="pointer-events-none absolute left-1/2 top-[43%] m-0 w-[150px] -translate-x-1/2 -translate-y-1/2 text-center font-hanson text-[13px] leading-[1.1] max-[379px]:text-[12px] st:hidden">
               EVERY SECTION<br />IS A PROJECT.
             </p>
+            <Blimp />
           </div>
           <Card ref={card} hover={hover} flipped={flipped} setFlipped={setFlipped} paused={!!shown} />
         </div>
