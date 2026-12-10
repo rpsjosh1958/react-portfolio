@@ -22,7 +22,8 @@ export default function Detail({ shown, go, posts }) {
       </div>
 
       {s?.id === "journey" ? <Journey /> : shown.all ? <All /> : s ? (
-        <Project key={s.id} num={s.num} big={s.big} body={s.body} tags={s.tags} url={s.url} urlLabel={s.urlLabel} media={s.demo && (s.media || {})} spots={s.spots} aside={s.id === "contact" && <About posts={posts} />} />
+        <Project key={s.id} num={s.num} big={s.big} body={s.body} tags={s.tags} url={s.url} urlLabel={s.urlLabel} media={s.demo && (s.media || {})} spots={s.spots} aside={s.id === "contact" && <About posts={posts} />}
+          art={s.id === "contact" && <Portrait className="aspect-[150/188] w-[min(120px,32vw)] st:hidden" />} />
       ) : (
         <Project key={w.id} num={`W${shown.work + 1}`} big={w.name.toUpperCase()} body={w.body} tags={w.tags} url={w.url} media={{ image: w.image, alt: `${w.name} screenshot` }} />
       )}
@@ -39,7 +40,8 @@ export default function Detail({ shown, go, posts }) {
   );
 }
 
-function Project({ num, big, body, tags, url, urlLabel = "VISIT THE LIVE SITE", media, spots, aside }) {
+// `art` sits beside the number and title (Contact's portrait, on phones).
+function Project({ num, big, body, tags, url, urlLabel = "VISIT THE LIVE SITE", media, spots, aside, art }) {
   const [spot, setSpot] = useState(null);
   const pick = (k) => {
     setSpot((x) => (x === k ? null : k));
@@ -51,8 +53,13 @@ function Project({ num, big, body, tags, url, urlLabel = "VISIT THE LIVE SITE", 
     <div className="flex min-h-0 flex-wrap items-stretch gap-10">
       {/* desktop: when the view outgrows the screen, the text waits at the bottom of it instead of below the fold */}
       <div className="fu flex min-w-0 flex-[1.2_1_480px] flex-col justify-end gap-[22px] st:sticky st:bottom-6 st:self-end">
-        <span className="font-archivo text-[72px] font-extralight leading-[.8] text-transparent [-webkit-text-stroke:1.5px_#111] [font-stretch:125%] st:text-[110px]">{num}</span>
-        <h2 className="m-0 whitespace-pre-line font-hanson text-[40px] leading-[.9] tracking-[-.02em] st:text-[min(10vh,4.4vw)]">{big}</h2>
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex min-w-0 flex-1 flex-col gap-[22px]">
+            <span className="font-archivo text-[72px] font-extralight leading-[.8] text-transparent [-webkit-text-stroke:1.5px_#111] [font-stretch:125%] st:text-[110px]">{num}</span>
+            <h2 className="m-0 whitespace-pre-line font-hanson text-[40px] leading-[.9] tracking-[-.02em] st:text-[min(10vh,4.4vw)]">{big}</h2>
+          </div>
+          {art}
+        </div>
         {body && (
           <p className="m-0 max-w-[600px] whitespace-pre-line font-archivo text-base leading-normal">
             {parts.map((t, i) => spots?.[t] ? (
@@ -114,15 +121,20 @@ function Live({ video, embed, image, alt = "", long, phone, tag }) {
 }
 
 // 07 Contact's right-hand panel. /blog is a plain <a>: a full page load brings in the blog's fonts (see _document).
+// IMG_8199 crushed to sand: an alpha mask of ink grains (public/stadium/josh-sand.png), so CSS can recolour it.
+const Portrait = ({ className }) => (
+  <div role="img" aria-label="Portrait of Josh" className={`shrink-0 bg-st-ink transition-colors duration-500 hover:bg-st-blue ${className}`}
+    style={{ WebkitMaskImage: "url(/stadium/josh-sand.png)", maskImage: "url(/stadium/josh-sand.png)", WebkitMaskSize: "100% 100%", maskSize: "100% 100%" }} />
+);
+
 // Wide screens: bio across the top, then What I do + Elsewhere beside Writing, so it all fits one screen.
 function About({ posts = [] }) {
   const label = "mb-3 text-[11px] font-bold tracking-[.16em] text-[#4A4A46]";
   return (
     <div className="fu grid min-w-0 flex-[1_1_640px] content-end gap-x-8 gap-y-6 st:grid-cols-2">
       <section className="flex flex-wrap items-end gap-x-6 gap-y-4 st:col-span-2">
-        {/* IMG_8199 crushed to sand: an alpha mask of ink grains (public/stadium/josh-sand.png), so CSS can recolour it */}
-        <div role="img" aria-label="Portrait of Josh" className="h-[188px] w-[150px] shrink-0 bg-st-ink transition-colors duration-500 hover:bg-st-blue"
-          style={{ WebkitMaskImage: "url(/stadium/josh-sand.png)", maskImage: "url(/stadium/josh-sand.png)", WebkitMaskSize: "100% 100%", maskSize: "100% 100%" }} />
+        {/* phones show it up beside SAY HELLO instead */}
+        <Portrait className="hidden h-[188px] w-[150px] st:block" />
         <div className="min-w-0 flex-[1_1_300px]">
           <h3 className={label}>ABOUT</h3>
           <p className="m-0 max-w-[600px] font-archivo text-base leading-normal">{ABOUT.bio}</p>
