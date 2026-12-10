@@ -73,9 +73,9 @@ export const CARDS = {
   bhim: { bg: "#0E0E10", ink: "#F3F1EC", accent: "#E8C547", logos: [["/stadium/logos/bhim.png", 44]], label: "DEV PASS · ALL ACCESS", title: "BHIM FEST\n2026", sub: "NEXT.JS · THREE.JS · 3D MAP · TICKET ANIMATION", fL: "24.12.26", fR: "UG STADIUM" },
   newmont: { bg: "#14233F", ink: "#F3F1EC", accent: "#D4AF5A", logos: [["/stadium/logos/newmont.png", 12], ["/stadium/logos/newmont-20.png", 26]], tile: true, label: "PAVILION · 02", title: "NEWMONT\nAT 20", sub: "THREE.JS · TO-SCALE PLANNING MAP", fL: "20.11.26", fR: "AHAFO, GH" },
   literally: { bg: "#F15822", ink: "#F3F1EC", accent: "#111111", motif: "lit", label: "PUZZLE PASS · 03", title: "LITERALLY", sub: "SAY WHAT YOU SEE. · PICTURE REBUS GAME", fL: "159 BOARDS", fR: "FLUTTER" },
-  affinity: { bg: "#3D4BFF", ink: "#F3F1EC", accent: "#E1FF4F", motif: "chip", label: "BUSINESS · 04", title: "AFFINITY FOR\nBUSINESS", sub: "FLUTTER · ON TESTFLIGHT", fL: "•••• 2026", fR: "MOBILE DEV" },
+  affinity: { bg: "#3D4BFF", ink: "#F3F1EC", accent: "#E1FF4F", logos: [["/stadium/logos/affinity.png", 34]], label: "BUSINESS · 04", title: "AFFINITY FOR\nBUSINESS", sub: "FLUTTER · ON TESTFLIGHT", fL: "•••• 2026", fR: "MOBILE DEV" },
   side: { bg: "#E1FF4F", ink: "#111111", accent: "#111111", motif: "ring", label: "PLAYGROUND · 05", title: "SIDE\nPROJECTS", sub: "ACTUALLY · TEAM SHEET", fL: "FOR FUN", fR: "NETLIFY" },
-  journey: { bg: "#E8E5DD", ink: "#111111", accent: "#FF6A1A", motif: "bars", label: "EXPERIENCE · 06", title: "A LITTLE\nCONTEXT", sub: "KNUST → GOLDEN ANTS → PANDORA → AFFINITY", fL: "2023", fR: "NOW" },
+  journey: { bg: "#E8E5DD", ink: "#111111", accent: "#FF6A1A", motif: "bars", label: "EXPERIENCE · 06", title: "A LITTLE\nCONTEXT", sub: "KNUST → NCA → PANDORA → AFFINITY", fL: "2023", fR: "NOW" },
   contact: { bg: "#FF6A1A", ink: "#111111", accent: "#111111", motif: "qr", label: "EXIT GATE · 07", title: "SAY\nHELLO", sub: EMAIL, fL: "ACCRA, GH", fR: "OPEN TO WORK" },
 };
 
@@ -105,11 +105,13 @@ export const ABOUT = {
   ],
 };
 
-// 06 Experience. l/t place each stop on the desktop path; `logo` is an image path for the round slot.
+// 06 Experience. l/t place each stop on the desktop path; `logo` is an image path for the round slot,
+// `url` an optional link under the stop.
 export const TIMELINE = [
-  { name: "KNUST", role: "BSc Telecom Engineering", dates: "[YEAR] – [YEAR]", l: "6%", t: 262, first: true },
-  { name: "Golden Ants Technologies", role: "Web Designer", dates: "2023 – Now", l: "25%", t: 232 },
-  { name: "Pandora Software", role: "Frontend Engineer · React Native ERP", dates: "2024 – 2026", l: "44%", t: 190 },
-  { name: "Affinity Africa", role: "Mobile App Developer · Flutter", dates: "2026 – Now", l: "63%", t: 130 },
-  { name: "Freelance", role: "Web + 3D · BHIM Fest 2026, Newmont at 20", dates: "2026 – Now", l: "82%", t: 50, live: true },
+  { name: "KNUST", role: "BSc Telecom Engineering", dates: "[YEAR] – [YEAR]", logo: "/stadium/logos/knust.png", l: "6%", t: 262, first: true },
+  { name: "National Communications Authority", role: "National Service", dates: "2023 – 2024", logo: "/stadium/logos/nca.png", l: "25%", t: 232 },
+  { name: "Pandora Software", role: "Frontend Engineer · React Native ERP", dates: "2024 – 2026", logo: "/stadium/logos/pandora.png", l: "44%", t: 190 },
+  { name: "Affinity Africa", role: "Mobile App Developer · Flutter", dates: "2026 – Now", logo: "/stadium/logos/affinity-mark.png", l: "63%", t: 130 },
+  { name: "Freelance", role: "Mostly flyers, also websites. Lately 3D: BHIM Fest, Newmont at 20", dates: "2023 – Now", l: "82%", t: 50, live: true,
+    url: "https://www.pinterest.com/rpsjosh/my-art-works-as-a-graphic-designer/", urlLabel: "SEE THE FLYERS" },
 ];

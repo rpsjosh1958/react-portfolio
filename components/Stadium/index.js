@@ -107,7 +107,7 @@ const Bowl = memo(function Bowl({ enter, leave, open }) {
           </button>
         );
       })}
-      <div className="av pointer-events-none absolute" style={{ left: HOME[0], top: HOME[1] }}>
+      <div className="av pointer-events-none absolute hidden st:block" style={{ left: HOME[0], top: HOME[1] }}>
         <div className="-translate-x-1/2 -translate-y-full">
           <div className="av-bob flex flex-col items-center gap-[3px]">
             <div className="bg-st-ink px-1.5 py-0.5 text-[9px] font-bold tracking-[.1em] text-st-paper">YOU</div>
@@ -132,8 +132,6 @@ const Motif = ({ c }) =>
   ) : c.motif === "bars" ? (
     <div className="h-[22px] w-[54px]" aria-hidden="true"
       style={{ background: `repeating-linear-gradient(90deg, ${c.ink} 0 2px, transparent 2px 4px, ${c.ink} 4px 5px, transparent 5px 8px)` }} />
-  ) : c.motif === "chip" ? (
-    <Chip color={c.accent} />
   ) : c.motif === "lit" ? (
     // Literally's "lit." mark (rebus-game/assets/brand/lit.svg), letters in ink, the dot in accent
     <svg width="34" height="34" viewBox="80 85 340 330" aria-hidden="true">
@@ -254,7 +252,7 @@ const Card = memo(forwardRef(function Card({ hover, flipped, setFlipped, paused 
 export default function Stadium({ posts }) {
   const router = useRouter();
   const root = useRef(), zoomBox = useRef(), card = useRef(), overlay = useRef();
-  const tl = useRef(), cur = useRef(-1), leaving = useRef(), pending = useRef(null);
+  const tl = useRef(), cur = useRef(-1), leaving = useRef(), pending = useRef(null), ride = useRef();
   const [hover, setHover] = useState(-1);
   const [flipped, setFlipped] = useState(false);
   const [shown, setShown] = useState(null); // what the detail view renders: { sec } | { work } | { all }
@@ -310,11 +308,13 @@ export default function Stadium({ posts }) {
     const now = shownRef.current;
     if (JSON.stringify(now) === key) return void tl.current?.timeScale(1).play(); // came back mid-close
     if (!now || !tl.current) return void setShown(sel);
+    ride.current?.kill();
     tl.current.eventCallback("onReverseComplete", () => { api.reset(); setShown(pending.current); }).timeScale(2).reverse();
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Open: zoom the camera into the section, then flow into the detail view, as one timeline.
   useGSAP(() => {
+    ride.current?.kill();
     if (!shown) return;
     const rm = reduced(), t = gsap.timeline();
     tl.current?.revert(); // the detail DOM is reused between sections: clear the last timeline's hidden from-states
@@ -333,10 +333,27 @@ export default function Stadium({ posts }) {
     t.from(".fu", { autoAlpha: 0, y: 16, duration: 0.6, stagger: 0.06, ease: "power3.out" }, "<");
     if (shown.sec === JOURNEY) {
       t.fromTo(".tl-cover", { scaleX: 1 }, { scaleX: 0, duration: 1.3, ease: "power2.inOut" }, "<0.1")
-        .from(".stop", { autoAlpha: 0, y: 16, duration: 0.5, stagger: 0.2, ease: "power3.out" }, "<0.25")
-        .from(".note", { autoAlpha: 0, y: 8, duration: 0.6 }, "-=0.2");
+        .from(".stop", { autoAlpha: 0, y: 16, duration: 0.5, stagger: 0.2, ease: "power3.out" }, "<0.25");
+      const stops = t.recent().startTime();
+      t.from(".note", { autoAlpha: 0, y: 8, duration: 0.6 }, "-=0.2");
+      // Phones: the stops stack below the fold, so ride down the journey as they trickle in, then back up.
+      // Its own timeline, so closing doesn't replay it.
+      if (innerWidth < 760) {
+        const o = overlay.current;
+        ride.current = gsap.timeline({ delay: stops })
+          .to(o, { scrollTop: () => o.scrollHeight - o.clientHeight, duration: 1.8, ease: "power2.inOut" })
+          .to(o, { scrollTop: 0, duration: 1.2, ease: "power2.inOut" }, "+=0.7");
+      }
     }
   }, { dependencies: [shown], scope: root });
+
+  // A touch or a wheel hands the scroll back from the ride.
+  useEffect(() => {
+    const o = overlay.current, stop = () => ride.current?.kill();
+    o.addEventListener("touchstart", stop, { passive: true });
+    o.addEventListener("wheel", stop, { passive: true });
+    return () => { o.removeEventListener("touchstart", stop); o.removeEventListener("wheel", stop); };
+  }, []);
 
   useEffect(() => {
     if (!shown) return;
@@ -369,9 +386,9 @@ export default function Stadium({ posts }) {
             <div className="h-[520px] w-[640px] origin-top-left scale-[.52] max-[379px]:scale-[.47] st:scale-100">
               <div ref={zoomBox} className="relative h-full w-full"><Bowl enter={api.enter} leave={api.leave} open={api.open} /></div>
             </div>
-            {/* phones: the card sits below the bowl, so the empty pitch carries the title */}
-            <p className="pointer-events-none absolute left-1/2 top-[43%] m-0 w-[150px] -translate-x-1/2 -translate-y-1/2 text-center font-hanson text-[13px] leading-[1.1] max-[379px]:text-[12px] st:hidden">
-              EVERY SECTION<br />IS A PROJECT.
+            {/* phones: the card sits below the bowl, so the empty pitch carries the title, then the section's own as it opens */}
+            <p className="pointer-events-none absolute left-1/2 top-1/2 m-0 w-[150px] -translate-x-1/2 -translate-y-1/2 whitespace-pre-line text-center font-hanson text-[13px] leading-[1.1] max-[379px]:text-[12px] st:hidden">
+              {hover >= 0 ? SECS[hover].big : "EVERY SECTION\nIS A PROJECT."}
             </p>
           </div>
           <Card ref={card} hover={hover} flipped={flipped} setFlipped={setFlipped} paused={!!shown} />

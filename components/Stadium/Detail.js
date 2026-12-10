@@ -234,13 +234,14 @@ function Journey() {
                   <svg width="32" height="24" viewBox="0 0 34 26" aria-hidden="true"><ellipse cx="17" cy="13" rx="15" ry="11" fill="none" stroke="#FF6A1A" strokeWidth="2" strokeDasharray="2 3" /><rect x="11" y="9" width="12" height="8" fill="none" stroke="#F3F1EC" strokeWidth="1.6" /></svg>
                 </div>
               ) : (
-                <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-[#E4E1D9] text-[10px] text-[#4A4A46]">
+                <div className={`flex h-14 w-14 items-center justify-center overflow-hidden rounded-full text-[10px] text-[#4A4A46] ${s.logo ? "bg-white p-2.5 shadow-[inset_0_0_0_1px_#E4E1D9]" : "bg-[#E4E1D9]"}`}>
                   {s.logo ? <img src={s.logo} alt={`${s.name} logo`} className="h-full w-full object-contain" /> : "Logo"}
                 </div>
               )}
               <div className="mt-1.5 font-hanson text-[17px] leading-tight">{s.name}</div>
               <div className="font-archivo text-sm text-[#3A3A36]">{s.role}</div>
               <div className="text-xs text-[#4A4A46]">{s.dates}</div>
+              {s.url && <a href={s.url} {...ext(s.url)} className={`${chip} mt-1 self-start transition-colors hover:bg-st-ink hover:text-st-paper ${ring}`}>{s.urlLabel} ↗</a>}
             </div>
           </div>
         ))}
