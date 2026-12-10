@@ -16,7 +16,7 @@ export default function Detail({ shown, go, posts }) {
     <div className="grid min-h-full grid-rows-[auto_1fr_auto] gap-[22px] px-5 py-6 st:px-8 st:py-[26px]">
       <div className="fu flex flex-wrap items-center justify-between gap-4">
         <button data-back onClick={() => go({})} className={outline}>
-          <Arrow d={BACK} />BACK TO THE STADIUM
+          <Arrow d={BACK} />BACK HOME
         </button>
         <div className="text-[11px] tracking-[.1em]">{label}</div>
       </div>

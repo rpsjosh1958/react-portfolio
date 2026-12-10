@@ -12,6 +12,7 @@ export const LINKS = {
   cv: "/cv.pdf", // [ADD: drop your CV at public/cv.pdf]
 };
 const EMAIL = LINKS.email.replace("mailto:", "");
+const biz360 = projects.find((p) => p.id === "biz360"); // section 05: its link and stack come from the JSON
 export const NPC_USER = "ysljosh"; // npc.aikins.xyz: live now-playing, the record in the header
 
 export { projects };
@@ -57,11 +58,13 @@ export const SECS = [
     },
     body: "The mobile app for Affinity’s business platform, built in Flutter to sit alongside the existing web app. Businesses sign in, see their accounts at a glance and request payments straight to a customer’s mobile wallet.\n\nI’m taking it from design through to testing, and it’s on TestFlight now.",
     tags: ["FLUTTER", "DART", "IOS", "ANDROID"] },
-  { id: "side", num: "05", short: "SIDE PROJECTS", kicker: "FOR FUN", big: "SIDE\nPROJECTS", demo: true,
-    body: `Actually: ${projects.find((p) => p.id === "actually").description}\n\nTeam Sheet: a lineup and formation app for my FC squad, with animated 3D plays.`,
-    tags: ["GAMES", "CSS 3D", "NETLIFY"] },
+  { id: "biz360", num: "05", short: "BIZ360", kicker: "PANDORA · REACT NATIVE", big: "BIZ360\nERP", demo: true,
+    url: biz360.url, urlLabel: "VISIT BIZ360",
+    media: { image: "/stadium/biz360-store.webp", alt: "Biz360 ERP on the App Store, by Pandora Software: its sign-in screen and a dashboard of orders, invoices and top vendors", phone: true, bar: true },
+    body: "Pandora Software’s ERP. The web app runs the business, and the Biz360 app takes it to iOS and Android: employee self-service, plus dashboards for orders, invoices and top vendors.\n\nI led the mobile build in React Native and Expo as a frontend engineer at Pandora, from 2024 to 2026.",
+    tags: biz360.stack.map((t) => t.toUpperCase()) },
   { id: "journey", num: "06", short: "EXPERIENCE", kicker: "THE JOURNEY", big: "A LITTLE\nCONTEXT", demo: false, body: "", tags: [] },
-  { id: "contact", num: "07", short: "CONTACT", kicker: "EXIT GATE", big: "SAY\nHELLO", demo: false,
+  { id: "contact", num: "07", short: "ME", kicker: "EXIT GATE", big: "SAY\nHELLO", demo: false,
     body: `Got a project?\n\nEmail: ${EMAIL}`,
     url: LINKS.email, urlLabel: "EMAIL ME",
     tags: ["OPEN TO WORK", ["GITHUB", LINKS.github], ["LINKEDIN", LINKS.linkedin], ["X", LINKS.x]] },
@@ -81,13 +84,13 @@ export const CARDS = {
   newmont: { bg: "#14233F", ink: "#F3F1EC", accent: "#D4AF5A", logos: [["/stadium/logos/newmont.png", 12], ["/stadium/logos/newmont-20.png", 26]], tile: true, label: "PAVILION · 02", title: "NEWMONT\nAT 20", sub: "THREE.JS · TO-SCALE PLANNING MAP", fL: "20.11.26", fR: "AHAFO, GH" },
   literally: { bg: "#F15822", ink: "#F3F1EC", accent: "#111111", motif: "lit", label: "PUZZLE PASS · 03", title: "LITERALLY", sub: "SAY WHAT YOU SEE. · PICTURE REBUS GAME", fL: "159 BOARDS", fR: "FLUTTER" },
   affinity: { bg: "#3D4BFF", ink: "#F3F1EC", accent: "#E1FF4F", logos: [["/stadium/logos/affinity.png", 34]], label: "BUSINESS · 04", title: "AFFINITY FOR\nBUSINESS", sub: "FLUTTER · ON TESTFLIGHT", fL: "•••• 2026", fR: "MOBILE DEV" },
-  side: { bg: "#E1FF4F", ink: "#111111", accent: "#111111", motif: "ring", label: "PLAYGROUND · 05", title: "SIDE\nPROJECTS", sub: "ACTUALLY · TEAM SHEET", fL: "FOR FUN", fR: "NETLIFY" },
+  biz360: { bg: "#235E8C", ink: "#F3F1EC", accent: "#BFE0F5", logos: [["/stadium/logos/biz360.png", 34]], tile: true, label: "ENTERPRISE · 05", title: "BIZ360\nERP", sub: "REACT NATIVE · EXPO · IOS + ANDROID", fL: "2024 – 26", fR: "PANDORA" },
   journey: { bg: "#E8E5DD", ink: "#111111", accent: "#FF6A1A", motif: "bars", label: "EXPERIENCE · 06", title: "A LITTLE\nCONTEXT", sub: "KNUST → NCA → PANDORA → AFFINITY", fL: "2023", fR: "NOW" },
   contact: { bg: "#FF6A1A", ink: "#111111", accent: "#111111", motif: "qr", label: "EXIT GATE · 07", title: "SAY\nHELLO", sub: EMAIL, fL: "ACCRA, GH", fR: "OPEN TO WORK" },
 };
 
 // Back of the card: Selected Works, straight from projects-data.json.
-export const WORKS = ["maleewa", "actually", "copdrop", "sorta", "chaos", "biz360"].map((id) => {
+export const WORKS = ["maleewa", "actually", "copdrop", "sorta", "chaos", "kamen"].map((id) => {
   const p = projects.find((x) => x.id === id);
   return { id, name: p.title, type: `${p.category} · ${p.stack[0]}`.toUpperCase(), body: p.description,
     tags: p.stack.map((t) => t.toUpperCase()), url: p.url, image: p.image };
