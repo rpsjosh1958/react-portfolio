@@ -98,7 +98,6 @@ export const ABOUT = {
     ["Motion + video", "After Effects · CapCut · live streams"],
   ],
   elsewhere: [
-    ["BLOG", "/blog"],
     ["RPS RECAP · SPOTIFY", "https://open.spotify.com/show/2CC9k3Wkb36ttOmmFup38u"],
     ["RPS RECAP · APPLE", "https://podcasts.apple.com/gh/podcast/rps-recap/id1657300696"],
     ["NPC · NOW PLAYING", `https://npc.aikins.xyz/@${NPC_USER}`],

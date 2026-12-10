@@ -11,7 +11,7 @@ const chip = "px-2.5 py-1.5 text-[11px] font-bold tracking-[.06em] shadow-[inset
 const solid = `inline-flex min-h-[44px] items-center gap-2.5 px-[18px] font-hanson text-[14px] ${ring}`;
 
 // Full-screen view for a section (?s=), a selected work (?w=id) or every project (?w=all).
-export default function Detail({ shown, go }) {
+export default function Detail({ shown, go, posts }) {
   if (!shown) return null;
   const s = SECS[shown.sec], w = WORKS[shown.work];
   const label = s ? `SECTION ${s.num} · ${s.kicker}` : w ? `SELECTED WORK ${pad(shown.work + 1)} · ${w.type}` : `ALL WORK · ${pad(projects.length)}`;
@@ -28,7 +28,7 @@ export default function Detail({ shown, go }) {
       </div>
 
       {s?.id === "journey" ? <Journey /> : shown.all ? <All /> : s ? (
-        <Project key={s.id} num={s.num} big={s.big} body={s.body} tags={s.tags} url={s.url} urlLabel={s.urlLabel} media={s.demo && (s.media || {})} spots={s.spots} aside={s.id === "contact" && <About />} />
+        <Project key={s.id} num={s.num} big={s.big} body={s.body} tags={s.tags} url={s.url} urlLabel={s.urlLabel} media={s.demo && (s.media || {})} spots={s.spots} aside={s.id === "contact" && <About posts={posts} />} />
       ) : (
         <Project key={w.id} num={`W${shown.work + 1}`} big={w.name.toUpperCase()} body={w.body} tags={w.tags} url={w.url} media={{ image: w.image, alt: `${w.name} screenshot` }} />
       )}
@@ -55,7 +55,8 @@ function Project({ num, big, body, tags, url, urlLabel = "VISIT THE LIVE SITE", 
   const parts = spots ? body.split(new RegExp(`(${Object.keys(spots).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`)) : [body];
   return (
     <div className="flex min-h-0 flex-wrap items-stretch gap-10">
-      <div className="fu flex min-w-0 flex-[1.2_1_480px] flex-col justify-end gap-[22px]">
+      {/* desktop: when the view outgrows the screen, the text waits at the bottom of it instead of below the fold */}
+      <div className="fu flex min-w-0 flex-[1.2_1_480px] flex-col justify-end gap-[22px] st:sticky st:bottom-6 st:self-end">
         <span className="font-archivo text-[72px] font-extralight leading-[.8] text-transparent [-webkit-text-stroke:1.5px_#111] [font-stretch:125%] st:text-[110px]">{num}</span>
         <h2 className="m-0 whitespace-pre-line font-hanson text-[40px] leading-[.9] tracking-[-.02em] st:text-[min(10vh,4.4vw)]">{big}</h2>
         {body && (
@@ -119,38 +120,60 @@ function Live({ video, embed, image, alt = "", long, phone, tag }) {
 }
 
 // 07 Contact's right-hand panel. /blog is a plain <a>: a full page load brings in the blog's fonts (see _document).
-function About() {
+// Wide screens: bio across the top, then What I do + Elsewhere beside Writing, so it all fits one screen.
+function About({ posts = [] }) {
   const label = "mb-3 text-[11px] font-bold tracking-[.16em] text-[#4A4A46]";
   return (
-    <div className="fu flex min-w-0 flex-[1_1_380px] flex-col justify-end gap-7">
-      <section className="flex flex-wrap items-end gap-x-6 gap-y-4">
+    <div className="fu grid min-w-0 flex-[1_1_640px] content-end gap-x-8 gap-y-6 st:grid-cols-2">
+      <section className="flex flex-wrap items-end gap-x-6 gap-y-4 st:col-span-2">
         {/* IMG_8199 crushed to sand: an alpha mask of ink grains (public/stadium/josh-sand.png), so CSS can recolour it */}
         <div role="img" aria-label="Portrait of Josh" className="h-[188px] w-[150px] shrink-0 bg-st-ink transition-colors duration-500 hover:bg-st-blue"
           style={{ WebkitMaskImage: "url(/stadium/josh-sand.png)", maskImage: "url(/stadium/josh-sand.png)", WebkitMaskSize: "100% 100%", maskSize: "100% 100%" }} />
         <div className="min-w-0 flex-[1_1_300px]">
           <h3 className={label}>ABOUT</h3>
-          <p className="m-0 max-w-[560px] font-archivo text-base leading-normal">{ABOUT.bio}</p>
+          <p className="m-0 max-w-[600px] font-archivo text-base leading-normal">{ABOUT.bio}</p>
         </div>
       </section>
-      <section>
-        <h3 className={label}>WHAT I DO</h3>
-        <ul>
-          {ABOUT.services.map(([name, tools]) => (
-            <li key={name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t-[1.5px] border-st-ink py-2.5">
-              <span className="font-hanson text-[14px]">{name}</span>
-              <span className="text-[11px] tracking-[.04em] text-[#4A4A46]">{tools}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section>
-        <h3 className={label}>ELSEWHERE</h3>
-        <div className="flex flex-wrap gap-2">
-          {ABOUT.elsewhere.map(([t, href]) => (
-            <a key={t} href={href} {...ext(href)} className={`${chip} transition-colors hover:bg-st-ink hover:text-st-paper ${ring}`}>{t} ↗</a>
-          ))}
-        </div>
-      </section>
+      <div className="flex min-w-0 flex-col gap-6">
+        <section>
+          <h3 className={label}>WHAT I DO</h3>
+          <ul>
+            {ABOUT.services.map(([name, tools]) => (
+              <li key={name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t-[1.5px] border-st-ink py-2">
+                <span className="font-hanson text-[14px]">{name}</span>
+                <span className="text-[11px] tracking-[.04em] text-[#4A4A46]">{tools}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section>
+          <h3 className={label}>ELSEWHERE</h3>
+          <div className="flex flex-wrap gap-2">
+            {ABOUT.elsewhere.map(([t, href]) => (
+              <a key={t} href={href} {...ext(href)} className={`${chip} transition-colors hover:bg-st-ink hover:text-st-paper ${ring}`}>{t} ↗</a>
+            ))}
+          </div>
+        </section>
+      </div>
+      {posts.length > 0 && (
+        <section className="min-w-0">
+          <h3 className={`${label} flex justify-between`}>
+            WRITING
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full load, so /blog gets its fonts (see _document) */}
+            <a href="/blog" className={`transition-colors hover:text-st-blue ${ring}`}>ALL {posts.length} ↗</a>
+          </h3>
+          <ul>
+            {posts.map((p) => (
+              <li key={p.slug}>
+                <a href={`/blog/${p.slug}`} title={p.title} className={`flex items-baseline gap-2.5 border-t-[1.5px] border-st-ink py-1.5 transition-colors hover:text-st-blue ${ring}`}>
+                  <span className="w-11 shrink-0 text-[10px] tracking-[.08em] text-[#4A4A46]">{p.chapter ? `CH ${pad(p.chapter)}` : (p.tag || "post").toUpperCase()}</span>
+                  <span className="truncate font-archivo text-sm">{p.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

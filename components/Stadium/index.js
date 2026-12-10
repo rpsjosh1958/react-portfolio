@@ -250,7 +250,7 @@ const Card = memo(forwardRef(function Card({ hover, flipped, setFlipped, paused 
   );
 }));
 
-export default function Stadium() {
+export default function Stadium({ posts }) {
   const router = useRouter();
   const root = useRef(), zoomBox = useRef(), card = useRef(), overlay = useRef();
   const tl = useRef(), cur = useRef(-1), leaving = useRef(), pending = useRef(null);
@@ -390,7 +390,7 @@ export default function Stadium() {
 
       <div ref={overlay} role="dialog" aria-modal="true" aria-label="Section details"
         className="invisible fixed inset-0 z-[6] overflow-auto overscroll-contain bg-st-paper opacity-0">
-        <Detail shown={shown} go={go} />
+        <Detail shown={shown} go={go} posts={posts} />
       </div>
     </div>
   );
