@@ -39,15 +39,18 @@ export default function Rps() {
   const open = () => {
     dlg.current.showModal();
     if (reduced()) return;
-    const q = gsap.utils.selector(dlg.current);
+    const q = gsap.utils.selector(dlg.current), phone = innerWidth < 760;
+    q(".rp-deck")[0].scrollLeft = 0;
     gsap.fromTo(q(".rp-in"), { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.05, ease: "power3.out", overwrite: true });
-    gsap.fromTo(q(".rp-hand"), { y: 48, rotation: (i) => [-9, 4, 11][i], autoAlpha: 0 },
-      { y: 0, rotation: 0, autoAlpha: 1, duration: 0.75, stagger: 0.09, delay: 0.15, ease: "back.out(1.5)", overwrite: true });
+    gsap.fromTo(q(".rp-hand"), phone ? { x: 90, rotation: (i) => [5, 8, 11][i], autoAlpha: 0 } : { y: 48, rotation: (i) => [-9, 4, 11][i], autoAlpha: 0 },
+      { x: 0, y: 0, rotation: 0, autoAlpha: 1, duration: 0.75, stagger: 0.09, delay: 0.15, ease: "back.out(1.5)", overwrite: true });
   };
 
   // "Rock… paper… scissors…" then both hands show. My throw is random.
   const play = (you) => {
     clearTimeout(timer.current);
+    const card = dlg.current.querySelector(`[data-hand="${you}"]`), deck = card.parentElement;
+    deck.scrollTo({ left: card.offsetLeft - deck.firstElementChild.offsetLeft, behavior: reduced() ? "auto" : "smooth" });
     const me = hands[Math.floor(Math.random() * 3)].id;
     const calls = reduced() ? [] : ["ROCK…", "PAPER…", "SCISSORS…"];
     const step = (i) => {
@@ -81,7 +84,7 @@ export default function Rps() {
       {/* a click on the backdrop lands on the <dialog> itself */}
       <dialog ref={dlg} aria-labelledby="rps-title" onClick={(e) => e.target === dlg.current && dlg.current.close()}
         className="m-auto max-h-[calc(100svh-24px)] w-[min(780px,calc(100vw-24px))] overflow-auto overscroll-contain rounded-xl border-0 bg-st-ink p-0 text-st-paper backdrop:bg-[rgba(17,17,17,.55)]">
-        <div className="flex flex-col gap-6 p-5 st:p-9">
+        <div className="flex flex-col gap-4 p-4 st:gap-6 st:p-9">
           <div className="rp-in flex items-center justify-between gap-4">
             <span className={`${label} text-st-orange`}>RPS · WHAT IT STANDS FOR</span>
             <button type="button" onClick={() => dlg.current.close()} aria-label="Close"
@@ -91,15 +94,17 @@ export default function Rps() {
           </div>
 
           <div className="flex flex-col gap-3">
-            <h2 id="rps-title" className="rp-in m-0 font-hanson text-[clamp(30px,6.4vw,54px)] leading-[.9] tracking-[-.02em]">ROCK, PAPER,<br />SCISSORS.</h2>
-            <p className="rp-in m-0 max-w-[600px] font-archivo text-[15px] leading-relaxed text-[#B8B5AD]">{origin}</p>
+            <h2 id="rps-title" className="rp-in m-0 font-hanson text-[clamp(26px,6.4vw,54px)] leading-[.9] tracking-[-.02em]">ROCK, PAPER,<br />SCISSORS.</h2>
+            <p className="rp-in m-0 max-w-[600px] font-archivo text-[14px] leading-normal text-[#B8B5AD] st:text-[15px] st:leading-relaxed">{origin}</p>
           </div>
 
-          <ul className="m-0 grid list-none gap-2.5 p-0 st:grid-cols-3">
+          {/* phones: one card at a time in a swipe row, the next one peeking in; wide screens: three across */}
+          <ul tabIndex={0} aria-label="Rock, paper and scissors"
+            className={`rp-deck relative -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-2.5 overflow-x-auto px-4 py-1.5 [scrollbar-width:none] st:mx-0 st:grid st:grid-cols-3 st:overflow-visible st:p-0 [&::-webkit-scrollbar]:hidden ${ring}`}>
             {hands.map((h) => {
               const I = ICONS[h.id];
               return (
-                <li key={h.id} className={`rp-hand flex flex-col gap-3 rounded-lg p-4 st:gap-4 text-st-ink transition-shadow duration-300 ${game.you === h.id ? "shadow-[0_0_0_3px_#111,0_0_0_5px_#F3F1EC]" : ""}`} style={{ background: BG[h.id] }}>
+                <li key={h.id} data-hand={h.id} className={`rp-hand flex w-[76%] shrink-0 snap-start flex-col gap-3 rounded-lg p-4 text-st-ink st:w-auto st:gap-4 transition-shadow duration-300 ${game.you === h.id ? "shadow-[0_0_0_3px_#111,0_0_0_5px_#F3F1EC]" : ""}`} style={{ background: BG[h.id] }}>
                   <div className="flex items-start justify-between gap-2">
                     <I className="h-9 w-9 st:h-11 st:w-11" />
                     <span className={label}>BEATS {h.beats.toUpperCase()}</span>
@@ -114,11 +119,13 @@ export default function Rps() {
             })}
           </ul>
 
-          <p className="rp-in m-0 max-w-[600px] font-hanson text-[16px] leading-snug st:text-[18px]">{closer}</p>
+          <p className="rp-in m-0 max-w-[600px] font-hanson text-[14px] leading-snug st:text-[18px]">{closer}</p>
 
-          <div className="rp-in flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-[#2A2A2E] pt-5">
+          <div className="rp-in grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 border-t border-[#2A2A2E] pt-4 st:flex st:flex-wrap st:pt-5">
             <span className={label}>PLAY A ROUND</span>
-            <div className="flex gap-2">
+            <span className={`${label} text-[#8E8C86] st:order-last`}>YOU {game.score[0]} · {game.score[1]} ME</span>
+            <div className="col-span-2 flex flex-wrap items-center gap-3 st:flex-1 st:flex-nowrap">
+            <div className="flex shrink-0 gap-2">
               {hands.map((h) => {
                 const I = ICONS[h.id];
                 return (
@@ -129,11 +136,11 @@ export default function Rps() {
                 );
               })}
             </div>
-            <p aria-live="polite" className="m-0 flex min-h-[20px] flex-1 basis-[220px] items-center gap-2 text-[11px] tracking-[.08em]">
+            <p aria-live="polite" className="m-0 flex min-h-[20px] min-w-0 flex-1 basis-full items-center gap-2 st:basis-0 text-[11px] tracking-[.08em]">
               {game.me && <span className="inline-flex items-center gap-1.5 font-bold" aria-label={`You threw ${game.you}, I threw ${game.me}.`}><Thrown id={game.you} /><span aria-hidden="true">vs</span><Thrown id={game.me} /></span>}
               <span>{result}</span>
             </p>
-            <span className={`${label} text-[#8E8C86]`}>YOU {game.score[0]} · {game.score[1]} ME</span>
+            </div>
           </div>
         </div>
       </dialog>
