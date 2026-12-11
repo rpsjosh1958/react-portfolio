@@ -48,6 +48,26 @@
   to { background-color: #e1ff4f; }
 }
 
+/* the RPS? chip (Stadium/Rps): rock, paper and scissors take turns (just rock under reduced motion), and pump on hover */
+.rps-g {
+  animation: rps-turn 3s infinite;
+}
+.rps-g:nth-child(2) {
+  opacity: 0;
+  animation-delay: 1s;
+}
+.rps-g:nth-child(3) {
+  opacity: 0;
+  animation-delay: 2s;
+}
+@keyframes rps-turn {
+  0%, 30% { opacity: 1; }
+  33.4%, 100% { opacity: 0; }
+}
+@keyframes rps-pump {
+  50% { transform: translateY(-3px); }
+}
+
 /* a sweep behind an image, video or embed until it has loaded (Stadium/ui Load); static under reduced motion */
 .shimmer {
   background: linear-gradient(100deg, rgba(127, 127, 127, 0.14) 40%, rgba(127, 127, 127, 0.32) 50%, rgba(127, 127, 127, 0.14) 60%) 0 0 / 250% 100%;

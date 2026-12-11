@@ -20,6 +20,20 @@ export { projects };
 // `media` fills the LIVE BUILD panel and loads only when the section opens: { video: "/x.mp4" }, { embed: "https://…" }
 // or { image, alt } (`long: true` scrolls a full-page screenshot inside the panel; `phone: true` puts it in a phone, plus `bar: true` if the shot keeps its status bar). `spots` turns phrases of the body
 // into buttons that swap the panel to their own media; pressing one again goes back to `media`.
+// What RPS stands for: the RPS? chip beside the name opens it (Stadium/Rps). Each hand beats the one in `beats`.
+export const RPS_MEANING = {
+  origin: "Honest answer: I stole it. At Accra Academy my guy Arnold went by RPS, it sounded too cool, so I took it and put my name on the end. People kept asking what it stood for, so now it’s Rock, Paper, Scissors, and that turns out to be exactly how life works.",
+  closer: "Life cycles you through all three, and none of them wins every round. Know what season you’re in.",
+  hands: [
+    { id: "rock", name: "ROCK", role: "THE FOUNDATION", beats: "scissors", season: "Rock season: stay solid.",
+      line: "Resilience. Stay solid and take the hits. Stay a rock too long, though, and you go rigid." },
+    { id: "paper", name: "PAPER", role: "THE ADAPTATION", beats: "rock", season: "Paper season: adapt.",
+      line: "Flexibility. You can’t brute-force everything: pivot, learn the new framework, change the room." },
+    { id: "scissors", name: "SCISSORS", role: "THE SHARP DECISION", beats: "paper", season: "Scissors season: cut something loose.",
+      line: "Cut the dead weight: the bad habits, and whatever’s draining your peace." },
+  ],
+};
+
 export const SECS = [
   { id: "bhim", num: "01", short: "BHIM FEST 2026", kicker: "NEXT.JS / THREE.JS", big: "BHIM FEST\n2026", demo: true, url: "https://bhimfestival.com",
     media: { image: "/stadium/bhim-home.webp", alt: "The BHIM Festival 2026 homepage, top to bottom", long: true },
