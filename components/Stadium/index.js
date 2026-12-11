@@ -7,6 +7,7 @@ import { SECS, CARDS, THEMES, WORKS, LINKS, projects } from "../../data/stadium"
 import Detail from "./Detail";
 import { ring, Arrow } from "./ui";
 import NowPlaying from "./NowPlaying";
+import Rps from "./Rps";
 
 gsap.registerPlugin(useGSAP);
 
@@ -411,11 +412,14 @@ export default function Stadium({ posts }) {
       <div inert={shown ? "" : undefined} className="flex min-h-[100svh] flex-col st:block st:min-h-0">
         <header className="relative z-[4] flex flex-wrap items-start justify-between gap-4 px-5 pt-6 st:absolute st:inset-x-0 st:top-0 st:px-8 st:pt-[26px]">
           <div>
-            {/* each word slides up out of its own clip line in the intro */}
-            <h1 className="m-0 font-hanson text-[20px] tracking-[-.01em]">
-              <span className="inline-block overflow-hidden pt-px align-bottom"><span data-in="word" className="inline-block">JOSH</span></span>{" "}
-              <span className="inline-block overflow-hidden pt-px align-bottom"><span data-in="word" className="inline-block">TETTEH</span></span>
-            </h1>
+            <div className="flex items-center gap-2.5">
+              {/* each word slides up out of its own clip line in the intro */}
+              <h1 className="m-0 font-hanson text-[20px] tracking-[-.01em]">
+                <span className="inline-block overflow-hidden pt-px align-bottom"><span data-in="word" className="inline-block">JOSH</span></span>{" "}
+                <span className="inline-block overflow-hidden pt-px align-bottom"><span data-in="word" className="inline-block">TETTEH</span></span>
+              </h1>
+              <Rps />
+            </div>
             <div className="mt-1.5 text-[11px] tracking-[.08em]">PRODUCT DESIGNER + ENGINEER · ACCRA, GH · <span className="font-bold text-st-blue"><Clock /> GMT</span></div>
           </div>
           <nav data-in="top" aria-label="Links" className="relative flex items-center gap-2 max-[359px]:gap-1 laptop:gap-2.5">
