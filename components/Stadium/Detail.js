@@ -156,7 +156,7 @@ function About({ posts = [] }) {
           <h3 className={label}>WHAT I DO</h3>
           <ul>
             {ABOUT.services.map(([name, tools]) => (
-              <li key={name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t-[1.5px] border-st-ink py-2">
+              <li key={name} className="flex flex-col gap-1 border-t-[1.5px] border-st-ink py-2">
                 <span className="font-hanson text-[14px]">{name}</span>
                 <span className="text-[11px] tracking-[.04em] text-[#4A4A46]">{tools}</span>
               </li>
